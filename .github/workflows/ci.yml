@@ -1,0 +1,24 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      # The catalog's rules (tools/plugin-index.py) come from Jantar itself.
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/jantar
+          path: jantar
+      - name: Tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.4
+      - name: Check the plugins
+        run: JANTAR_SRC=jantar tools/check.sh

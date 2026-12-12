@@ -1,0 +1,234 @@
+-- Runs a plugin's tests without Jantar: a fake `jantar` table answers from recorded data.
+--
+--   lua5.4 tests/harness.lua NAME
+--
+-- loads tests/NAME/test.lua, which gets the harness `h` as its argument:
+--
+--   h.files[path] = text          what jantar.read(path) returns
+--   h.files_from(path, file)      the same, from a file in tests/NAME/
+--   h.commands[command] = {out, code}, h.urls[url] = body   for jantar.run, jantar.fetch
+--   h.dirs[dir] = {names}         for jantar.list
+--   h.lang = "pl"                 for jantar.lang
+--   local p = h.load(settings)    the plugin, after p.init(settings with plugin.toml's defaults)
+--   h.tick(n)                     fires the timers due (n rounds, default 1)
+--   h.eq(a, b, what), h.ok(v, what)
+--
+-- The plugin runs with the same libraries the shell gives it (no io, os.execute,
+-- require, load...), so a test also catches what the shell would refuse.
+
+local name = assert(arg[1], "usage: lua5.4 tests/harness.lua NAME")
+local root = arg[0]:match("^(.*)/tests/harness%.lua$") or "."
+local h = { files = {}, commands = {}, urls = {}, dirs = {}, lang = "en", logs = {} }
+local timers = {}
+local failures = 0
+
+local function read_file(path)
+  local f = assert(io.open(path, "rb"))
+  local s = f:read("a")
+  f:close()
+  return s
+end
+
+function h.files_from(path, file)
+  h.files[path] = read_file(root .. "/tests/" .. name .. "/" .. file)
+end
+
+local function show(v)
+  if type(v) ~= "table" then return string.format("%q", v) end
+  local keys = {}
+  for k in pairs(v) do keys[#keys + 1] = k end
+  table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+  local parts = {}
+  for _, k in ipairs(keys) do parts[#parts + 1] = tostring(k) .. "=" .. show(v[k]) end
+  return "{" .. table.concat(parts, ", ") .. "}"
+end
+
+local function same(a, b)
+  if type(a) ~= type(b) then return false end
+  if type(a) ~= "table" then return a == b end
+  for k, v in pairs(a) do if not same(v, b[k]) then return false end end
+  for k in pairs(b) do if a[k] == nil then return false end end
+  return true
+end
+
+function h.eq(got, want, what)
+  if same(got, want) then
+    print("ok    " .. what)
+  else
+    failures = failures + 1
+    print("FAIL  " .. what .. "\n      got:  " .. show(got) .. "\n      want: " .. show(want))
+  end
+end
+
+function h.ok(v, what)
+  h.eq(not not v, true, what)
+end
+
+-- A small JSON reader for jantar.json (objects, arrays, strings, numbers, true/false/null).
+local function json(text)
+  local i = 1
+  local value
+  local function ws() i = text:find("[^ \t\r\n]", i) or #text + 1 end
+  local function str()
+    local out = {}
+    i = i + 1
+    while true do
+      local c = text:sub(i, i)
+      if c == "" then error("unterminated string") end
+      if c == '"' then i = i + 1; return table.concat(out) end
+      if c == "\\" then
+        local e = text:sub(i + 1, i + 1)
+        if e == "u" then
+          out[#out + 1] = utf8.char(tonumber(text:sub(i + 2, i + 5), 16))
+          i = i + 6
+        else
+          out[#out + 1] = ({ b = "\b", f = "\f", n = "\n", r = "\r", t = "\t" })[e] or e
+          i = i + 2
+        end
+      else
+        out[#out + 1] = c
+        i = i + 1
+      end
+    end
+  end
+  function value()
+    ws()
+    local c = text:sub(i, i)
+    if c == "{" then
+      local t = {}
+      i = i + 1; ws()
+      if text:sub(i, i) == "}" then i = i + 1; return t end
+      repeat
+        ws()
+        local k = str()
+        ws(); assert(text:sub(i, i) == ":", "':' expected"); i = i + 1
+        t[k] = value()
+        ws()
+        c = text:sub(i, i); i = i + 1
+      until c ~= ","
+      assert(c == "}", "'}' expected")
+      return t
+    elseif c == "[" then
+      local t = {}
+      i = i + 1; ws()
+      if text:sub(i, i) == "]" then i = i + 1; return t end
+      repeat
+        t[#t + 1] = value()
+        ws()
+        c = text:sub(i, i); i = i + 1
+      until c ~= ","
+      assert(c == "]", "']' expected")
+      return t
+    elseif c == '"' then
+      return str()
+    end
+    for word, v in pairs({ ["true"] = true, ["false"] = false, ["null"] = json }) do
+      if text:sub(i, i + #word - 1) == word then
+        i = i + #word
+        if v == json then return nil end
+        return v
+      end
+    end
+    local num = text:match("^-?%d+%.?%d*[eE]?[-+]?%d*", i)
+    assert(num and #num > 0, "a value expected at " .. i)
+    i = i + #num
+    return tonumber(num)
+  end
+  local ok, v = pcall(value)
+  if not ok then return nil, v end
+  return v
+end
+
+local jantar = {
+  read = function(path)
+    local t = h.files[path]
+    if t == nil then return nil, path .. ": No such file or directory" end
+    return t
+  end,
+  timer = function(seconds, fn)
+    assert(type(seconds) == "number" and type(fn) == "function", "jantar.timer(seconds, fn)")
+    timers[#timers + 1] = fn
+  end,
+  run = function(command, fn)
+    local r = h.commands[command]
+    assert(r, "no recorded output for command: " .. command)
+    timers[#timers + 1] = function() fn(r[1], r[2] or 0) end
+  end,
+  fetch = function(url, fn)
+    assert(url:match("^https://"), "jantar.fetch: only https:// addresses")
+    local body = h.urls[url]
+    timers[#timers + 1] = function()
+      if body then fn(body) else fn(nil, "HTTP 404") end
+    end
+  end,
+  spawn = function() return true end,
+  list = function(dir)
+    local names = h.dirs[dir]
+    if not names then return nil, dir .. ": No such file or directory" end
+    return names
+  end,
+  json = json,
+  lang = function() return h.lang end,
+  log = function(...) h.logs[#h.logs + 1] = table.concat({ ... }, " ") end,
+}
+
+-- The settings' defaults from plugin.toml (only the simple `default = ...` lines).
+local function defaults()
+  local toml = read_file(root .. "/plugins/" .. name .. "/plugin.toml")
+  local d, key = {}, nil
+  for line in toml:gmatch("[^\n]+") do
+    local k = line:match('^key%s*=%s*"([^"]+)"')
+    if k then key = k end
+    local v = line:match("^default%s*=%s*(.-)%s*$")
+    if key and v then
+      if v == "true" or v == "false" then
+        d[key] = v == "true"
+      elseif v:match('^".*"$') then
+        d[key] = v:sub(2, -2)
+      else
+        d[key] = tonumber(v)
+      end
+      key = nil
+    end
+  end
+  return d
+end
+
+local plugin
+function h.load(settings)
+  local env = {
+    jantar = jantar,
+    print = function(...) jantar.log(...) end,
+    string = string, table = table, math = math, utf8 = utf8,
+    os = { date = os.date, time = os.time, clock = os.clock, difftime = os.difftime },
+    assert = assert, error = error, ipairs = ipairs, pairs = pairs, next = next,
+    pcall = pcall, xpcall = xpcall, select = select, tonumber = tonumber,
+    tostring = tostring, type = type, rawequal = rawequal, rawget = rawget,
+    rawset = rawset, rawlen = rawlen, setmetatable = setmetatable,
+    getmetatable = getmetatable, unpack = table.unpack,
+  }
+  local path = root .. "/plugins/" .. name .. "/plugin.lua"
+  local chunk = assert(load(read_file(path), "@" .. path, "t", env))
+  timers = {}
+  plugin = chunk()
+  local cfg = defaults()
+  for k, v in pairs(settings or {}) do cfg[k] = v end
+  if plugin.init then plugin.init(cfg) end
+  return plugin
+end
+
+function h.tick(n)
+  for _ = 1, n or 1 do
+    local due = timers
+    timers = {}
+    for _, fn in ipairs(due) do fn() end
+  end
+end
+
+local test = assert(loadfile(root .. "/tests/" .. name .. "/test.lua"))
+test(h)
+if failures > 0 then
+  print(name .. ": " .. failures .. " failed")
+  os.exit(1)
+end
+print(name .. ": all passed")

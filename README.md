@@ -1,0 +1,51 @@
+# Jantar plugins
+
+The plugin catalog of [Jantar](https://github.com/spidero/jantar), a lightweight
+graphical shell for Wayland. Plugins add widgets to the panel and tiles to the desktop.
+
+## Installing a plugin
+
+In Jantar's settings, open **Plugins**. Or use a terminal:
+
+```sh
+jantar-shell plugin available       # what the catalog has
+jantar-shell plugin install memory
+jantar-shell plugin update          # every plugin from the catalog
+jantar-shell plugin remove memory
+```
+
+Plugins go to `~/.local/share/jantar/plugins/<name>/`. Jantar checks every file against
+the catalog's index, which is signed with the same key as Jantar's packages.
+
+## The plugins
+
+| Plugin | What it shows | Where |
+|---|---|---|
+| `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
+
+## Writing a plugin
+
+How plugins work, and what the shell gives them, is described in
+[Jantar's plugin guide](https://github.com/spidero/jantar/blob/main/docs/plugins.md).
+A plugin here is a folder:
+
+```
+plugins/<name>/plugin.lua      the code
+plugins/<name>/plugin.toml     its name, version, places and settings
+plugins/<name>/screenshot.png  optional, shown in the settings
+tests/<name>/test.lua          its tests, on recorded data
+```
+
+`tools/check.sh` runs what CI runs: `luac -p`, the catalog's checks of `plugin.toml`
+(from Jantar's `tools/plugin-index.py`, in `../jantar` or `JANTAR_SRC`), and the tests,
+through `tests/harness.lua`. The harness gives the plugin a fake `jantar` table that
+answers from recorded files, command outputs and downloads. It also loads the plugin with
+only the libraries the shell allows. See `tests/memory/test.lua` for an example.
+
+To add a plugin, send a pull request. Raise `version` in `plugin.toml` with every
+change: Jantar updates a plugin only when its version changes. The catalog is rebuilt
+from `main` when Jantar's site is published.
+
+## License
+
+GPL-3.0-or-later, like Jantar.
