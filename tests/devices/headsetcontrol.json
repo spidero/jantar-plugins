@@ -1,0 +1,17 @@
+{
+  "name": "HeadsetControl",
+  "version": "3.0.0",
+  "device_count": 1,
+  "devices": [
+    {
+      "status": "success",
+      "device": "SteelSeries Arctis Nova 7",
+      "vendor": "SteelSeries",
+      "product": "Arctis Nova 7",
+      "id_vendor": "0x1038",
+      "id_product": "0x2202",
+      "capabilities": ["CAP_BATTERY_STATUS"],
+      "battery": { "status": "BATTERY_AVAILABLE", "level": 10 }
+    }
+  ]
+}

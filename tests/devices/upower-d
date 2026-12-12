@@ -1,0 +1,91 @@
+Device: /org/freedesktop/UPower/devices/battery_BAT0
+  native-path:          BAT0
+  vendor:               SMP
+  model:                5B10W13930
+  power supply:         yes
+  updated:              Sat Dec 12 19:20:01 2026 (12 seconds ago)
+  has history:          yes
+  has statistics:       yes
+  battery
+    present:             yes
+    rechargeable:        yes
+    state:               discharging
+    warning-level:       none
+    percentage:          71%
+    icon-name:          'battery-full-symbolic'
+
+Device: /org/freedesktop/UPower/devices/mouse_hidpp_battery_0
+  native-path:          hidpp_battery_0
+  model:                MX Master 3
+  serial:               4082-b0-12-34-56
+  power supply:         no
+  updated:              Sat Dec 12 19:19:40 2026 (33 seconds ago)
+  has history:          yes
+  has statistics:       yes
+  mouse
+    present:             yes
+    rechargeable:        yes
+    state:               discharging
+    warning-level:       none
+    battery-level:       none
+    percentage:          55%
+    icon-name:          'battery-good-symbolic'
+
+Device: /org/freedesktop/UPower/devices/headset_dev_AC_80_0A_11_22_33
+  native-path:          /org/bluez/hci0/dev_AC_80_0A_11_22_33
+  model:                WH-1000XM4
+  serial:               AC:80:0A:11:22:33
+  power supply:         no
+  updated:              Sat Dec 12 19:18:02 2026 (131 seconds ago)
+  has history:          yes
+  has statistics:       no
+  headset
+    warning-level:       none
+    percentage:          40%
+    icon-name:          'battery-good-symbolic'
+
+Device: /org/freedesktop/UPower/devices/keyboard_hidpp_battery_1
+  native-path:          hidpp_battery_1
+  model:                K380 Multi-Device Keyboard
+  power supply:         no
+  updated:              Sat Dec 12 19:18:02 2026 (131 seconds ago)
+  has history:          yes
+  has statistics:       no
+  keyboard
+    present:             yes
+    rechargeable:        no
+    state:               discharging
+    warning-level:       none
+    battery-level:       high
+    percentage:          0%
+    icon-name:          'battery-good-symbolic'
+
+Device: /org/freedesktop/UPower/devices/line_power_AC
+  native-path:          AC
+  power supply:         yes
+  updated:              Sat Dec 12 19:18:02 2026 (131 seconds ago)
+  has history:          no
+  has statistics:       no
+  line-power
+    warning-level:       none
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+  power supply:         yes
+  updated:              Sat Dec 12 19:20:01 2026 (12 seconds ago)
+  has history:          no
+  has statistics:       no
+  battery
+    present:             yes
+    state:               discharging
+    warning-level:       none
+    percentage:          71%
+    icon-name:          'battery-full-symbolic'
+
+Daemon:
+  daemon-version:  1.91.1
+  on-battery:      yes
+  lid-is-closed:   no
+  lid-is-present:  yes
+  critical-action: PowerOff

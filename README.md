@@ -21,7 +21,10 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 
 | Plugin | What it shows | Where |
 |---|---|---|
+| `cpu-temp` | the processor's temperature (hwmon or a thermal zone), a warning when hot, a chart | panel, desktop |
+| `devices` | batteries of wireless mice, keyboards, headsets and controllers (sysfs, upower; Logitech devices through the kernel's hidpp driver; USB headsets through `headsetcontrol`, optional) | panel, desktop |
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
+| `weather` | the weather now and tomorrow for a city, from [Open-Meteo](https://open-meteo.com) (no account; the city's name and its coordinates are sent there) | panel, desktop |
 
 ## Writing a plugin
 
