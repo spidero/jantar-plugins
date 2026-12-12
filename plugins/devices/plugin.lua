@@ -184,11 +184,14 @@ function p.view(place)
     local lines = {}
     for i, d in ipairs(all) do
       if i > 6 then break end
-      lines[i] = (d.name or w.headset) .. ": " .. percent(d)
+      local name = d.name or w.headset
+      -- Long model names ("K380 Multi-Device Keyboard") cut to fit a tile.
+      if utf8.len(name) and utf8.len(name) > 22 then
+        name = name:sub(1, utf8.offset(name, 22) - 1):gsub("%s+$", "") .. "…"
+      end
+      lines[i] = name .. ": " .. percent(d)
     end
-    -- With more than two devices the list needs the bar's room.
-    local value = #all <= 2 and first.level / 100 or nil
-    return { text = text, icon = icon, value = value, dim = warn, lines = lines }
+    return { text = text, icon = icon, value = first.level / 100, dim = warn, lines = lines }
   end
   return { text = text, icon = icon, dim = warn }
 end

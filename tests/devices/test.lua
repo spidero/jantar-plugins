@@ -25,10 +25,10 @@ h.commands[UPOWER] = { h.files["upower-d"], 0 }
 p = h.load()
 h.tick()
 local tile = p.view("desktop")
-h.eq(tile.lines, { "WH-1000XM4: 40%", "MX Master 3: 55%", "K380 Multi-Device Keyboard: 80%" },
+h.eq(tile.lines, { "WH-1000XM4: 40%", "MX Master 3: 55%", "K380 Multi-Device Key…: 80%" },
   "tile: every device once, lowest first")
 h.eq(tile.icon, "audio-headset", "tile: the lowest one's icon")
-h.eq(tile.value, nil, "tile: three devices, no bar (room for the list)")
+h.eq(tile.value, 0.4, "tile: the lowest one's bar")
 
 -- A USB headset through headsetcontrol, low: a warning.
 h.files_from("hc", "headsetcontrol.json")
