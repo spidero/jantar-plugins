@@ -49,6 +49,12 @@ To add a plugin, send a pull request. Raise `version` in `plugin.toml` with ever
 change: Jantar updates a plugin only when its version changes. The catalog is rebuilt
 from `main` when Jantar's site is published.
 
+## Support
+
+If Jantar is useful to you, you can support its development through
+[GitHub Sponsors](https://github.com/sponsors/spidero) or [PayPal](https://paypal.me/spidero). Support is a voluntary
+donation and does not buy features or priority.
+
 ## License
 
 GPL-3.0-or-later, like Jantar.
