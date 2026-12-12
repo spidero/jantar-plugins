@@ -30,6 +30,7 @@ local words = {
   lv = { headset = "Austiņas", none = "Nav bezvadu ierīču ar akumulatoru" },
   et = { headset = "Peakomplekt", none = "Akuga juhtmeta seadmeid pole" },
   nb = { headset = "Hodesett", none = "Ingen trådløse enheter med batteri" },
+  fr = { headset = "Casque", none = "Aucun appareil sans fil avec batterie" },
 }
 
 local function read(path)

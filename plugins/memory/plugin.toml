@@ -1,6 +1,6 @@
 version = "1.0.0"
-title = { en = "Memory", pl = "Pamięć", de = "Arbeitsspeicher", es = "Memoria", lt = "Atmintis", lv = "Atmiņa", et = "Mälu", nb = "Minne" }
-description = { en = "Memory in use, in percent or in gigabytes, with a chart of the last minutes.", pl = "Zajęta pamięć, w procentach albo gigabajtach, z wykresem z ostatnich minut.", de = "Belegter Arbeitsspeicher in Prozent oder Gigabyte, mit einem Diagramm der letzten Minuten.", es = "Memoria en uso, en porcentaje o en gigabytes, con un gráfico de los últimos minutos.", lt = "Naudojama atmintis procentais arba gigabaitais, su paskutinių minučių grafiku.", lv = "Izmantotā atmiņa procentos vai gigabaitos, ar pēdējo minūšu grafiku.", et = "Kasutatud mälu protsentides või gigabaitides, viimaste minutite graafikuga.", nb = "Minne i bruk, i prosent eller gigabyte, med et diagram over de siste minuttene." }
+title = { en = "Memory", pl = "Pamięć", de = "Arbeitsspeicher", es = "Memoria", lt = "Atmintis", lv = "Atmiņa", et = "Mälu", nb = "Minne", fr = "Mémoire" }
+description = { en = "Memory in use, in percent or in gigabytes, with a chart of the last minutes.", pl = "Zajęta pamięć, w procentach albo gigabajtach, z wykresem z ostatnich minut.", de = "Belegter Arbeitsspeicher in Prozent oder Gigabyte, mit einem Diagramm der letzten Minuten.", es = "Memoria en uso, en porcentaje o en gigabytes, con un gráfico de los últimos minutos.", lt = "Naudojama atmintis procentais arba gigabaitais, su paskutinių minučių grafiku.", lv = "Izmantotā atmiņa procentos vai gigabaitos, ar pēdējo minūšu grafiku.", et = "Kasutatud mälu protsentides või gigabaitides, viimaste minutite graafikuga.", nb = "Minne i bruk, i prosent eller gigabyte, med et diagram over de siste minuttene.", fr = "Mémoire utilisée, en pourcentage ou en gigaoctets, avec un graphique des dernières minutes." }
 author = "Jantar"
 license = "GPL-3.0-or-later"
 icon = "memory"
@@ -12,20 +12,20 @@ type = "int"
 default = 5
 min = 1
 max = 60
-label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)" }
+label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)", fr = "Actualiser toutes les (secondes)" }
 
 [[settings]]
 key = "show"
 type = "choice"
 default = "percent"
-label = { en = "Show", pl = "Pokazuj", de = "Anzeigen", es = "Mostrar", lt = "Rodyti", lv = "Rādīt", et = "Näita", nb = "Vis" }
+label = { en = "Show", pl = "Pokazuj", de = "Anzeigen", es = "Mostrar", lt = "Rodyti", lv = "Rādīt", et = "Näita", nb = "Vis", fr = "Afficher" }
 choices = [
-  { value = "percent", label = { en = "Percent", pl = "Procenty", de = "Prozent", es = "Porcentaje", lt = "Procentai", lv = "Procenti", et = "Protsendid", nb = "Prosent" } },
-  { value = "size", label = { en = "Gigabytes", pl = "Gigabajty", de = "Gigabyte", es = "Gigabytes", lt = "Gigabaitai", lv = "Gigabaiti", et = "Gigabaidid", nb = "Gigabyte" } },
+  { value = "percent", label = { en = "Percent", pl = "Procenty", de = "Prozent", es = "Porcentaje", lt = "Procentai", lv = "Procenti", et = "Protsendid", nb = "Prosent", fr = "Pourcentage" } },
+  { value = "size", label = { en = "Gigabytes", pl = "Gigabajty", de = "Gigabyte", es = "Gigabytes", lt = "Gigabaitai", lv = "Gigabaiti", et = "Gigabaidid", nb = "Gigabyte", fr = "Gigaoctets" } },
 ]
 
 [[settings]]
 key = "graph"
 type = "bool"
 default = false
-label = { en = "Chart on the panel", pl = "Wykres na pasku", de = "Diagramm in der Leiste", es = "Gráfico en el panel", lt = "Grafikas skydelyje", lv = "Grafiks panelī", et = "Graafik paneelil", nb = "Diagram i panelet" }
+label = { en = "Chart on the panel", pl = "Wykres na pasku", de = "Diagramm in der Leiste", es = "Gráfico en el panel", lt = "Grafikas skydelyje", lv = "Grafiks panelī", et = "Graafik paneelil", nb = "Diagram i panelet", fr = "Graphique sur le panneau" }

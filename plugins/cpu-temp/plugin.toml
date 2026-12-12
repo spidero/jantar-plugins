@@ -1,6 +1,6 @@
 version = "1.0.0"
-title = { en = "CPU temperature", pl = "Temperatura procesora", de = "CPU-Temperatur", es = "Temperatura de la CPU", lt = "Procesoriaus temperatūra", lv = "Procesora temperatūra", et = "Protsessori temperatuur", nb = "CPU-temperatur" }
-description = { en = "The processor's temperature from its own sensor, with a warning when it runs hot and a chart of the last minutes.", pl = "Temperatura procesora z jego czujnika, z ostrzeżeniem, gdy jest za gorąco, i wykresem z ostatnich minut.", de = "Die Temperatur des Prozessors von seinem eigenen Sensor, mit einer Warnung bei Hitze und einem Diagramm der letzten Minuten.", es = "La temperatura del procesador según su propio sensor, con un aviso cuando se calienta y un gráfico de los últimos minutos.", lt = "Procesoriaus temperatūra iš jo jutiklio, su įspėjimu, kai per karšta, ir paskutinių minučių grafiku.", lv = "Procesora temperatūra no tā sensora, ar brīdinājumu, kad tas pārkarst, un pēdējo minūšu grafiku.", et = "Protsessori temperatuur tema enda andurilt, hoiatusega, kui see läheb liiga kuumaks, ja viimaste minutite graafikuga.", nb = "Prosessorens temperatur fra dens egen sensor, med en advarsel når den blir varm og et diagram over de siste minuttene." }
+title = { en = "CPU temperature", pl = "Temperatura procesora", de = "CPU-Temperatur", es = "Temperatura de la CPU", lt = "Procesoriaus temperatūra", lv = "Procesora temperatūra", et = "Protsessori temperatuur", nb = "CPU-temperatur", fr = "Température du processeur" }
+description = { en = "The processor's temperature from its own sensor, with a warning when it runs hot and a chart of the last minutes.", pl = "Temperatura procesora z jego czujnika, z ostrzeżeniem, gdy jest za gorąco, i wykresem z ostatnich minut.", de = "Die Temperatur des Prozessors von seinem eigenen Sensor, mit einer Warnung bei Hitze und einem Diagramm der letzten Minuten.", es = "La temperatura del procesador según su propio sensor, con un aviso cuando se calienta y un gráfico de los últimos minutos.", lt = "Procesoriaus temperatūra iš jo jutiklio, su įspėjimu, kai per karšta, ir paskutinių minučių grafiku.", lv = "Procesora temperatūra no tā sensora, ar brīdinājumu, kad tas pārkarst, un pēdējo minūšu grafiku.", et = "Protsessori temperatuur tema enda andurilt, hoiatusega, kui see läheb liiga kuumaks, ja viimaste minutite graafikuga.", nb = "Prosessorens temperatur fra dens egen sensor, med en advarsel når den blir varm og et diagram over de siste minuttene.", fr = "La température du processeur selon son propre capteur, avec un avertissement quand il chauffe et un graphique des dernières minutes." }
 author = "Jantar"
 license = "GPL-3.0-or-later"
 icon = "temperature"
@@ -12,16 +12,16 @@ type = "int"
 default = 5
 min = 1
 max = 60
-label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)" }
+label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)", fr = "Actualiser toutes les (secondes)" }
 
 [[settings]]
 key = "unit"
 type = "choice"
 default = "c"
-label = { en = "Unit", pl = "Jednostka", de = "Einheit", es = "Unidad", lt = "Vienetas", lv = "Mērvienība", et = "Ühik", nb = "Enhet" }
+label = { en = "Unit", pl = "Jednostka", de = "Einheit", es = "Unidad", lt = "Vienetas", lv = "Mērvienība", et = "Ühik", nb = "Enhet", fr = "Unité" }
 choices = [
-  { value = "c", label = { en = "Celsius", pl = "Celsjusz", de = "Celsius", es = "Celsius", lt = "Celsijus", lv = "Celsijs", et = "Celsius", nb = "Celsius" } },
-  { value = "f", label = { en = "Fahrenheit", pl = "Fahrenheit", de = "Fahrenheit", es = "Fahrenheit", lt = "Farenheitas", lv = "Fārenheits", et = "Fahrenheit", nb = "Fahrenheit" } },
+  { value = "c", label = { en = "Celsius", pl = "Celsjusz", de = "Celsius", es = "Celsius", lt = "Celsijus", lv = "Celsijs", et = "Celsius", nb = "Celsius", fr = "Celsius" } },
+  { value = "f", label = { en = "Fahrenheit", pl = "Fahrenheit", de = "Fahrenheit", es = "Fahrenheit", lt = "Farenheitas", lv = "Fārenheits", et = "Fahrenheit", nb = "Fahrenheit", fr = "Fahrenheit" } },
 ]
 
 [[settings]]
@@ -30,10 +30,10 @@ type = "int"
 default = 85
 min = 40
 max = 110
-label = { en = "Warn above (°C)", pl = "Ostrzegaj powyżej (°C)", de = "Warnen über (°C)", es = "Avisar por encima de (°C)", lt = "Įspėti virš (°C)", lv = "Brīdināt virs (°C)", et = "Hoiata üle (°C)", nb = "Varsle over (°C)" }
+label = { en = "Warn above (°C)", pl = "Ostrzegaj powyżej (°C)", de = "Warnen über (°C)", es = "Avisar por encima de (°C)", lt = "Įspėti virš (°C)", lv = "Brīdināt virs (°C)", et = "Hoiata üle (°C)", nb = "Varsle over (°C)", fr = "Avertir au-dessus de (°C)" }
 
 [[settings]]
 key = "graph"
 type = "bool"
 default = false
-label = { en = "Chart on the panel", pl = "Wykres na pasku", de = "Diagramm in der Leiste", es = "Gráfico en el panel", lt = "Grafikas skydelyje", lv = "Grafiks panelī", et = "Graafik paneelil", nb = "Diagram i panelet" }
+label = { en = "Chart on the panel", pl = "Wykres na pasku", de = "Diagramm in der Leiste", es = "Gráfico en el panel", lt = "Grafikas skydelyje", lv = "Grafiks panelī", et = "Graafik paneelil", nb = "Diagram i panelet", fr = "Graphique sur le panneau" }

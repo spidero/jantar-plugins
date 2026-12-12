@@ -18,6 +18,7 @@ local words = {
   lv = { mem = "RAM", of = "no", swap = "Swap" },
   et = { mem = "RAM", of = "/", swap = "Saaleala" },
   nb = { mem = "RAM", of = "av", swap = "Swap" },
+  fr = { mem = "RAM", of = "sur", swap = "Swap" },
 }
 local w = words.en
 

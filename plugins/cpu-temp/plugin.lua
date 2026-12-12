@@ -27,6 +27,7 @@ local words = {
   lv = { cpu = "CPU", max = "Augstākā" },
   et = { cpu = "CPU", max = "Kõrgeim" },
   nb = { cpu = "CPU", max = "Høyeste" },
+  fr = { cpu = "CPU", max = "Maximum" },
 }
 local w = words.en
 

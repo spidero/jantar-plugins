@@ -69,6 +69,10 @@ local words = {
          snow = "Snø", storm = "Torden", wind = "Vind", tomorrow = "I morgen",
          nocity = "Skriv inn en by i innstillingene for tillegget", notfound = "Fant ikke byen",
          offline = "Får ikke kontakt med Open-Meteo" },
+  fr = { clear = "Dégagé", few = "Partiellement nuageux", cloudy = "Nuageux", fog = "Brouillard", drizzle = "Bruine",
+         rain = "Pluie", snow = "Neige", storm = "Orage", wind = "Vent", tomorrow = "Demain",
+         nocity = "Saisissez une ville dans les paramètres du plugin", notfound = "Ville introuvable",
+         offline = "Impossible de joindre Open-Meteo" },
 }
 local w = words.en
 
