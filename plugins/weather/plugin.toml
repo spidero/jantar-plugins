@@ -1,4 +1,4 @@
-version = "1.0.0"
+version = "1.1.0"
 title = { en = "Weather", pl = "Pogoda", de = "Wetter", es = "El tiempo", lt = "Orai", lv = "Laikapstākļi", et = "Ilm", nb = "Vær", fr = "Météo" }
 description = { en = "The weather now and tomorrow for a city of your choice, from Open-Meteo (no account needed).", pl = "Pogoda teraz i jutro dla wybranego miasta, z Open-Meteo (bez zakładania konta).", de = "Das Wetter jetzt und morgen für eine Stadt Ihrer Wahl, von Open-Meteo (ohne Konto).", es = "El tiempo ahora y mañana en la ciudad que elija, de Open-Meteo (sin cuenta).", lt = "Orai dabar ir rytoj pasirinktame mieste, iš Open-Meteo (paskyros nereikia).", lv = "Laikapstākļi tagad un rīt izvēlētajā pilsētā, no Open-Meteo (konts nav vajadzīgs).", et = "Ilm praegu ja homme valitud linnas, Open-Meteost (kontot pole vaja).", nb = "Været nå og i morgen for en by du velger, fra Open-Meteo (ingen konto trengs).", fr = "La météo actuelle et du lendemain pour la ville de votre choix, depuis Open-Meteo (sans compte)." }
 author = "Jantar"
@@ -9,7 +9,7 @@ places = ["panel", "desktop"]
 [[settings]]
 key = "city"
 type = "string"
-default = ""
+default = "Cisna"
 label = { en = "City", pl = "Miasto", de = "Stadt", es = "Ciudad", lt = "Miestas", lv = "Pilsēta", et = "Linn", nb = "By", fr = "Ville" }
 help = { en = "For example Kraków or Berlin. Its name is sent to Open-Meteo to find the place.", pl = "Na przykład Kraków albo Berlin. Nazwa trafia do Open-Meteo, które szuka miejsca.", de = "Zum Beispiel Krakau oder Berlin. Der Name wird an Open-Meteo gesendet, um den Ort zu finden.", es = "Por ejemplo Cracovia o Berlín. El nombre se envía a Open-Meteo para encontrar el lugar.", lt = "Pavyzdžiui, Krokuva arba Berlynas. Pavadinimas siunčiamas į Open-Meteo vietai rasti.", lv = "Piemēram, Krakova vai Berlīne. Nosaukums tiek nosūtīts Open-Meteo, lai atrastu vietu.", et = "Näiteks Kraków või Berliin. Nimi saadetakse Open-Meteole koha leidmiseks.", nb = "For eksempel Kraków eller Berlin. Navnet sendes til Open-Meteo for å finne stedet.", fr = "Par exemple Cracovie ou Berlin. Le nom est envoyé à Open-Meteo pour trouver le lieu." }
 

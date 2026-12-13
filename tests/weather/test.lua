@@ -4,8 +4,14 @@ local FORECAST = "https://api.open-meteo.com/v1/forecast?latitude=50.0614&longit
   .. "&current=temperature_2m,weather_code,wind_speed_10m,is_day"
   .. "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2"
 
--- No city yet: a hint on the tile, nothing on the panel.
+-- The default city is Cisna: looked up as soon as the plugin starts.
+h.urls["https://geocoding-api.open-meteo.com/v1/search?name=Cisna&count=1&language=en&format=json"] = "{}"
 local p = h.load()
+h.tick(1)
+h.eq(p.view("desktop").lines, { "City not found" }, "default city: Cisna looked up")
+
+-- The city cleared: a hint on the tile, nothing on the panel.
+p = h.load({ city = "" })
 h.eq(p.view("panel"), nil, "no city: not on the panel")
 h.eq(p.view("desktop").lines, { "Type a city in the plugin's settings" }, "no city: a hint on the tile")
 
