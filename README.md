@@ -24,6 +24,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `cpu-temp` | the processor's temperature (hwmon or a thermal zone), a warning when hot, a chart | panel, desktop |
 | `devices` | batteries of wireless mice, keyboards, headsets and controllers (sysfs, upower; Logitech devices through the kernel's hidpp driver; USB headsets through `headsetcontrol`, optional) | panel, desktop |
 | `disk` | how full the disks are (`df`), a warning when one is almost full | panel, desktop |
+| `gpu` | load of the graphics card, its memory and temperature, with a chart (AMD in sysfs, NVIDIA through `nvidia-smi`, Intel's clock); a sleeping card is not woken up | panel, desktop |
 | `media` | the song or video playing (MPRIS, through `playerctl`), play/pause and next on a click | panel, desktop |
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
 | `net-speed` | download and upload speed of the connection in use (`/proc/net/dev`), with a chart | panel, desktop |

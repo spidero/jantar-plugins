@@ -1,0 +1,28 @@
+version = "1.0.0"
+title = { en = "Graphics card", pl = "Karta graficzna", de = "Grafikkarte", es = "Tarjeta gráfica", lt = "Vaizdo plokštė", lv = "Grafiskā karte", et = "Graafikakaart", nb = "Grafikkort", fr = "Carte graphique" }
+description = { en = "Load of the graphics card, its memory and temperature, with a chart (AMD, NVIDIA with its own driver, Intel).", pl = "Obciążenie karty graficznej, jej pamięć i temperatura, z wykresem (AMD, NVIDIA ze sterownikiem NVIDIA, Intel).", de = "Auslastung der Grafikkarte, ihr Speicher und ihre Temperatur, mit einem Diagramm (AMD, NVIDIA mit eigenem Treiber, Intel).", es = "Carga de la tarjeta gráfica, su memoria y temperatura, con un gráfico (AMD, NVIDIA con su controlador propio, Intel).", lt = "Vaizdo plokštės apkrova, jos atmintis ir temperatūra, su grafiku (AMD, NVIDIA su savo tvarkykle, Intel).", lv = "Grafiskās kartes noslodze, tās atmiņa un temperatūra, ar grafiku (AMD, NVIDIA ar savu draiveri, Intel).", et = "Graafikakaardi koormus, mälu ja temperatuur, graafikuga (AMD, NVIDIA oma draiveriga, Intel).", nb = "Belastning på grafikkortet, minnet og temperaturen, med et diagram (AMD, NVIDIA med egen driver, Intel).", fr = "Charge de la carte graphique, sa mémoire et sa température, avec un graphique (AMD, NVIDIA avec son pilote propriétaire, Intel)." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "video-display"
+places = ["panel", "desktop"]
+
+[[settings]]
+key = "interval"
+type = "int"
+default = 2
+min = 1
+max = 60
+label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)", fr = "Actualiser toutes les (secondes)" }
+
+[[settings]]
+key = "card"
+type = "string"
+default = ""
+label = { en = "Card", pl = "Karta", de = "Karte", es = "Tarjeta", lt = "Plokštė", lv = "Karte", et = "Kaart", nb = "Kort", fr = "Carte" }
+help = { en = "For example card1 (from /sys/class/drm). Empty: the first one that reports its load, a dedicated card before a built-in one.", pl = "Na przykład card1 (z /sys/class/drm). Puste: pierwsza, która podaje obciążenie, osobna karta przed wbudowaną.", de = "Zum Beispiel card1 (aus /sys/class/drm). Leer: die erste, die ihre Auslastung meldet, eine eigene Karte vor einer eingebauten.", es = "Por ejemplo card1 (de /sys/class/drm). Vacío: la primera que informa de su carga, una tarjeta dedicada antes que una integrada.", lt = "Pavyzdžiui, card1 (iš /sys/class/drm). Tuščia: pirmoji, pranešanti apkrovą, atskira plokštė prieš integruotą.", lv = "Piemēram, card1 (no /sys/class/drm). Tukšs: pirmā, kas ziņo noslodzi, atsevišķa karte pirms iebūvētās.", et = "Näiteks card1 (kaustast /sys/class/drm). Tühi: esimene, mis oma koormust näitab, eraldi kaart enne sisseehitatut.", nb = "For eksempel card1 (fra /sys/class/drm). Tomt: det første som rapporterer belastningen, et eget kort før et innebygd.", fr = "Par exemple card1 (dans /sys/class/drm). Vide : la première qui indique sa charge, une carte dédiée avant une carte intégrée." }
+
+[[settings]]
+key = "graph"
+type = "bool"
+default = false
+label = { en = "Chart on the panel", pl = "Wykres na pasku", de = "Diagramm in der Leiste", es = "Gráfico en el panel", lt = "Grafikas skydelyje", lv = "Grafiks panelī", et = "Graafik paneelil", nb = "Diagram i panelet", fr = "Graphique sur le panneau" }
