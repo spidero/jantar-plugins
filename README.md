@@ -27,6 +27,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `gpu` | load of the graphics card, its memory and temperature, with a chart (AMD in sysfs, NVIDIA through `nvidia-smi`, Intel's clock); a sleeping card is not woken up | panel, desktop |
 | `media` | the song or video playing (MPRIS, through `playerctl`), play/pause and next on a click | panel, desktop |
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
+| `name-days` | whose name day it is today, tomorrow and the day after, from the Polish calendar (offline; names from [panpepson/imieniny](https://github.com/panpepson/imieniny), MIT) | panel, desktop |
 | `net-speed` | download and upload speed of the connection in use (`/proc/net/dev`), with a chart | panel, desktop |
 | `pomodoro` | a focus timer: work, short breaks, a long one every fourth round, a notification at the end of each part; a click starts and pauses it | panel, desktop |
 | `sensors` | temperatures and fan speeds of every hwmon sensor (processor, chipset, disks, graphics card, motherboard), a warning when hot | panel, desktop |
