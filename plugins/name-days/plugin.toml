@@ -1,0 +1,13 @@
+version = "1.0.0"
+title = { en = "Name days", pl = "Imieniny", de = "Namenstage", es = "Onomásticas", lt = "Vardadieniai", lv = "Vārda dienas", et = "Nimepäevad", nb = "Navnedager", fr = "Fêtes des prénoms" }
+description = { en = "Whose name day it is today and tomorrow, from the Polish calendar of name days. Works offline.", pl = "Kto obchodzi imieniny dzisiaj i jutro, według polskiego kalendarza imienin. Działa bez internetu.", de = "Wer heute und morgen Namenstag hat, nach dem polnischen Namenstagskalender. Funktioniert ohne Internet.", es = "Quién celebra su onomástica hoy y mañana, según el calendario polaco de onomásticas. Funciona sin internet.", lt = "Kas šiandien ir rytoj švenčia vardadienį, pagal lenkų vardadienių kalendorių. Veikia be interneto.", lv = "Kuram šodien un rīt ir vārda diena, pēc Polijas vārda dienu kalendāra. Darbojas bez interneta.", et = "Kellel on täna ja homme nimepäev, Poola nimepäevade kalendri järgi. Töötab ilma internetita.", nb = "Hvem som har navnedag i dag og i morgen, etter den polske navnedagskalenderen. Virker uten internett.", fr = "Qui fête son prénom aujourd'hui et demain, d'après le calendrier polonais des fêtes. Fonctionne sans internet." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "x-office-calendar"
+places = ["panel", "desktop"]
+
+[[settings]]
+key = "label"
+type = "bool"
+default = true
+label = { en = "\"Name day:\" before the names on the panel", pl = "„Imieniny:” przed imionami na pasku", de = "„Namenstag:“ vor den Namen in der Leiste", es = "«Onomástica:» antes de los nombres en el panel", lt = "„Vardadienis:“ prieš vardus skydelyje", lv = "“Vārda diena:” pirms vārdiem panelī", et = "„Nimepäev:” nimede ees paneelil", nb = "«Navnedag:» foran navnene i panelet", fr = "« Fête : » avant les prénoms sur le panneau" }
