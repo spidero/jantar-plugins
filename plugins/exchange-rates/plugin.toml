@@ -1,0 +1,23 @@
+version = "1.0.0"
+title = { en = "Exchange rates", pl = "Kursy walut", de = "Wechselkurse", es = "Tipos de cambio", lt = "Valiutų kursai", lv = "Valūtu kursi", et = "Valuutakursid", nb = "Valutakurser", fr = "Taux de change" }
+description = { en = "Average exchange rates against the Polish złoty from the National Bank of Poland (NBP), with the change since the previous day. No account needed.", pl = "Średnie kursy walut w złotych z Narodowego Banku Polskiego (NBP), ze zmianą od poprzedniego dnia. Bez zakładania konta.", de = "Mittlere Wechselkurse zum polnischen Złoty von der Polnischen Nationalbank (NBP), mit der Änderung zum Vortag. Ohne Konto.", es = "Tipos de cambio medios frente al esloti polaco del Banco Nacional de Polonia (NBP), con el cambio desde el día anterior. Sin cuenta.", lt = "Vidutiniai valiutų kursai Lenkijos zlotais iš Lenkijos nacionalinio banko (NBP), su pokyčiu nuo ankstesnės dienos. Paskyros nereikia.", lv = "Vidējie valūtu kursi pret Polijas zlotu no Polijas Nacionālās bankas (NBP), ar izmaiņām kopš iepriekšējās dienas. Konts nav vajadzīgs.", et = "Keskmised valuutakursid Poola zlotis Poola Rahvuspangalt (NBP), koos muutusega eelmisest päevast. Kontot pole vaja.", nb = "Gjennomsnittlige valutakurser mot polske złoty fra Polens nasjonalbank (NBP), med endringen siden dagen før. Ingen konto trengs.", fr = "Taux de change moyens en zlotys polonais de la Banque nationale de Pologne (NBP), avec la variation depuis la veille. Sans compte." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "accessories-calculator"
+places = ["panel", "desktop"]
+
+[[settings]]
+key = "currencies"
+type = "string"
+default = "EUR, USD, CHF"
+label = { en = "Currencies", pl = "Waluty", de = "Währungen", es = "Monedas", lt = "Valiutos", lv = "Valūtas", et = "Valuutad", nb = "Valutaer", fr = "Devises" }
+help = { en = "Codes from NBP's table A, for example EUR, USD, GBP, CHF, NOK. The first two are shown on the panel.", pl = "Kody z tabeli A NBP, na przykład EUR, USD, GBP, CHF, NOK. Dwie pierwsze są pokazywane na pasku.", de = "Codes aus der Tabelle A der NBP, zum Beispiel EUR, USD, GBP, CHF, NOK. Die ersten beiden werden in der Leiste angezeigt.", es = "Códigos de la tabla A del NBP, por ejemplo EUR, USD, GBP, CHF, NOK. Las dos primeras se muestran en el panel.", lt = "Kodai iš NBP A lentelės, pavyzdžiui, EUR, USD, GBP, CHF, NOK. Pirmosios dvi rodomos skydelyje.", lv = "Kodi no NBP A tabulas, piemēram, EUR, USD, GBP, CHF, NOK. Pirmās divas tiek rādītas panelī.", et = "Koodid NBP tabelist A, näiteks EUR, USD, GBP, CHF, NOK. Kaks esimest on näha paneelil.", nb = "Koder fra NBPs tabell A, for eksempel EUR, USD, GBP, CHF, NOK. De to første vises i panelet.", fr = "Codes de la table A de la NBP, par exemple EUR, USD, GBP, CHF, NOK. Les deux premiers sont affichés sur le panneau." }
+
+[[settings]]
+key = "interval"
+type = "int"
+default = 60
+min = 30
+max = 1440
+label = { en = "Refresh every (minutes)", pl = "Odświeżanie co (minuty)", de = "Aktualisieren alle (Minuten)", es = "Actualizar cada (minutos)", lt = "Atnaujinti kas (minutės)", lv = "Atjaunot ik pēc (minūtes)", et = "Värskenda iga (minutit)", nb = "Oppdater hvert (minutter)", fr = "Actualiser toutes les (minutes)" }
+help = { en = "NBP publishes the rates once a working day, around noon.", pl = "NBP publikuje kursy raz w dzień roboczy, około południa.", de = "Die NBP veröffentlicht die Kurse einmal pro Werktag, gegen Mittag.", es = "El NBP publica los tipos una vez por día hábil, hacia el mediodía.", lt = "NBP skelbia kursus kartą per darbo dieną, apie vidurdienį.", lv = "NBP publicē kursus reizi darba dienā, ap pusdienlaiku.", et = "NBP avaldab kursid kord tööpäevas, keskpäeva paiku.", nb = "NBP publiserer kursene én gang per virkedag, rundt middag.", fr = "La NBP publie les taux une fois par jour ouvré, vers midi." }
