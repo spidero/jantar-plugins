@@ -1,0 +1,31 @@
+version = "1.0.0"
+title = { en = "Now playing", pl = "Teraz odtwarzane", de = "Aktuelle Wiedergabe", es = "Reproduciendo", lt = "Dabar groja", lv = "Tagad atskaņo", et = "Praegu mängib", nb = "Spilles nå", fr = "En cours de lecture" }
+description = { en = "The song or video playing in a music player or browser, with play/pause and next on a click (through playerctl).", pl = "Utwór albo film odtwarzany w odtwarzaczu muzyki lub przeglądarce, z pauzą i następnym utworem po kliknięciu (przez playerctl).", de = "Das Lied oder Video, das in einem Musikplayer oder Browser läuft, mit Wiedergabe/Pause und Weiter per Klick (über playerctl).", es = "La canción o el vídeo que suena en un reproductor de música o navegador, con reproducir/pausa y siguiente con un clic (mediante playerctl).", lt = "Muzikos grotuve ar naršyklėje grojama daina ar vaizdo įrašas, su paleidimu/pauze ir kitu įrašu spustelėjus (per playerctl).", lv = "Mūzikas atskaņotājā vai pārlūkā atskaņotā dziesma vai video, ar atskaņošanu/pauzi un nākamo ar klikšķi (caur playerctl).", et = "Muusikapleieris või brauseris mängiv lugu või video, klõpsuga esitus/paus ja järgmine (playerctli kaudu).", nb = "Sangen eller videoen som spilles i en musikkspiller eller nettleser, med spill/pause og neste ved et klikk (via playerctl).", fr = "La chanson ou la vidéo en lecture dans un lecteur de musique ou un navigateur, avec lecture/pause et suivant d'un clic (via playerctl)." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "media-playback-start"
+places = ["panel", "desktop"]
+requires = ["playerctl"]
+
+[[settings]]
+key = "player"
+type = "string"
+default = ""
+label = { en = "Player", pl = "Odtwarzacz", de = "Player", es = "Reproductor", lt = "Grotuvas", lv = "Atskaņotājs", et = "Pleier", nb = "Spiller", fr = "Lecteur" }
+help = { en = "For example spotify or firefox (playerctl -l lists them). Empty: the one playing.", pl = "Na przykład spotify albo firefox (listę daje playerctl -l). Puste: ten, który gra.", de = "Zum Beispiel spotify oder firefox (playerctl -l listet sie auf). Leer: der, der gerade spielt.", es = "Por ejemplo spotify o firefox (playerctl -l los lista). Vacío: el que está sonando.", lt = "Pavyzdžiui, spotify arba firefox (sąrašą pateikia playerctl -l). Tuščia: tas, kuris groja.", lv = "Piemēram, spotify vai firefox (sarakstu dod playerctl -l). Tukšs: tas, kurš atskaņo.", et = "Näiteks spotify või firefox (loendi annab playerctl -l). Tühi: see, mis mängib.", nb = "For eksempel spotify eller firefox (playerctl -l lister dem). Tomt: den som spiller.", fr = "Par exemple spotify ou firefox (playerctl -l les liste). Vide : celui qui joue." }
+
+[[settings]]
+key = "length"
+type = "int"
+default = 40
+min = 10
+max = 120
+label = { en = "Longest text on the panel (characters)", pl = "Najdłuższy tekst na pasku (znaki)", de = "Längster Text in der Leiste (Zeichen)", es = "Texto más largo en el panel (caracteres)", lt = "Ilgiausias tekstas skydelyje (simboliai)", lv = "Garākais teksts panelī (rakstzīmes)", et = "Pikim tekst paneelil (märki)", nb = "Lengste tekst i panelet (tegn)", fr = "Texte le plus long sur le panneau (caractères)" }
+
+[[settings]]
+key = "interval"
+type = "int"
+default = 2
+min = 1
+max = 10
+label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)", fr = "Actualiser toutes les (secondes)" }
