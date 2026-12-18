@@ -1,0 +1,38 @@
+version = "1.0.0"
+title = { en = "Network speed", pl = "Prędkość sieci", de = "Netzwerkgeschwindigkeit", es = "Velocidad de red", lt = "Tinklo greitis", lv = "Tīkla ātrums", et = "Võrgu kiirus", nb = "Netthastighet", fr = "Débit réseau" }
+description = { en = "Download and upload speed of the connection in use, with a chart of the last minutes.", pl = "Prędkość pobierania i wysyłania przez używane połączenie, z wykresem z ostatnich minut.", de = "Download- und Upload-Geschwindigkeit der genutzten Verbindung, mit einem Diagramm der letzten Minuten.", es = "Velocidad de descarga y subida de la conexión en uso, con un gráfico de los últimos minutos.", lt = "Naudojamo ryšio atsisiuntimo ir išsiuntimo greitis, su paskutinių minučių grafiku.", lv = "Izmantotā savienojuma lejupielādes un augšupielādes ātrums, ar pēdējo minūšu grafiku.", et = "Kasutatava ühenduse alla- ja üleslaadimise kiirus, viimaste minutite graafikuga.", nb = "Ned- og opplastingshastighet for tilkoblingen i bruk, med et diagram over de siste minuttene.", fr = "Débit de téléchargement et d'envoi de la connexion utilisée, avec un graphique des dernières minutes." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "network-transmit-receive"
+places = ["panel", "desktop"]
+
+[[settings]]
+key = "interval"
+type = "int"
+default = 2
+min = 1
+max = 60
+label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)", fr = "Actualiser toutes les (secondes)" }
+
+[[settings]]
+key = "interface"
+type = "string"
+default = ""
+label = { en = "Network interface", pl = "Interfejs sieciowy", de = "Netzwerkschnittstelle", es = "Interfaz de red", lt = "Tinklo sąsaja", lv = "Tīkla saskarne", et = "Võrguliides", nb = "Nettverksgrensesnitt", fr = "Interface réseau" }
+help = { en = "For example wlan0 or enp3s0. Empty: the one the internet goes through.", pl = "Na przykład wlan0 albo enp3s0. Puste: ten, przez który idzie internet.", de = "Zum Beispiel wlan0 oder enp3s0. Leer: die, über die das Internet läuft.", es = "Por ejemplo wlan0 o enp3s0. Vacío: la que usa la conexión a internet.", lt = "Pavyzdžiui, wlan0 arba enp3s0. Tuščia: ta, per kurią eina internetas.", lv = "Piemēram, wlan0 vai enp3s0. Tukšs: tā, caur kuru iet internets.", et = "Näiteks wlan0 või enp3s0. Tühi: see, mille kaudu käib internet.", nb = "For eksempel wlan0 eller enp3s0. Tomt: det internett går gjennom.", fr = "Par exemple wlan0 ou enp3s0. Vide : celle par laquelle passe Internet." }
+
+[[settings]]
+key = "unit"
+type = "choice"
+default = "bytes"
+label = { en = "Unit", pl = "Jednostka", de = "Einheit", es = "Unidad", lt = "Vienetas", lv = "Mērvienība", et = "Ühik", nb = "Enhet", fr = "Unité" }
+choices = [
+  { value = "bytes", label = { en = "Bytes (MB/s)", pl = "Bajty (MB/s)", de = "Bytes (MB/s)", es = "Bytes (MB/s)", lt = "Baitai (MB/s)", lv = "Baiti (MB/s)", et = "Baidid (MB/s)", nb = "Byte (MB/s)", fr = "Octets (Mo/s)" } },
+  { value = "bits", label = { en = "Bits (Mbit/s)", pl = "Bity (Mbit/s)", de = "Bits (Mbit/s)", es = "Bits (Mbit/s)", lt = "Bitai (Mbit/s)", lv = "Biti (Mbit/s)", et = "Bitid (Mbit/s)", nb = "Bit (Mbit/s)", fr = "Bits (Mbit/s)" } },
+]
+
+[[settings]]
+key = "graph"
+type = "bool"
+default = false
+label = { en = "Chart on the panel", pl = "Wykres na pasku", de = "Diagramm in der Leiste", es = "Gráfico en el panel", lt = "Grafikas skydelyje", lv = "Grafiks panelī", et = "Graafik paneelil", nb = "Diagram i panelet", fr = "Graphique sur le panneau" }
