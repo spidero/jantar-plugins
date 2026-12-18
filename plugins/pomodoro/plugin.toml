@@ -1,0 +1,51 @@
+version = "1.0.0"
+title = { en = "Pomodoro", pl = "Pomodoro", de = "Pomodoro", es = "Pomodoro", lt = "Pomodoro", lv = "Pomodoro", et = "Pomodoro", nb = "Pomodoro", fr = "Pomodoro" }
+description = { en = "A focus timer: 25 minutes of work, a short break, a longer one every fourth round. A click starts and pauses it.", pl = "Minutnik do skupienia: 25 minut pracy, krótka przerwa, co czwartą rundę dłuższa. Kliknięcie uruchamia i wstrzymuje.", de = "Ein Fokus-Timer: 25 Minuten Arbeit, eine kurze Pause, jede vierte Runde eine längere. Ein Klick startet und pausiert ihn.", es = "Un temporizador de concentración: 25 minutos de trabajo, un descanso corto y uno más largo cada cuatro rondas. Un clic lo inicia y lo pausa.", lt = "Susikaupimo laikmatis: 25 minutės darbo, trumpa pertrauka, kas ketvirtą ratą ilgesnė. Spustelėjus paleidžiamas ir pristabdomas.", lv = "Koncentrēšanās taimeris: 25 minūtes darba, īss pārtraukums, ik pēc ceturtās kārtas garāks. Klikšķis to palaiž un aptur.", et = "Keskendumise taimer: 25 minutit tööd, lühike paus, iga neljanda ringi järel pikem. Klõps käivitab ja peatab selle.", nb = "En fokustidtaker: 25 minutter arbeid, en kort pause, en lengre hver fjerde runde. Et klikk starter og pauser den.", fr = "Un minuteur de concentration : 25 minutes de travail, une courte pause, une plus longue tous les quatre tours. Un clic le lance et le met en pause." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "alarm"
+places = ["panel", "desktop"]
+
+[[settings]]
+key = "work"
+type = "int"
+default = 25
+min = 1
+max = 120
+label = { en = "Work (minutes)", pl = "Praca (minuty)", de = "Arbeit (Minuten)", es = "Trabajo (minutos)", lt = "Darbas (minutės)", lv = "Darbs (minūtes)", et = "Töö (minutit)", nb = "Arbeid (minutter)", fr = "Travail (minutes)" }
+
+[[settings]]
+key = "short"
+type = "int"
+default = 5
+min = 1
+max = 60
+label = { en = "Short break (minutes)", pl = "Krótka przerwa (minuty)", de = "Kurze Pause (Minuten)", es = "Descanso corto (minutos)", lt = "Trumpa pertrauka (minutės)", lv = "Īss pārtraukums (minūtes)", et = "Lühike paus (minutit)", nb = "Kort pause (minutter)", fr = "Pause courte (minutes)" }
+
+[[settings]]
+key = "long"
+type = "int"
+default = 15
+min = 1
+max = 60
+label = { en = "Long break (minutes)", pl = "Długa przerwa (minuty)", de = "Lange Pause (Minuten)", es = "Descanso largo (minutos)", lt = "Ilga pertrauka (minutės)", lv = "Garš pārtraukums (minūtes)", et = "Pikk paus (minutit)", nb = "Lang pause (minutter)", fr = "Pause longue (minutes)" }
+
+[[settings]]
+key = "rounds"
+type = "int"
+default = 4
+min = 2
+max = 10
+label = { en = "Rounds before a long break", pl = "Rundy przed długą przerwą", de = "Runden vor einer langen Pause", es = "Rondas antes de un descanso largo", lt = "Ratai iki ilgos pertraukos", lv = "Kārtas līdz garajam pārtraukumam", et = "Ringe enne pikka pausi", nb = "Runder før en lang pause", fr = "Tours avant une pause longue" }
+
+[[settings]]
+key = "auto"
+type = "bool"
+default = true
+label = { en = "Go on to the next part by itself", pl = "Przechodź do następnej części samodzielnie", de = "Selbst zum nächsten Abschnitt übergehen", es = "Pasar solo a la siguiente parte", lt = "Pereiti į kitą dalį savaime", lv = "Pāriet uz nākamo daļu pašam", et = "Mine järgmise osa juurde ise", nb = "Gå videre til neste del av seg selv", fr = "Passer seul à la partie suivante" }
+
+[[settings]]
+key = "notify"
+type = "bool"
+default = true
+label = { en = "Notification at the end of each part", pl = "Powiadomienie na koniec każdej części", de = "Benachrichtigung am Ende jedes Abschnitts", es = "Notificación al final de cada parte", lt = "Pranešimas kiekvienos dalies pabaigoje", lv = "Paziņojums katras daļas beigās", et = "Teade iga osa lõpus", nb = "Varsel ved slutten av hver del", fr = "Notification à la fin de chaque partie" }

@@ -28,6 +28,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `media` | the song or video playing (MPRIS, through `playerctl`), play/pause and next on a click | panel, desktop |
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
 | `net-speed` | download and upload speed of the connection in use (`/proc/net/dev`), with a chart | panel, desktop |
+| `pomodoro` | a focus timer: work, short breaks, a long one every fourth round, a notification at the end of each part; a click starts and pauses it | panel, desktop |
 | `sensors` | temperatures and fan speeds of every hwmon sensor (processor, chipset, disks, graphics card, motherboard), a warning when hot | panel, desktop |
 | `updates` | how many package updates are waiting (apt, pacman with `checkupdates`, dnf, apk), security ones apart; a click opens the upgrade in a terminal | panel, desktop |
 | `weather` | the weather now and tomorrow for a city, from [Open-Meteo](https://open-meteo.com) (no account; the city's name and its coordinates are sent there) | panel, desktop |
