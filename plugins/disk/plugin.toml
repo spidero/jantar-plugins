@@ -1,0 +1,30 @@
+version = "1.0.0"
+title = { en = "Disk space", pl = "Miejsce na dysku", de = "Speicherplatz", es = "Espacio en disco", lt = "Vieta diske", lv = "Vieta diskā", et = "Kettaruum", nb = "Diskplass", fr = "Espace disque" }
+description = { en = "How full your disks are, with a warning when one is almost full.", pl = "Zajętość dysków, z ostrzeżeniem, gdy któryś jest prawie pełny.", de = "Wie voll Ihre Laufwerke sind, mit einer Warnung, wenn eines fast voll ist.", es = "Cuánto están ocupados sus discos, con un aviso cuando uno está casi lleno.", lt = "Kiek užpildyti jūsų diskai, su įspėjimu, kai kuris nors beveik pilnas.", lv = "Cik pilni ir jūsu diski, ar brīdinājumu, kad kāds ir gandrīz pilns.", et = "Kui täis on teie kettad, hoiatusega, kui mõni on peaaegu täis.", nb = "Hvor fulle diskene dine er, med en advarsel når en nesten er full.", fr = "Le remplissage de vos disques, avec un avertissement quand l'un d'eux est presque plein." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "drive-harddisk"
+places = ["panel", "desktop"]
+
+[[settings]]
+key = "mounts"
+type = "string"
+default = ""
+label = { en = "Disks (mount points)", pl = "Dyski (punkty montowania)", de = "Laufwerke (Einhängepunkte)", es = "Discos (puntos de montaje)", lt = "Diskai (prijungimo taškai)", lv = "Diski (montēšanas punkti)", et = "Kettad (haakepunktid)", nb = "Disker (monteringspunkter)", fr = "Disques (points de montage)" }
+help = { en = "For example: /, /home. The first one is shown on the panel. Empty: every disk.", pl = "Na przykład: /, /home. Pierwszy jest pokazywany na pasku. Puste: wszystkie dyski.", de = "Zum Beispiel: /, /home. Das erste wird in der Leiste angezeigt. Leer: alle Laufwerke.", es = "Por ejemplo: /, /home. El primero se muestra en el panel. Vacío: todos los discos.", lt = "Pavyzdžiui: /, /home. Pirmasis rodomas skydelyje. Tuščia: visi diskai.", lv = "Piemēram: /, /home. Pirmais tiek rādīts panelī. Tukšs: visi diski.", et = "Näiteks: /, /home. Esimest näidatakse paneelil. Tühi: kõik kettad.", nb = "For eksempel: /, /home. Den første vises i panelet. Tomt: alle disker.", fr = "Par exemple : /, /home. Le premier est affiché sur le panneau. Vide : tous les disques." }
+
+[[settings]]
+key = "warn"
+type = "int"
+default = 90
+min = 50
+max = 99
+label = { en = "Warn above (% full)", pl = "Ostrzegaj powyżej (% zajętości)", de = "Warnen über (% belegt)", es = "Avisar por encima de (% ocupado)", lt = "Įspėti virš (% užimta)", lv = "Brīdināt virs (% aizņemts)", et = "Hoiata üle (% täis)", nb = "Varsle over (% fullt)", fr = "Avertir au-dessus de (% occupé)" }
+
+[[settings]]
+key = "interval"
+type = "int"
+default = 60
+min = 10
+max = 3600
+label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)", fr = "Actualiser toutes les (secondes)" }
