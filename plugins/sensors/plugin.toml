@@ -1,0 +1,46 @@
+version = "1.0.0"
+title = { en = "Sensors", pl = "Czujniki", de = "Sensoren", es = "Sensores", lt = "Jutikliai", lv = "Sensori", et = "Andurid", nb = "Sensorer", fr = "Capteurs" }
+description = { en = "Temperatures and fan speeds from every sensor in the computer: processor, chipset, disks, graphics card, motherboard.", pl = "Temperatury i obroty wentylatorów ze wszystkich czujników w komputerze: procesora, chipsetu, dysków, karty graficznej, płyty głównej.", de = "Temperaturen und Lüfterdrehzahlen aller Sensoren im Computer: Prozessor, Chipsatz, Laufwerke, Grafikkarte, Hauptplatine.", es = "Temperaturas y velocidad de los ventiladores de todos los sensores del ordenador: procesador, chipset, discos, tarjeta gráfica, placa base.", lt = "Visų kompiuterio jutiklių temperatūros ir ventiliatorių greičiai: procesoriaus, mikroschemų rinkinio, diskų, vaizdo plokštės, pagrindinės plokštės.", lv = "Temperatūras un ventilatoru ātrumi no visiem datora sensoriem: procesora, mikroshēmojuma, diskiem, grafiskās kartes, mātesplates.", et = "Temperatuurid ja ventilaatorite kiirused kõigilt arvuti anduritelt: protsessor, kiibistik, kettad, graafikakaart, emaplaat.", nb = "Temperaturer og viftehastigheter fra alle sensorene i datamaskinen: prosessor, brikkesett, disker, grafikkort, hovedkort.", fr = "Températures et vitesses des ventilateurs de tous les capteurs de l'ordinateur : processeur, chipset, disques, carte graphique, carte mère." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "temperature"
+places = ["panel", "desktop"]
+
+[[settings]]
+key = "sensor"
+type = "string"
+default = ""
+label = { en = "Sensor on the panel", pl = "Czujnik na pasku", de = "Sensor in der Leiste", es = "Sensor en el panel", lt = "Jutiklis skydelyje", lv = "Sensors panelī", et = "Andur paneelil", nb = "Sensor i panelet", fr = "Capteur sur le panneau" }
+help = { en = "Part of its name as the tile shows it, for example nvme or Package. Empty: the hottest one.", pl = "Część nazwy, jaką pokazuje kafelek, na przykład nvme albo Package. Puste: najcieplejszy.", de = "Ein Teil seines Namens, wie die Kachel ihn zeigt, zum Beispiel nvme oder Package. Leer: der heißeste.", es = "Parte de su nombre tal como lo muestra el mosaico, por ejemplo nvme o Package. Vacío: el más caliente.", lt = "Pavadinimo dalis, kaip ją rodo plytelė, pavyzdžiui, nvme arba Package. Tuščia: karščiausias.", lv = "Daļa no nosaukuma, kā to rāda flīze, piemēram, nvme vai Package. Tukšs: karstākais.", et = "Osa nimest, nagu paan seda näitab, näiteks nvme või Package. Tühi: kõige kuumem.", nb = "En del av navnet slik flisen viser det, for eksempel nvme eller Package. Tomt: den varmeste.", fr = "Une partie de son nom tel que la tuile l'affiche, par exemple nvme ou Package. Vide : le plus chaud." }
+
+[[settings]]
+key = "all"
+type = "bool"
+default = false
+label = { en = "Every sensor on the tile (not only the main one of each chip)", pl = "Wszystkie czujniki na kafelku (nie tylko główny każdego układu)", de = "Alle Sensoren auf der Kachel (nicht nur den wichtigsten jedes Chips)", es = "Todos los sensores en el mosaico (no solo el principal de cada chip)", lt = "Visi jutikliai plytelėje (ne tik pagrindinis kiekvienos mikroschemos)", lv = "Visi sensori uz flīzes (ne tikai katras mikroshēmas galvenais)", et = "Kõik andurid paanil (mitte ainult iga kiibi peamine)", nb = "Alle sensorer på flisen (ikke bare hovedsensoren for hver brikke)", fr = "Tous les capteurs sur la tuile (pas seulement le principal de chaque puce)" }
+
+[[settings]]
+key = "unit"
+type = "choice"
+default = "c"
+label = { en = "Unit", pl = "Jednostka", de = "Einheit", es = "Unidad", lt = "Vienetas", lv = "Mērvienība", et = "Ühik", nb = "Enhet", fr = "Unité" }
+choices = [
+  { value = "c", label = { en = "Celsius", pl = "Celsjusz", de = "Celsius", es = "Celsius", lt = "Celsijus", lv = "Celsijs", et = "Celsius", nb = "Celsius", fr = "Celsius" } },
+  { value = "f", label = { en = "Fahrenheit", pl = "Fahrenheit", de = "Fahrenheit", es = "Fahrenheit", lt = "Farenheitas", lv = "Fārenheits", et = "Fahrenheit", nb = "Fahrenheit", fr = "Fahrenheit" } },
+]
+
+[[settings]]
+key = "warn"
+type = "int"
+default = 85
+min = 40
+max = 110
+label = { en = "Warn above (°C)", pl = "Ostrzegaj powyżej (°C)", de = "Warnen über (°C)", es = "Avisar por encima de (°C)", lt = "Įspėti virš (°C)", lv = "Brīdināt virs (°C)", et = "Hoiata üle (°C)", nb = "Varsle over (°C)", fr = "Avertir au-dessus de (°C)" }
+
+[[settings]]
+key = "interval"
+type = "int"
+default = 5
+min = 1
+max = 60
+label = { en = "Refresh every (seconds)", pl = "Odświeżanie co (sekundy)", de = "Aktualisieren alle (Sekunden)", es = "Actualizar cada (segundos)", lt = "Atnaujinti kas (sekundės)", lv = "Atjaunot ik pēc (sekundes)", et = "Värskenda iga (sekundit)", nb = "Oppdater hvert (sekunder)", fr = "Actualiser toutes les (secondes)" }
