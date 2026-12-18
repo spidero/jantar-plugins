@@ -8,6 +8,7 @@
 --   h.files_from(path, file)      the same, from a file in tests/NAME/
 --   h.commands[command] = {out, code}, h.urls[url] = body   for jantar.run, jantar.fetch
 --   h.dirs[dir] = {names}         for jantar.list
+--   h.spawned                     the commands given to jantar.spawn, in order
 --   h.lang = "pl"                 for jantar.lang
 --   local p = h.load(settings)    the plugin, after p.init(settings with plugin.toml's defaults)
 --   h.tick(n)                     fires the timers due (n rounds, default 1)
@@ -18,7 +19,7 @@
 
 local name = assert(arg[1], "usage: lua5.4 tests/harness.lua NAME")
 local root = arg[0]:match("^(.*)/tests/harness%.lua$") or "."
-local h = { files = {}, commands = {}, urls = {}, dirs = {}, lang = "en", logs = {} }
+local h = { files = {}, commands = {}, urls = {}, dirs = {}, lang = "en", logs = {}, spawned = {} }
 local timers = {}
 local failures = 0
 
@@ -161,7 +162,11 @@ local jantar = {
       if body then fn(body) else fn(nil, "HTTP 404") end
     end
   end,
-  spawn = function() return true end,
+  spawn = function(command)
+    assert(type(command) == "string", "jantar.spawn(command)")
+    h.spawned[#h.spawned + 1] = command
+    return true
+  end,
   list = function(dir)
     local names = h.dirs[dir]
     if not names then return nil, dir .. ": No such file or directory" end

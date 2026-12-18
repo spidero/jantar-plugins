@@ -26,6 +26,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `disk` | how full the disks are (`df`), a warning when one is almost full | panel, desktop |
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
 | `net-speed` | download and upload speed of the connection in use (`/proc/net/dev`), with a chart | panel, desktop |
+| `updates` | how many package updates are waiting (apt, pacman with `checkupdates`, dnf, apk), security ones apart; a click opens the upgrade in a terminal | panel, desktop |
 | `weather` | the weather now and tomorrow for a city, from [Open-Meteo](https://open-meteo.com) (no account; the city's name and its coordinates are sent there) | panel, desktop |
 
 ## Writing a plugin
