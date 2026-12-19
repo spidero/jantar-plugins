@@ -30,6 +30,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
 | `name-days` | whose name day it is today, tomorrow and the day after, from the Polish calendar (offline; names from [panpepson/imieniny](https://github.com/panpepson/imieniny), MIT) | panel, desktop |
 | `net-speed` | download and upload speed of the connection in use (`/proc/net/dev`), with a chart | panel, desktop |
+| `notes` | sticky notes: click one to write on it, its menu changes the color or adds another note; each note is a plain text file in `~/.local/share/jantar/plugin-data/notes/` (needs Jantar 0.13) | desktop |
 | `pomodoro` | a focus timer: work, short breaks, a long one every fourth round, a notification at the end of each part; a click starts and pauses it | panel, desktop |
 | `sensors` | temperatures and fan speeds of every hwmon sensor (processor, chipset, disks, graphics card, motherboard), a warning when hot | panel, desktop |
 | `updates` | how many package updates are waiting (apt, pacman with `checkupdates`, dnf, apk), security ones apart; a click opens the upgrade in a terminal | panel, desktop |
@@ -51,7 +52,8 @@ tests/<name>/test.lua          its tests, on recorded data
 `tools/check.sh` runs what CI runs: `luac -p`, the catalog's checks of `plugin.toml`
 (from Jantar's `tools/plugin-index.py`, in `../jantar` or `JANTAR_SRC`), and the tests,
 through `tests/harness.lua`. The harness gives the plugin a fake `jantar` table that
-answers from recorded files, command outputs and downloads. It also loads the plugin with
+answers from recorded files, command outputs and downloads, and keeps the plugin's data
+files (`jantar.save`, `jantar.load`, `jantar.delete`) in `h.data`. It also loads the plugin with
 only the libraries the shell allows. See `tests/memory/test.lua` for an example.
 
 To add a plugin, send a pull request. Raise `version` in `plugin.toml` with every

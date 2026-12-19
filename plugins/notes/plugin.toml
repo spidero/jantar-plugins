@@ -1,0 +1,21 @@
+version = "1.0.0"
+title = { en = "Note", pl = "Karteczka", de = "Notiz", es = "Nota", lt = "Lapelis", lv = "Piezīme", et = "Märge", nb = "Lapp", fr = "Note" }
+description = { en = "Sticky notes on the desktop: click a note to write on it, right-click it to change its color or add another one. Notes are kept as plain text files.", pl = "Żółte karteczki na pulpicie: kliknij karteczkę, żeby na niej pisać, prawym przyciskiem zmienisz kolor albo dodasz kolejną. Karteczki są zapisywane jako zwykłe pliki tekstowe.", de = "Haftnotizen auf dem Desktop: Klicke auf eine Notiz, um darauf zu schreiben, mit einem Rechtsklick änderst du ihre Farbe oder fügst eine weitere hinzu. Notizen werden als einfache Textdateien gespeichert.", es = "Notas adhesivas en el escritorio: haz clic en una nota para escribir en ella; con el botón derecho cambias su color o añades otra. Las notas se guardan como archivos de texto simples.", lt = "Lipnūs lapeliai darbalaukyje: spustelėkite lapelį ir rašykite, dešiniuoju mygtuku pakeisite spalvą arba pridėsite kitą. Lapeliai saugomi kaip paprasti tekstiniai failai.", lv = "Līmlapiņas uz darbvirsmas: noklikšķiniet uz piezīmes, lai rakstītu, ar labo pogu mainiet tās krāsu vai pievienojiet vēl vienu. Piezīmes tiek glabātas kā vienkārši teksta faili.", et = "Kleepmärkmed töölaual: klõpsa märkmel, et sellele kirjutada, paremklõpsuga muudad värvi või lisad uue. Märkmed salvestatakse lihtsate tekstifailidena.", nb = "Gule lapper på skrivebordet: klikk på en lapp for å skrive på den, høyreklikk for å endre fargen eller legge til en ny. Lappene lagres som vanlige tekstfiler.", fr = "Des notes autocollantes sur le bureau : cliquez sur une note pour y écrire, un clic droit change sa couleur ou en ajoute une autre. Les notes sont enregistrées en fichiers texte simples." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "accessories-text-editor"
+places = ["desktop"]
+multiple = true
+
+[[settings]]
+key = "color"
+type = "choice"
+default = "yellow"
+label = { en = "Color of a new note", pl = "Kolor nowej karteczki", de = "Farbe einer neuen Notiz", es = "Color de una nota nueva", lt = "Naujo lapelio spalva", lv = "Jaunas piezīmes krāsa", et = "Uue märkme värv", nb = "Farge på en ny lapp", fr = "Couleur d'une nouvelle note" }
+choices = [
+  { value = "yellow", label = { en = "Yellow", pl = "Żółty", de = "Gelb", es = "Amarillo", lt = "Geltona", lv = "Dzeltena", et = "Kollane", nb = "Gul", fr = "Jaune" } },
+  { value = "pink", label = { en = "Pink", pl = "Różowy", de = "Rosa", es = "Rosa", lt = "Rožinė", lv = "Rozā", et = "Roosa", nb = "Rosa", fr = "Rose" } },
+  { value = "green", label = { en = "Green", pl = "Zielony", de = "Grün", es = "Verde", lt = "Žalia", lv = "Zaļa", et = "Roheline", nb = "Grønn", fr = "Vert" } },
+  { value = "blue", label = { en = "Blue", pl = "Niebieski", de = "Blau", es = "Azul", lt = "Mėlyna", lv = "Zila", et = "Sinine", nb = "Blå", fr = "Bleu" } },
+  { value = "orange", label = { en = "Orange", pl = "Pomarańczowy", de = "Orange", es = "Naranja", lt = "Oranžinė", lv = "Oranža", et = "Oranž", nb = "Oransje", fr = "Orange" } },
+]
