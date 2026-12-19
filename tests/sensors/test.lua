@@ -26,9 +26,9 @@ chip(3, "coretemp", {
   temp5_input = 38000, temp5_label = "Core 3",
 })
 local p = h.load()
-h.eq(p.view("panel"), { text = "40°C", icon = "temperature", dim = false }, "panel: the hottest")
-h.eq(p.view("desktop").lines, { "pch_skylake temp1  38°C", "coretemp Package id 0  40°C" },
-  "tile: the hottest of each chip")
+h.eq(p.view("panel"), { text = "40°C", icon = "temperature", dim = false }, "panel: the processor")
+h.eq(p.view("desktop").lines, { "coretemp Package id 0  40°C", "pch_skylake temp1  38°C" },
+  "tile: the hottest of each chip, the processor first")
 p = h.load({ all = true })
 h.eq(#p.view("desktop").lines, 6, "tile: every sensor")
 
@@ -38,16 +38,16 @@ h.dirs["/sys/class/hwmon"] = { "hwmon10", "hwmon2", "hwmon3", "hwmon4" }
 chip(2, "nvme", { temp1_input = 41850, temp1_label = "Composite", temp2_input = 44850, temp2_label = "Sensor 1" })
 chip(3, "nvme", { temp1_input = 35850, temp1_label = "Composite" })
 chip(4, "k10temp", { temp1_input = 62250, temp1_label = "Tctl" })
-chip(10, "nct6798", { temp1_input = 127000, fan1_input = 0, fan2_input = 1180, temp2_input = 33000, temp2_label = "SYSTIN" })
+chip(10, "nct6798", { temp1_input = 127000, fan1_input = 0, fan2_input = 1180, temp2_input = 33000, temp2_label = "SYSTIN", temp2_max = 115000 })
 p = h.load()
 h.eq(p.view("desktop").lines, {
+  "k10temp Tctl  62°C",
   "nvme Sensor 1  45°C",
   "nvme Composite 2  36°C",
-  "k10temp Tctl  62°C",
-  "nct6798 fan2  1180 RPM",
   "nct6798 SYSTIN  33°C",
-}, "tile: in hwmon order, a second disk numbered, an empty fan header and an unwired sensor left out")
-h.eq(p.view("panel").text, "62°C", "panel: the hottest of all")
+  "nct6798 fan2  1180 RPM",
+}, "tile: processor, disks, motherboard, fans; a second disk numbered, an empty fan header and an unwired sensor left out")
+h.eq(p.view("panel").text, "62°C", "panel: the processor")
 p = h.load({ sensor = "COMPOSITE 2", unit = "f" })
 h.eq(p.view("panel").text, "97°F", "panel: a chosen sensor, Fahrenheit")
 p = h.load({ sensor = "fan2" })
@@ -57,9 +57,41 @@ h.eq(p.view("panel"), { text = "1180 RPM", icon = "fan", dim = false }, "panel: 
 h.files["/sys/class/hwmon/hwmon4/temp1_input"] = "91000\n"
 h.tick()
 local tile = p.view("desktop")
-h.eq({ tile.text, tile.dim, tile.lines[3] }, { "1180 RPM !", true, "k10temp Tctl  91°C !" }, "too hot: a warning")
+h.eq({ tile.text, tile.dim, tile.lines[1] }, { "1180 RPM !", true, "k10temp Tctl  91°C !" }, "too hot: a warning")
 p = h.load({ warn = 95 })
 h.eq(p.view("panel").dim, false, "a higher threshold")
+
+-- Recorded on a desktop (Ryzen, Radeon, nct6795): the motherboard chip reports inputs that are
+-- not wired (AUXTIN1/2 at 113-114 °C with no limit, SYSTIN at 127 °C, PCH_* at 0 °C, AUXTIN3
+-- below zero). They are left out, so no false warning; the processor leads.
+h.dirs["/sys/class/hwmon"] = { "hwmon0", "hwmon1", "hwmon2" }
+chip(0, "amdgpu", { temp1_input = 56000, temp1_label = "edge", fan1_input = 1070 })
+chip(1, "nct6795", {
+  temp1_input = 127000, temp1_label = "SYSTIN", temp1_max = 0,
+  temp2_input = 31000, temp2_label = "CPUTIN", temp2_max = 115000,
+  temp3_input = 42000, temp3_label = "AUXTIN0", temp3_max = 115000,
+  temp4_input = 113000, temp4_label = "AUXTIN1",
+  temp5_input = 114000, temp5_label = "AUXTIN2",
+  temp6_input = -3000, temp6_label = "AUXTIN3",
+  temp7_input = 36000, temp7_label = "SMBUSMASTER 0",
+  temp8_input = 0, temp8_label = "PCH_CHIP_CPU_MAX_TEMP",
+  temp9_input = 0, temp9_label = "PCH_CHIP_TEMP",
+  temp13_input = 36125, temp13_label = "TSI0_TEMP",
+  fan1_input = 1133, fan2_input = 835, fan3_input = 0,
+})
+chip(2, "k10temp", { temp1_input = 36250, temp1_label = "Tctl", temp3_input = 43000, temp3_label = "Tccd1" })
+p = h.load()
+h.eq(p.view("panel"), { text = "43°C", icon = "temperature", dim = false }, "unwired: the processor, no warning")
+h.eq(p.view("desktop").lines, {
+  "k10temp Tccd1  43°C",
+  "amdgpu edge  56°C",
+  "nct6795 AUXTIN0  42°C",
+  "amdgpu fan1  1070 RPM",
+  "nct6795 fan1  1133 RPM",
+  "nct6795 fan2  835 RPM",
+}, "unwired: left out of the tile")
+p = h.load({ sensor = "AUXTIN2" })
+h.eq(p.view("panel").text, "43°C", "unwired: cannot be chosen either")
 
 -- No sensors (a virtual machine): hidden.
 h.dirs["/sys/class/hwmon"] = {}
