@@ -8,6 +8,7 @@
 --   h.files_from(path, file)      the same, from a file in tests/NAME/
 --   h.commands[command] = {out, code}, h.urls[url] = body   for jantar.run, jantar.fetch
 --   h.dirs[dir] = {names}         for jantar.list
+--   h.data[name] = text           the plugin's data files (jantar.save, load, delete)
 --   h.spawned                     the commands given to jantar.spawn, in order
 --   h.lang = "pl"                 for jantar.lang
 --   local p = h.load(settings)    the plugin, after p.init(settings with plugin.toml's defaults)
@@ -19,7 +20,7 @@
 
 local name = assert(arg[1], "usage: lua5.4 tests/harness.lua NAME")
 local root = arg[0]:match("^(.*)/tests/harness%.lua$") or "."
-local h = { files = {}, commands = {}, urls = {}, dirs = {}, lang = "en", logs = {}, spawned = {} }
+local h = { files = {}, commands = {}, urls = {}, dirs = {}, data = {}, lang = "en", logs = {}, spawned = {} }
 local timers = {}
 local failures = 0
 
@@ -171,6 +172,23 @@ local jantar = {
     local names = h.dirs[dir]
     if not names then return nil, dir .. ": No such file or directory" end
     return names
+  end,
+  save = function(file, text)
+    assert(type(file) == "string" and type(text) == "string", "jantar.save(name, text)")
+    assert(file:match("^[%w_-][%w._-]*$") and #file <= 64, "jantar.save: bad file name " .. file)
+    assert(#text <= 64 * 1024, "jantar.save: larger than 64 KiB")
+    h.data[file] = text
+    return true
+  end,
+  load = function(file)
+    assert(file:match("^[%w_-][%w._-]*$") and #file <= 64, "jantar.load: bad file name " .. file)
+    return h.data[file]
+  end,
+  delete = function(file)
+    assert(file:match("^[%w_-][%w._-]*$") and #file <= 64, "jantar.delete: bad file name " .. file)
+    local had = h.data[file] ~= nil
+    h.data[file] = nil
+    return had
   end,
   json = json,
   lang = function() return h.lang end,
