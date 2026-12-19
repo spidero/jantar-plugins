@@ -7,6 +7,7 @@ h.eq(v.body, "", "a new note is empty")
 h.eq(v.lines, { "Click to write…" }, "an empty note shows a hint")
 h.eq(v.background, "#f6e27a", "a new note is yellow")
 h.ok(v.editable, "a note is editable")
+h.eq(v.title, false, "a note has no heading")
 h.eq(#v.menu, 4, "the menu offers the four other colors")
 h.eq(v.menu[1], { "pink", "Color: pink" }, "the first other color")
 

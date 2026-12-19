@@ -96,6 +96,7 @@ function p.view(place, id)
   end
   return {
     text = "",
+    title = false, -- a bare note, no heading
     body = text,
     lines = text == "" and { tr.hint } or nil,
     editable = true,
