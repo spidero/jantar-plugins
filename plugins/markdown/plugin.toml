@@ -1,0 +1,9 @@
+version = "1.0.0"
+title = { en = "Markdown", pl = "Markdown", de = "Markdown", es = "Markdown", lt = "Markdown", lv = "Markdown", et = "Markdown", nb = "Markdown", fr = "Markdown" }
+description = { en = "Markdown files in amber's viewer (F3): headings, paragraphs, lists, quotes, code and tables; Tab shows the file as it is. Needs Jantar 0.14.", pl = "Pliki Markdown w podglądzie ambera (F3): nagłówki, akapity, listy, cytaty, kod i tabele; Tab pokazuje plik bez zmian. Wymaga Jantara 0.14.", de = "Markdown-Dateien in ambers Betrachter (F3): Überschriften, Absätze, Listen, Zitate, Code und Tabellen; Tab zeigt die Datei unverändert. Benötigt Jantar 0.14.", es = "Archivos Markdown en el visor de amber (F3): títulos, párrafos, listas, citas, código y tablas; Tab muestra el archivo tal cual. Requiere Jantar 0.14.", lt = "Markdown failai amber peržiūroje (F3): antraštės, pastraipos, sąrašai, citatos, kodas ir lentelės; Tab rodo failą tokį, koks jis yra. Reikia Jantar 0.14.", lv = "Markdown faili amber skatītājā (F3): virsraksti, rindkopas, saraksti, citāti, kods un tabulas; Tab rāda failu, kāds tas ir. Vajadzīgs Jantar 0.14.", et = "Markdowni failid amberi vaaturis (F3): pealkirjad, lõigud, loendid, tsitaadid, kood ja tabelid; Tab näitab faili muutmata kujul. Vajab Jantar 0.14.", nb = "Markdown-filer i ambers visning (F3): overskrifter, avsnitt, lister, sitater, kode og tabeller; Tab viser filen som den er. Krever Jantar 0.14.", fr = "Fichiers Markdown dans la visionneuse d'amber (F3) : titres, paragraphes, listes, citations, code et tableaux ; Tab affiche le fichier tel quel. Nécessite Jantar 0.14." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "text-x-generic"
+places = ["amber"]
+match = ["text/markdown", "*.md", "*.markdown", "*.mkd"]
+preview = true

@@ -4,7 +4,7 @@
 --
 -- loads tests/NAME/test.lua, which gets the harness `h` as its argument:
 --
---   h.files[path] = text          what jantar.read(path) returns
+--   h.files[path] = text          what jantar.read(path) returns (and read_bytes parts of)
 --   h.files_from(path, file)      the same, from a file in tests/NAME/
 --   h.commands[command] = {out, code}, h.urls[url] = body   for jantar.run, jantar.fetch
 --   h.dirs[dir] = {names}         for jantar.list
@@ -145,7 +145,14 @@ local jantar = {
   read = function(path)
     local t = h.files[path]
     if t == nil then return nil, path .. ": No such file or directory" end
-    return t
+    return t:sub(1, 65536) -- as Jantar: at most 64 KiB
+  end,
+  read_bytes = function(path, offset, len)
+    assert(math.type(offset) == "integer" and offset >= 0 and math.type(len) == "integer"
+      and len >= 1 and len <= 65536, "read_bytes: an offset from 0 and a length from 1 to 65536")
+    local t = h.files[path]
+    if t == nil then return nil, path .. ": No such file or directory" end
+    return t:sub(offset + 1, offset + len)
   end,
   timer = function(seconds, fn)
     assert(type(seconds) == "number" and type(fn) == "function", "jantar.timer(seconds, fn)")

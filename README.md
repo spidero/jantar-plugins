@@ -1,7 +1,8 @@
 # Jantar plugins
 
 The plugin catalog of [Jantar](https://github.com/spidero/jantar), a lightweight
-graphical shell for Wayland. Plugins add widgets to the panel and tiles to the desktop.
+graphical shell for Wayland. Plugins add widgets to the panel and tiles to the desktop,
+and columns and file views to amber, the file manager.
 
 ## Installing a plugin
 
@@ -26,6 +27,9 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `disk` | how full the disks are (`df`), a warning when one is almost full | panel, desktop |
 | `exchange-rates` | average exchange rates in złoty from the National Bank of Poland (NBP, table A), with the change since the day before | panel, desktop |
 | `gpu` | load of the graphics card, its memory and temperature, with a chart (AMD in sysfs, NVIDIA through `nvidia-smi`, Intel's clock); a sleeping card is not woken up | panel, desktop |
+| `image-info` | columns for amber: a picture's dimensions and the date a photo was taken (EXIF), from the start of the file (PNG, JPEG, GIF, WebP, BMP); View > Columns in amber shows them (needs Jantar 0.14) | amber |
+| `json` | JSON files in amber's viewer (F3), indented, keys in the file's order; Tab shows the file as it is (needs Jantar 0.14) | amber |
+| `markdown` | Markdown files in amber's viewer (F3): headings, paragraphs, lists, quotes, code and tables (needs Jantar 0.14) | amber |
 | `media` | the song or video playing (MPRIS, through `playerctl`), play/pause and next on a click | panel, desktop |
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
 | `name-days` | whose name day it is today, tomorrow and the day after, from the Polish calendar (offline; names from [panpepson/imieniny](https://github.com/panpepson/imieniny), MIT) | panel, desktop |
