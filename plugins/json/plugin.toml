@@ -1,0 +1,9 @@
+version = "1.0.0"
+title = { en = "JSON", pl = "JSON", de = "JSON", es = "JSON", lt = "JSON", lv = "JSON", et = "JSON", nb = "JSON", fr = "JSON" }
+description = { en = "JSON files in amber's viewer (F3), indented, one value a line, keys in the file's order; Tab shows the file as it is. Needs Jantar 0.14.", pl = "Pliki JSON w podglądzie ambera (F3), z wcięciami, jedna wartość w linii, klucze w kolejności z pliku; Tab pokazuje plik bez zmian. Wymaga Jantara 0.14.", de = "JSON-Dateien in ambers Betrachter (F3), eingerückt, ein Wert pro Zeile, Schlüssel in der Reihenfolge der Datei; Tab zeigt die Datei unverändert. Benötigt Jantar 0.14.", es = "Archivos JSON en el visor de amber (F3), con sangría, un valor por línea, claves en el orden del archivo; Tab muestra el archivo tal cual. Requiere Jantar 0.14.", lt = "JSON failai amber peržiūroje (F3), su įtraukomis, viena reikšmė eilutėje, raktai failo tvarka; Tab rodo failą tokį, koks jis yra. Reikia Jantar 0.14.", lv = "JSON faili amber skatītājā (F3), ar atkāpēm, viena vērtība rindā, atslēgas faila secībā; Tab rāda failu, kāds tas ir. Vajadzīgs Jantar 0.14.", et = "JSON-failid amberi vaaturis (F3), taandega, üks väärtus reas, võtmed faili järjekorras; Tab näitab faili muutmata kujul. Vajab Jantar 0.14.", nb = "JSON-filer i ambers visning (F3), med innrykk, én verdi per linje, nøkler i filens rekkefølge; Tab viser filen som den er. Krever Jantar 0.14.", fr = "Fichiers JSON dans la visionneuse d'amber (F3), indentés, une valeur par ligne, clés dans l'ordre du fichier ; Tab affiche le fichier tel quel. Nécessite Jantar 0.14." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "text-x-script"
+places = ["amber"]
+match = ["application/json", "*.json", "*.jsonl", "*.geojson"]
+preview = true

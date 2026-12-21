@@ -1,0 +1,18 @@
+version = "1.0.0"
+title = { en = "Image information", pl = "Informacje o obrazach", de = "Bildinformationen", es = "Información de imágenes", lt = "Paveikslėlių informacija", lv = "Attēlu informācija", et = "Pildi teave", nb = "Bildeinformasjon", fr = "Informations sur les images" }
+description = { en = "Columns for amber: a picture's dimensions and the date a photo was taken (EXIF), read from the start of the file (PNG, JPEG, GIF, WebP, BMP). Needs Jantar 0.14.", pl = "Kolumny w amberze: wymiary obrazu i data zrobienia zdjęcia (EXIF), odczytane z początku pliku (PNG, JPEG, GIF, WebP, BMP). Wymaga Jantara 0.14.", de = "Spalten für amber: die Abmessungen eines Bildes und das Aufnahmedatum eines Fotos (EXIF), aus dem Anfang der Datei gelesen (PNG, JPEG, GIF, WebP, BMP). Benötigt Jantar 0.14.", es = "Columnas para amber: las dimensiones de una imagen y la fecha en que se tomó una foto (EXIF), leídas del inicio del archivo (PNG, JPEG, GIF, WebP, BMP). Requiere Jantar 0.14.", lt = "Stulpeliai amber: paveikslėlio matmenys ir nuotraukos darymo data (EXIF), nuskaityti iš failo pradžios (PNG, JPEG, GIF, WebP, BMP). Reikia Jantar 0.14.", lv = "Kolonnas amber: attēla izmēri un fotoattēla uzņemšanas datums (EXIF), nolasīti no faila sākuma (PNG, JPEG, GIF, WebP, BMP). Vajadzīgs Jantar 0.14.", et = "Veerud amberile: pildi mõõtmed ja foto pildistamise kuupäev (EXIF), loetud faili algusest (PNG, JPEG, GIF, WebP, BMP). Vajab Jantar 0.14.", nb = "Kolonner i amber: bildets dimensjoner og datoen et foto ble tatt (EXIF), lest fra starten av filen (PNG, JPEG, GIF, WebP, BMP). Krever Jantar 0.14.", fr = "Colonnes pour amber : les dimensions d'une image et la date de prise d'une photo (EXIF), lues au début du fichier (PNG, JPEG, GIF, WebP, BMP). Nécessite Jantar 0.14." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "image-x-generic"
+places = ["amber"]
+match = ["image/*", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.bmp"]
+
+[[columns]]
+id = "size"
+title = { en = "Dimensions", pl = "Wymiary", de = "Abmessungen", es = "Dimensiones", lt = "Matmenys", lv = "Izmēri", et = "Mõõtmed", nb = "Dimensjoner", fr = "Dimensions" }
+width = 11
+
+[[columns]]
+id = "taken"
+title = { en = "Taken", pl = "Zrobione", de = "Aufgenommen", es = "Tomada", lt = "Padaryta", lv = "Uzņemts", et = "Pildistatud", nb = "Tatt", fr = "Prise le" }
+width = 16
