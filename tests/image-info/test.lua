@@ -66,3 +66,74 @@ h.eq(cols("/m.jpg", "\255\216\255\224\0"), {}, "a cut JPEG: empty cells")
 h.files["/none.png"] = nil
 h.eq({ p.column("size", "/none.png", info("/none.png")) }, {}, "a file that cannot be read: an empty cell")
 h.eq(p.column("other", "/a.png", info("/a.png")), nil, "an unknown column: nothing")
+
+-- The sidebar's details: a TIFF block with values beyond 4 bytes in a data area after
+-- the directories (camera, exposure, GPS).
+local function tiff_full(little, dirs)
+  local e = little and "<" or ">"
+  -- dirs: { {tag, kind, count, value bytes or a dir index (pointer)}, ... } per directory
+  local sizes, at = {}, 8
+  for i, d in ipairs(dirs) do sizes[i] = at at = at + 2 + #d * 12 + 4 end
+  local data, places = "", {}
+  for i, d in ipairs(dirs) do
+    places[i] = {}
+    for k, en in ipairs(d) do
+      if type(en[4]) == "string" and #en[4] > 4 then
+        places[i][k] = at + #data
+        data = data .. en[4]
+      end
+    end
+  end
+  local out = (little and "II" or "MM") .. string.pack(e .. "I2I4", 42, 8)
+  for i, d in ipairs(dirs) do
+    out = out .. string.pack(e .. "I2", #d)
+    for k, en in ipairs(d) do
+      local v = en[4]
+      local field
+      if type(v) == "number" then field = string.pack(e .. "I4", sizes[v])
+      elseif #v > 4 then field = string.pack(e .. "I4", places[i][k])
+      else field = v .. ("\0"):rep(4 - #v) end
+      out = out .. string.pack(e .. "I2I2I4", en[1], en[2], en[3]) .. field
+    end
+    out = out .. string.pack(e .. "I4", 0)
+  end
+  return out .. data
+end
+
+local function rat(little, ...)
+  local s = ""
+  for _, pair in ipairs({ ... }) do s = s .. string.pack((little and "<" or ">") .. "I4I4", pair[1], pair[2]) end
+  return s
+end
+
+local function detail_rows(path, data)
+  h.files[path] = data
+  local out = {}
+  for _, r in ipairs(p.details(path, info(path))) do out[r[1]] = r[2] end
+  return out
+end
+
+local L = true
+local camera = tiff_full(L, {
+  { -- IFD0
+    { 0x010F, 2, 6, "Canon\0" }, { 0x0110, 2, 13, "Canon EOS R6\0" }, { 0x0112, 3, 1, string.pack("<I2", 1) },
+    { 0x8769, 4, 1, 2 }, { 0x8825, 4, 1, 3 },
+  },
+  { -- EXIF
+    { 0x829A, 5, 1, rat(L, { 1, 250 }) }, { 0x829D, 5, 1, rat(L, { 28, 10 }) }, { 0x8827, 3, 1, string.pack("<I2", 400) },
+    { 0x9003, 2, 20, "2024:07:14 18:42:07\0" }, { 0x920A, 5, 1, rat(L, { 50, 1 }) }, { 0xA434, 2, 15, "RF50mm F1.8 STM\0" },
+  },
+  { -- GPS
+    { 1, 2, 2, "N\0" }, { 2, 5, 3, rat(L, { 49, 1 }, { 17, 1 }, { 5640, 100 }) },
+    { 3, 2, 2, "E\0" }, { 4, 5, 3, rat(L, { 22, 1 }, { 26, 1 }, { 31, 1 }) },
+    { 5, 1, 1, "\0" }, { 6, 5, 1, rat(L, { 1205, 1 }) },
+  },
+})
+h.lang = "pl"
+h.eq(detail_rows("/camera.jpg", jpeg(6000, 4000, camera)), {
+  ["Wymiary"] = "6000 × 4000 (24 Mpx)", ["Zrobione"] = "2024-07-14 18:42", ["Aparat"] = "Canon EOS R6",
+  ["Obiektyw"] = "RF50mm F1.8 STM", ["Ekspozycja"] = "f/2,8 · 1/250 s · ISO 400 · 50 mm",
+  ["Miejsce"] = "49,29900° N, 22,44194° E", ["Wysokość"] = "1205 m",
+}, "details: camera, lens, exposure, GPS")
+h.lang = "en"
+h.eq(detail_rows("/plain.png", png(800, 600)), { ["Dimensions"] = "800 × 600" }, "details of a PNG: its dimensions")
