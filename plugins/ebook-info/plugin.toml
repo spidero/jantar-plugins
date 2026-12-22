@@ -1,0 +1,10 @@
+version = "1.0.0"
+title = { en = "E-book information", pl = "Informacje o e-bookach", de = "E-Book-Informationen", es = "Información de libros electrónicos", lt = "E. knygų informacija", lv = "E-grāmatu informācija", et = "E-raamatute teave", nb = "E-bokinformasjon", fr = "Informations sur les livres numériques" }
+description = { en = "Details of an e-book in amber's sidebar: title, author, publisher, date, language, subject, ISBN and whether it has DRM (EPUB, MOBI, AZW). Needs Jantar 0.14.1.", pl = "Szczegóły e-booka w panelu bocznym ambera: tytuł, autor, wydawca, data, język, temat, ISBN i czy ma DRM (EPUB, MOBI, AZW). Wymaga Jantara 0.14.1.", de = "Details eines E-Books in ambers Seitenleiste: Titel, Autor, Verlag, Datum, Sprache, Thema, ISBN und ob es DRM hat (EPUB, MOBI, AZW). Benötigt Jantar 0.14.1.", es = "Detalles de un libro electrónico en la barra lateral de amber: título, autor, editorial, fecha, idioma, tema, ISBN y si tiene DRM (EPUB, MOBI, AZW). Requiere Jantar 0.14.1.", lt = "E. knygos informacija amber šoninėje juostoje: pavadinimas, autorius, leidėjas, data, kalba, tema, ISBN ir ar ji turi DRM (EPUB, MOBI, AZW). Reikia Jantar 0.14.1.", lv = "E-grāmatas informācija amber sānjoslā: nosaukums, autors, izdevējs, datums, valoda, tēma, ISBN un vai tai ir DRM (EPUB, MOBI, AZW). Vajadzīgs Jantar 0.14.1.", et = "E-raamatu üksikasjad amberi külgribal: pealkiri, autor, kirjastaja, kuupäev, keel, teema, ISBN ja kas sellel on DRM (EPUB, MOBI, AZW). Vajab Jantar 0.14.1.", nb = "Detaljer om en e-bok i ambers sidepanel: tittel, forfatter, forlag, dato, språk, emne, ISBN og om den har DRM (EPUB, MOBI, AZW). Krever Jantar 0.14.1.", fr = "Détails d'un livre numérique dans le panneau latéral d'amber : titre, auteur, éditeur, date, langue, sujet, ISBN et présence de DRM (EPUB, MOBI, AZW). Nécessite Jantar 0.14.1." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "accessories-dictionary"
+places = ["amber"]
+category = "documents"
+match = ["application/epub+zip", "*.epub", "*.mobi", "*.azw", "*.azw3"]
+details = true
