@@ -5,6 +5,7 @@ author = "Jantar"
 license = "GPL-3.0-or-later"
 icon = "media-playback-start"
 places = ["panel", "desktop"]
+category = "media"
 requires = ["playerctl"]
 
 [[settings]]
