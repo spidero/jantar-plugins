@@ -48,7 +48,7 @@ A plugin here is a folder:
 
 ```
 plugins/<name>/plugin.lua      the code
-plugins/<name>/plugin.toml     its name, version, places and settings
+plugins/<name>/plugin.toml     its name, version, places, category and settings
 plugins/<name>/screenshot.png  optional, shown in the settings
 tests/<name>/test.lua          its tests, on recorded data
 ```

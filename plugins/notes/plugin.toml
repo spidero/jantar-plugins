@@ -5,6 +5,7 @@ author = "Jantar"
 license = "GPL-3.0-or-later"
 icon = "accessories-text-editor"
 places = ["desktop"]
+category = "tools"
 multiple = true
 
 [[settings]]

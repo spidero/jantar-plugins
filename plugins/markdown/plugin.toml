@@ -5,5 +5,6 @@ author = "Jantar"
 license = "GPL-3.0-or-later"
 icon = "text-x-generic"
 places = ["amber"]
+category = "documents"
 match = ["text/markdown", "*.md", "*.markdown", "*.mkd"]
 preview = true

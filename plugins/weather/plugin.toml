@@ -5,6 +5,7 @@ author = "Jantar"
 license = "GPL-3.0-or-later"
 icon = "weather-few-clouds"
 places = ["panel", "desktop"]
+category = "information"
 
 [[settings]]
 key = "city"
