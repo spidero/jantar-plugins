@@ -287,6 +287,10 @@ local function deb(path, name)
       elseif data and member == "control.tar.gz" then
         local t = gunzip(data)
         control = t and tar_file(t, "control")
+      elseif data and jantar.unpack and (member == "control.tar.xz" or member == "control.tar.zst") then
+        -- Unpacked by amber (Jantar 0.15); older ones leave it to the file's name.
+        local t = jantar.unpack(data, member:sub(-2) == "xz" and "xz" or "zstd")
+        control = t and tar_file(t, "control")
       end
     end
   end

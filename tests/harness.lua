@@ -10,6 +10,9 @@
 --   h.dirs[dir] = {names}         for jantar.list
 --   h.data[name] = text           the plugin's data files (jantar.save, load, delete)
 --   h.spawned                     the commands given to jantar.spawn, in order
+--   h.unpack_from(format, packed, plain)   jantar.unpack(<packed's bytes>, format) gives
+--                                 plain's bytes (files in tests/NAME/, made with xz, zstd,
+--                                 brotli); other data is "not recorded"
 --   h.lang = "pl"                 for jantar.lang
 --   local p = h.load(settings)    the plugin, after p.init(settings with plugin.toml's defaults)
 --   h.tick(n)                     fires the timers due (n rounds, default 1)
@@ -21,6 +24,7 @@
 local name = assert(arg[1], "usage: lua5.4 tests/harness.lua NAME")
 local root = arg[0]:match("^(.*)/tests/harness%.lua$") or "."
 local h = { files = {}, commands = {}, urls = {}, dirs = {}, data = {}, lang = "en", logs = {}, spawned = {} }
+local unpacked = {}
 local timers = {}
 local failures = 0
 
@@ -33,6 +37,11 @@ end
 
 function h.files_from(path, file)
   h.files[path] = read_file(root .. "/tests/" .. name .. "/" .. file)
+end
+
+function h.unpack_from(format, packed, plain)
+  local dir = root .. "/tests/" .. name .. "/"
+  unpacked[format .. "\0" .. read_file(dir .. packed)] = read_file(dir .. plain)
 end
 
 local function show(v)
@@ -153,6 +162,14 @@ local jantar = {
     local t = h.files[path]
     if t == nil then return nil, path .. ": No such file or directory" end
     return t:sub(offset + 1, offset + len)
+  end,
+  unpack = function(data, format, limit)
+    assert(type(data) == "string" and (format == "xz" or format == "zstd" or format == "brotli"),
+      "jantar.unpack(data, \"xz\"|\"zstd\"|\"brotli\" [, limit])")
+    local plain = unpacked[format .. "\0" .. data]
+    if not plain then return nil, "unpack: not recorded" end
+    limit = math.min(limit or 1048576, 4194304)
+    return plain:sub(1, limit)
   end,
   timer = function(seconds, fn)
     assert(type(seconds) == "number" and type(fn) == "function", "jantar.timer(seconds, fn)")

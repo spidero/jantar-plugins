@@ -31,8 +31,8 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `ebook-info` | details of an e-book in amber's sidebar: title, author, publisher, date, language, subject, ISBN, DRM (EPUB, MOBI, AZW; needs Jantar 0.14.1) | amber |
 | `elf-info` | details of a Linux program or library in amber's sidebar: what it is, the processor, the libraries it needs, soname, loader, symbols, Go or Rust (ELF; needs Jantar 0.14.1) | amber |
 | `exchange-rates` | average exchange rates in złoty from the National Bank of Poland (NBP, table A), with the change since the day before | panel, desktop |
-| `font-info` | details of a font in amber's sidebar: family, style, weight, version, maker, license, glyphs, format (TrueType, OpenType, collections, WOFF; needs Jantar 0.14.1) | amber |
-| `git-info` | for a file in a Git repository, amber's sidebar shows the repository, branch, where it was cloned from and the last commit, read from `.git` without running git (needs Jantar 0.14.1) | amber |
+| `font-info` | details of a font in amber's sidebar: family, style, weight, version, maker, license, glyphs, format (TrueType, OpenType, collections, WOFF; WOFF2 with Jantar 0.15; needs Jantar 0.14.1) | amber |
+| `git-info` | for a file in a Git repository, amber's sidebar shows the repository, branch, where it was cloned from and the last commit, read from `.git`; with Jantar 0.15 also whether the file is changed, asked of `git status` (needs Jantar 0.14.1) | amber |
 | `gpu` | load of the graphics card, its memory and temperature, with a chart (AMD in sysfs, NVIDIA through `nvidia-smi`, Intel's clock); a sleeping card is not woken up | panel, desktop |
 | `image-info` | columns for amber: a picture's dimensions and the date a photo was taken (EXIF), from the start of the file (PNG, JPEG, GIF, WebP, BMP); View > Columns in amber shows them (needs Jantar 0.14); in the sidebar's details also the camera, lens, exposure and GPS place (Jantar 0.14.1) | amber |
 | `json` | JSON files in amber's viewer (F3), indented, keys in the file's order; Tab shows the file as it is (needs Jantar 0.14) | amber |
@@ -44,7 +44,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `net-speed` | download and upload speed of the connection in use (`/proc/net/dev`), with a chart | panel, desktop |
 | `notes` | sticky notes: click one to write on it, its menu changes the color or adds another note; each note is a plain text file in `~/.local/share/jantar/plugin-data/notes/` (needs Jantar 0.13) | desktop |
 | `office-info` | details of an office document in amber's sidebar: title, author, who saved it last, when made and changed, pages, words or sheets, program (DOCX, XLSX, PPTX, ODT, ODS, ODP; needs Jantar 0.14.1) | amber |
-| `package-info` | details of a package in amber's sidebar: name, version, architecture, summary, what it needs, size installed and the version installed here (DEB, RPM, AppImage; needs Jantar 0.14.1) | amber |
+| `package-info` | details of a package in amber's sidebar: name, version, architecture, summary, what it needs, size installed and the version installed here (DEB, RPM, AppImage; DEB packed with xz or zstd with Jantar 0.15; needs Jantar 0.14.1) | amber |
 | `pdf-info` | details of a PDF in amber's sidebar: title, author, subject, pages, page size, when and with what it was made, version, encryption (needs Jantar 0.14.1) | amber |
 | `pomodoro` | a focus timer: work, short breaks, a long one every fourth round, a notification at the end of each part; a click starts and pauses it | panel, desktop |
 | `sensors` | temperatures and fan speeds of every hwmon sensor (processor, chipset, disks, graphics card, motherboard), a warning when hot | panel, desktop |
