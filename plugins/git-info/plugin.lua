@@ -1,7 +1,7 @@
 -- Git in amber's sidebar: for a file inside a Git repository, the repository, the
 -- branch, where it was cloned from and the branch's last commit (its message when the
--- commit is not packed), read from the .git folder. No program is run, so whether the
--- file itself is changed is not told.
+-- commit is not packed), read from the .git folder. Whether the file itself is changed
+-- is asked of git a moment later (`git status`, when git is installed; Jantar 0.15).
 
 local M = {}
 
@@ -10,6 +10,15 @@ local LABELS = {
   branch = { en = "Branch", pl = "Gałąź", de = "Zweig", es = "Rama", lt = "Šaka", lv = "Zars", et = "Haru", nb = "Gren", fr = "Branche" },
   detached = { en = "none (commit %s)", pl = "brak (commit %s)", de = "keiner (Commit %s)", es = "ninguna (commit %s)", lt = "nėra (commit %s)", lv = "nav (commit %s)", et = "puudub (commit %s)", nb = "ingen (commit %s)", fr = "aucune (commit %s)" },
   remote = { en = "Cloned from", pl = "Sklonowane z", de = "Geklont von", es = "Clonado de", lt = "Klonuota iš", lv = "Klonēts no", et = "Kloonitud", nb = "Klonet fra", fr = "Cloné depuis" },
+  state = { en = "State", pl = "Stan", de = "Zustand", es = "Estado", lt = "Būsena", lv = "Stāvoklis", et = "Olek", nb = "Tilstand", fr = "État" },
+  unchanged = { en = "unchanged", pl = "bez zmian", de = "unverändert", es = "sin cambios", lt = "nepakeistas", lv = "nemainīts", et = "muutmata", nb = "uendret", fr = "inchangé" },
+  changed = { en = "changed, not staged", pl = "zmieniony, niedodany", de = "geändert, nicht vorgemerkt", es = "modificado, sin preparar", lt = "pakeistas, neįtrauktas", lv = "mainīts, nav pievienots", et = "muudetud, lisamata", nb = "endret, ikke lagt til", fr = "modifié, non indexé" },
+  staged = { en = "changed, staged for commit", pl = "zmieniony, dodany do commita", de = "geändert, vorgemerkt", es = "modificado, preparado", lt = "pakeistas, įtrauktas", lv = "mainīts, pievienots", et = "muudetud, lisatud", nb = "endret, lagt til", fr = "modifié, indexé" },
+  partly = { en = "changed, partly staged", pl = "zmieniony, częściowo dodany", de = "geändert, teilweise vorgemerkt", es = "modificado, preparado en parte", lt = "pakeistas, iš dalies įtrauktas", lv = "mainīts, daļēji pievienots", et = "muudetud, osaliselt lisatud", nb = "endret, delvis lagt til", fr = "modifié, partiellement indexé" },
+  added = { en = "new, staged for commit", pl = "nowy, dodany do commita", de = "neu, vorgemerkt", es = "nuevo, preparado", lt = "naujas, įtrauktas", lv = "jauns, pievienots", et = "uus, lisatud", nb = "ny, lagt til", fr = "nouveau, indexé" },
+  untracked = { en = "not tracked", pl = "nieśledzony", de = "nicht verfolgt", es = "sin seguimiento", lt = "nesekamas", lv = "neizsekots", et = "jälgimata", nb = "ikke sporet", fr = "non suivi" },
+  ignored = { en = "ignored", pl = "ignorowany", de = "ignoriert", es = "ignorado", lt = "ignoruojamas", lv = "ignorēts", et = "ignoreeritud", nb = "ignorert", fr = "ignoré" },
+  conflict = { en = "conflict", pl = "konflikt", de = "Konflikt", es = "conflicto", lt = "konfliktas", lv = "konflikts", et = "konflikt", nb = "konflikt", fr = "conflit" },
   last_commit = { en = "Last commit", pl = "Ostatni commit", de = "Letzter Commit", es = "Último commit", lt = "Paskutinis commit", lv = "Pēdējais commit", et = "Viimane commit", nb = "Siste commit", fr = "Dernier commit" },
 }
 
@@ -277,7 +286,24 @@ local function commit_of(git, hash)
   return subject, author, tonumber(when)
 end
 
-function M.details(path, info)
+-- A word for sh: in single quotes.
+local function quoted(s)
+  return "'" .. s:gsub("'", "'\\''") .. "'"
+end
+
+-- The file's state from `git status --porcelain` (its "XY path" line; none: unchanged).
+local function state_of(out)
+  local xy = out:match("^(..) ")
+  if not xy then return "unchanged" end
+  local x, y = xy:sub(1, 1), xy:sub(2, 2)
+  if xy == "??" then return "untracked" end
+  if xy == "!!" then return "ignored" end
+  if x == "U" or y == "U" or xy == "AA" or xy == "DD" then return "conflict" end
+  if y == " " then return x == "A" and "added" or "staged" end
+  return x == " " and "changed" or "partly"
+end
+
+function M.details(path, info, more)
   local rows, add = rows_maker()
   local dir = path:match("^(.*)/[^/]*$")
   if not dir or dir == "" then return rows end
@@ -321,6 +347,15 @@ function M.details(path, info)
       if #extra > 0 then text = text .. " (" .. table.concat(extra, ", ") .. ")" end
     end
     add("last_commit", text)
+  end
+  -- Older Jantar has no `more`: the state is left out.
+  if more then
+    -- No optional locks: asking never writes the repository's index.
+    local command = "command -v git >/dev/null || exit 127; git --no-optional-locks -C " .. quoted(r.top)
+      .. " status --porcelain=v1 --ignored -- " .. quoted(path) .. " 2>/dev/null"
+    jantar.run(command, function(out, code)
+      if code == 0 then more({ { label("state"), label(state_of(out or "")) } }) end
+    end)
   end
   return rows
 end

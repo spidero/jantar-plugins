@@ -26,3 +26,23 @@ h.eq(rows_of(p, "/p/hello-test_2.10-3_amd64.deb"), {
   ["Zainstalowana"] = "2.10-2",
   ["Zależności"] = "libc6",
 }, "deb: control from control.tar.gz, the installed version")
+
+-- control.tar.xz and control.tar.zst (dpkg-deb -Zxz, -Zzstd), unpacked by amber.
+h.unpack_from("xz", "control.tar.xz", "control-xz.tar")
+h.unpack_from("zstd", "control.tar.zst", "control-zst.tar")
+for _, kind in ipairs({ { "xz", "xz" }, { "zst", "zstd" } }) do
+  local path = "/p/hello-" .. kind[1] .. "_1.0-1_all.deb"
+  h.files_from(path, "hello-" .. kind[1] .. "_1.0-1_all.deb")
+  h.eq(rows_of(p, path), {
+    ["Architektura"] = "all",
+    ["Format"] = "Debian (DEB)",
+    ["Opiekun"] = "Test",
+    ["Opis"] = "packed with " .. kind[2],
+    ["Paczka"] = "hello-" .. kind[1],
+    ["Po instalacji"] = "12 KB",
+    ["Sekcja"] = "misc",
+    ["Strona"] = "https://example.org/hello",
+    ["Wersja"] = "1.0-1",
+    ["Zainstalowana"] = "nie",
+  }, "deb: control from control.tar." .. kind[1])
+end

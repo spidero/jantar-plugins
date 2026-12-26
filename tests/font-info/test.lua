@@ -36,3 +36,17 @@ h.eq(rows_of(p, "/f/test.woff"), {
   ["Styl"] = "Bold",
   ["Wersja"] = "1.002",
 }, "WOFF: tables inflated")
+
+-- The same font as WOFF2 (fontTools): its brotli stream unpacked by amber.
+h.files_from("/f/test.woff2", "test.woff2")
+h.unpack_from("brotli", "test.woff2.br", "test.woff2.tables")
+h.eq(rows_of(p, "/f/test.woff2"), {
+  ["Format"] = "WOFF2, TrueType",
+  ["Glify"] = "3",
+  ["Grubość"] = "700 (Bold)",
+  ["Licencja"] = "SIL Open Font License",
+  ["Projektant"] = "Jantar Test",
+  ["Rodzina"] = "Bursztyn Sans",
+  ["Styl"] = "Bold",
+  ["Wersja"] = "1.002",
+}, "WOFF2: tables unpacked")

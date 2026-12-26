@@ -1,6 +1,6 @@
 -- Fonts in amber's sidebar: a TrueType or OpenType font's family, style, version,
--- designer, glyphs and weight (TTF, OTF, TTC, WOFF), read from its name, maxp and OS/2
--- tables. No program is run.
+-- designer, glyphs and weight (TTF, OTF, TTC, WOFF; WOFF2 unpacked by amber, Jantar
+-- 0.15), read from its name, maxp and OS/2 tables. No program is run.
 
 local M = {}
 
@@ -239,6 +239,77 @@ local function woff_dir(get)
   return dir, h:sub(5, 8)
 end
 
+-- WOFF2's known tables, by the index its directory gives instead of a tag.
+local WOFF2_TAGS = { "cmap", "head", "hhea", "hmtx", "maxp", "name", "OS/2", "post", "cvt ", "fpgm",
+  "glyf", "loca", "prep", "CFF ", "VORG", "EBDT", "EBLC", "gasp", "hdmx", "kern", "LTSH", "PCLT", "VDMX",
+  "vhea", "vmtx", "BASE", "GDEF", "GPOS", "GSUB", "EBSC", "JSTF", "MATH", "CBDT", "CBLC", "COLR", "CPAL",
+  "SVG ", "sbix", "acnt", "avar", "bdat", "bloc", "bsln", "cvar", "fdsc", "feat", "fmtx", "fvar", "gvar",
+  "hsty", "just", "lcar", "mort", "morx", "opbd", "prop", "trak", "Zapf", "Silf", "Glat", "Gloc", "Feat",
+  "Sill" }
+-- Of a WOFF2 font only so much is read and unpacked (the tables wanted come early).
+local WOFF2_PACKED, WOFF2_PLAIN = 1048576, 2097152
+local WANTED = { name = true, ["OS/2"] = true, maxp = true }
+
+-- A UIntBase128 of WOFF2 at `at` of `s`: the number and where the next field starts.
+local function base128(s, at)
+  local n = 0
+  for i = 0, 4 do
+    local b = s:byte(at + i)
+    if not b or (i == 0 and b == 0x80) then return nil end
+    n = (n << 7) | (b & 0x7f)
+    if b & 0x80 == 0 then return n, at + i + 1 end
+  end
+  return nil
+end
+
+-- A WOFF2 font's tables, read from its brotli stream unpacked: (tag → place in it, a
+-- reader of it, flavor), or nil (a collection, an amber without jantar.unpack).
+local function woff2_dir(path, get)
+  local h = get(0, 48)
+  if not h or not jantar.unpack then return nil end
+  local flavor, _, n, _, _, packed = string.unpack(">c4I4I2I2I4I4", h, 5)
+  if flavor == "ttcf" then return nil end
+  local d = jantar.read_bytes(path, 48, CHUNK)
+  if not d then return nil end
+  local dir, at, stream, need = {}, 1, 0, 0
+  for _ = 1, n do
+    local flags = d:byte(at)
+    if not flags then return nil end
+    at = at + 1
+    local tag = WOFF2_TAGS[(flags & 0x3f) + 1]
+    if flags & 0x3f == 0x3f then
+      tag, at = d:sub(at, at + 3), at + 4
+    end
+    local orig, len
+    orig, at = base128(d, at)
+    if not orig or not tag then return nil end
+    len = orig
+    local transform = flags >> 6
+    local transformed = (tag == "glyf" or tag == "loca") and transform == 0 or (tag ~= "glyf" and tag ~= "loca" and transform ~= 0)
+    if transformed then
+      len, at = base128(d, at)
+      if not len then return nil end
+    end
+    dir[tag] = { off = stream, len = len }
+    if WANTED[tag] then need = math.max(need, stream + len) end
+    stream = stream + len
+  end
+  if need == 0 or need > WOFF2_PLAIN then return nil end
+  local parts, start = {}, 48 + at - 1
+  for pos = 0, math.min(packed, WOFF2_PACKED) - 1, CHUNK do
+    local part = jantar.read_bytes(path, start + pos, math.min(CHUNK, packed - pos))
+    if not part or #part == 0 then break end
+    parts[#parts + 1] = part
+  end
+  local plain = jantar.unpack(table.concat(parts), "brotli", need)
+  if not plain then return nil end
+  local function from_plain(off, len)
+    if off < 0 or off + len > #plain then return nil end
+    return plain:sub(off + 1, off + len)
+  end
+  return dir, flavor, from_plain
+end
+
 local function table_of(get, dir, tag)
   local t = dir[tag]
   if not t or t.len > CHUNK then return nil end
@@ -291,8 +362,11 @@ function M.details(path, info)
   elseif magic == "\0\1\0\0" or magic == "OTTO" or magic == "true" then
     dir, flavor = sfnt_dir(get, 0)
   elseif magic == "wOF2" then
-    add("format", "WOFF2")
-    return rows
+    dir, flavor, get = woff2_dir(path, get)
+    if not dir then
+      add("format", "WOFF2")
+      return rows
+    end
   else
     return rows
   end
@@ -319,6 +393,7 @@ function M.details(path, info)
   end
   local fmt = flavor == "OTTO" and "OpenType (CFF)" or "TrueType"
   if magic == "wOFF" then fmt = "WOFF, " .. fmt end
+  if magic == "wOF2" then fmt = "WOFF2, " .. fmt end
   if magic == "ttcf" then fmt = fmt .. " (TTC)" end
   add("format", fmt)
   if count and count > 1 then add("fonts", tostring(count)) end
