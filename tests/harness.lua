@@ -17,6 +17,8 @@
 --   local p = h.load(settings)    the plugin, after p.init(settings with plugin.toml's defaults)
 --   h.tick(n)                     fires the timers due (n rounds, default 1)
 --   h.eq(a, b, what), h.ok(v, what)
+--   h.board(p, place, width, height [, mask])   the cells of p.view for such a board, checked
+--   h.count(cells, set)           how many of them are one of the bytes in `set`
 --
 -- The plugin runs with the same libraries the shell gives it (no io, os.execute,
 -- require, load...), so a test also catches what the shell would refuse.
@@ -73,6 +75,25 @@ end
 
 function h.ok(v, what)
   h.eq(not not v, true, what)
+end
+
+-- A board of cells as the shell gives and takes it: view(place, nil, board) must return
+-- width * height bytes, each empty (".") or with a color. Returns the view's cells.
+function h.board(p, place, width, height, mask)
+  local v = p.view(place, nil, { width = width, height = height, mask = mask })
+  local c = assert(v and v.cells, "no cells")
+  assert(c.width == width and c.height == height and #c.data == width * height, "a board of another size")
+  for byte in c.data:gmatch("[^.]") do assert(c.colors[byte], "no color for " .. byte) end
+  for byte, color in pairs(c.colors) do
+    assert(#byte == 1 and (color:match("^#%x%x%x%x%x%x$") or color:match("^#%x%x%x%x%x%x%x%x$")
+      or color:match("^accent$") or color:match("^accent%x%x$")), "bad color " .. color)
+  end
+  return c
+end
+
+-- How many cells of a board are one of the bytes in the pattern `set`.
+function h.count(cells, set)
+  return select(2, cells.data:gsub("[" .. set .. "]", ""))
 end
 
 -- A small JSON reader for jantar.json (objects, arrays, strings, numbers, true/false/null).

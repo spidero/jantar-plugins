@@ -1,0 +1,16 @@
+version = "1.0.0"
+title = { en = "Snow", pl = "Śnieg", de = "Schnee", es = "Nieve", lt = "Sniegas", lv = "Sniegs", et = "Lumi", nb = "Snø", fr = "Neige" }
+description = { en = "Snow drifts in the wind and settles on the ground, the clock and the other panels.", pl = "Śnieg niesiony wiatrem osiada na ziemi, na zegarze i na innych panelach.", de = "Schnee treibt im Wind und legt sich auf den Boden, die Uhr und die anderen Felder.", es = "La nieve vuela con el viento y se posa en el suelo, el reloj y los demás paneles.", lt = "Sniegas sklendžia vėjyje ir nusėda ant žemės, laikrodžio ir kitų skydelių.", lv = "Sniegs virpuļo vējā un nosēžas uz zemes, pulksteņa un citiem paneļiem.", et = "Lumi hõljub tuules ning langeb maapinnale, kellale ja teistele paneelidele.", nb = "Snø driver i vinden og legger seg på bakken, klokken og de andre panelene.", fr = "La neige vole au vent et se dépose sur le sol, l'horloge et les autres panneaux." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "weather-snow"
+places = ["screensaver", "desktop"]
+category = "fun"
+
+[[settings]]
+key = "amount"
+type = "int"
+default = 2
+min = 1
+max = 3
+label = { en = "How much (1 light, 3 heavy)", pl = "Ile (1 mało, 3 dużo)", de = "Wie viel (1 leicht, 3 stark)", es = "Cuánta (1 poca, 3 mucha)", lt = "Kiek (1 mažai, 3 daug)", lv = "Cik daudz (1 maz, 3 daudz)", et = "Kui palju (1 vähe, 3 palju)", nb = "Hvor mye (1 lite, 3 mye)", fr = "Combien (1 peu, 3 beaucoup)" }

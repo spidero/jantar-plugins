@@ -2,7 +2,8 @@
 
 The plugin catalog of [Jantar](https://github.com/spidero/jantar), a lightweight
 graphical shell for Wayland. Plugins add widgets to the panel and tiles to the desktop,
-and columns, file views and details to amber, the file manager.
+animations to the screensaver, and columns, file views and details to amber, the file
+manager.
 
 ## Installing a plugin
 
@@ -22,6 +23,9 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 
 | Plugin | What it shows | Where |
 |---|---|---|
+| `amber-sea` | Baltic waves that leave lumps of amber on a beach (needs Jantar 0.16) | screensaver, desktop |
+| `ants` | an ant colony: ants carry food home and leave a scent that grows into paths and fades (needs Jantar 0.16) | screensaver, desktop |
+| `aquarium` | an aquarium: a shoal, larger fish, bubbles and weeds (needs Jantar 0.16) | screensaver, desktop |
 | `archive-info` | details of an archive in amber's sidebar without opening it: files and folders, size unpacked, how much it saves, encryption (ZIP, JAR, APK, tar, gzip; 7z, RAR, xz, bzip2 and zstd by format; needs Jantar 0.14.1) | amber |
 | `cert-info` | details of a certificate in amber's sidebar: whom it is for, who issued it, the names it covers, when it expires and how many days are left, its key, CA; a bundle's count, the kind of a key or request (PEM, DER; needs Jantar 0.14.1) | amber |
 | `cpu-temp` | the processor's temperature (hwmon or a thermal zone), a warning when hot, a chart | panel, desktop |
@@ -34,8 +38,10 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `font-info` | details of a font in amber's sidebar: family, style, weight, version, maker, license, glyphs, format (TrueType, OpenType, collections, WOFF; WOFF2 with Jantar 0.15; needs Jantar 0.14.1) | amber |
 | `git-info` | for a file in a Git repository, amber's sidebar shows the repository, branch, where it was cloned from and the last commit, read from `.git`; with Jantar 0.15 also whether the file is changed, asked of `git status` (needs Jantar 0.14.1) | amber |
 | `gpu` | load of the graphics card, its memory and temperature, with a chart (AMD in sysfs, NVIDIA through `nvidia-smi`, Intel's clock); a sleeping card is not woken up | panel, desktop |
+| `hourglass` | an hourglass that runs for exactly an hour (needs Jantar 0.16) | screensaver, desktop |
 | `image-info` | columns for amber: a picture's dimensions and the date a photo was taken (EXIF), from the start of the file (PNG, JPEG, GIF, WebP, BMP); View > Columns in amber shows them (needs Jantar 0.14); in the sidebar's details also the camera, lens, exposure and GPS place (Jantar 0.14.1) | amber |
 | `json` | JSON files in amber's viewer (F3), indented, keys in the file's order; Tab shows the file as it is (needs Jantar 0.14) | amber |
+| `life` | Conway's Game of Life: cells light up when born, settle in amber and fade (needs Jantar 0.16) | screensaver, desktop |
 | `markdown` | Markdown files in amber's viewer (F3): headings, paragraphs, lists, quotes, code and tables (needs Jantar 0.14) | amber |
 | `media` | the song or video playing (MPRIS, through `playerctl`), play/pause and next on a click | panel, desktop |
 | `memory` | memory in use, in percent or gigabytes, with a chart | panel, desktop |
@@ -47,7 +53,9 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `package-info` | details of a package in amber's sidebar: name, version, architecture, summary, what it needs, size installed and the version installed here (DEB, RPM, AppImage; DEB packed with xz or zstd with Jantar 0.15; needs Jantar 0.14.1) | amber |
 | `pdf-info` | details of a PDF in amber's sidebar: title, author, subject, pages, page size, when and with what it was made, version, encryption (needs Jantar 0.14.1) | amber |
 | `pomodoro` | a focus timer: work, short breaks, a long one every fourth round, a notification at the end of each part; a click starts and pauses it | panel, desktop |
+| `sand` | falling amber sand that piles up into dunes, also on the clock, then runs out (needs Jantar 0.16) | screensaver, desktop |
 | `sensors` | temperatures and fan speeds of every hwmon sensor (processor, chipset, disks, graphics card, motherboard), a warning when hot | panel, desktop |
+| `snow` | snow that settles on the ground, the clock and the other panels (needs Jantar 0.16) | screensaver, desktop |
 | `text-info` | details of a text file in amber's sidebar: lines, words, characters, encoding, line endings, the longest line (needs Jantar 0.14.1) | amber |
 | `updates` | how many package updates are waiting (apt, pacman with `checkupdates`, dnf, apk), security ones apart; a click opens the upgrade in a terminal | panel, desktop |
 | `video-info` | details of a film in amber's sidebar: resolution, length, picture codec and frame rate, sound tracks, subtitles, bitrate (MP4, MOV, MKV, WebM, AVI; needs Jantar 0.14.1) | amber |
