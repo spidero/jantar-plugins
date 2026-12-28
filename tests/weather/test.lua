@@ -59,3 +59,42 @@ h.urls[FORECAST .. "&temperature_unit=fahrenheit&wind_speed_unit=mph"] =
 p = h.load({ city = "Kraków", unit = "f" })
 h.tick(2)
 h.eq(p.view("desktop").text, "32°F", "Fahrenheit")
+
+-- city = "auto": the city by the internet address, its name in the user's language, the
+-- forecast for its coordinates. (Another city of that name is far away.)
+local GEOJS = "https://get.geojs.io/v1/ip/geo.json"
+local function search(name)
+  return "https://geocoding-api.open-meteo.com/v1/search?name=" .. name .. "&count=10&language=pl&format=json"
+end
+local function forecast_at(lat, lon)
+  return (FORECAST:gsub("50%.0614", lat):gsub("19%.9366", lon))
+end
+h.urls[GEOJS] = '{"city":"Krakow","latitude":"50.0600","longitude":"19.9400","country":"Poland"}'
+h.urls[search("Krakow")] = '{"results":[{"name":"Krakow","latitude":44.76,"longitude":-88.25},'
+  .. '{"name":"Kraków","latitude":50.06143,"longitude":19.93658}]}'
+h.urls[forecast_at("50.0600", "19.9400")] = h.files.forecast
+p = h.load({ city = "auto" })
+h.tick(3)
+h.eq(p.view("desktop").title, "Kraków", "auto: the city by the internet address")
+h.eq(p.view("desktop").text, "0°C", "auto: its weather")
+
+-- GeoJS does not know the city: Warsaw, and it is asked again soon.
+h.urls[GEOJS] = '{"country":"Poland","latitude":"52.2","longitude":"21.0"}'
+h.urls[search("Warsaw")] = '{"results":[{"name":"Warszawa","latitude":52.22977,"longitude":21.01178}]}'
+h.urls[forecast_at("52.2298", "21.0118")] = h.files.forecast
+p = h.load({ city = "Auto" })
+h.tick(3)
+h.eq(p.view("desktop").title, "Warszawa", "auto, no city: Warsaw")
+h.urls[GEOJS] = '{"city":"Krakow","latitude":"50.0600","longitude":"19.9400"}'
+h.tick(4)
+h.eq(p.view("desktop").title, "Kraków", "auto: found at the next try")
+
+-- Offline at first (a live system before its Wi-Fi): a note, then the city.
+local saved = h.urls
+h.urls = {}
+p = h.load({ city = "auto" })
+h.tick(3)
+h.eq(p.view("desktop").lines, { "Brak połączenia z Open-Meteo" }, "auto, offline: a note")
+h.urls = saved
+h.tick(4)
+h.eq(p.view("desktop").title, "Kraków", "auto: back online")

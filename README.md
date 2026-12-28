@@ -59,7 +59,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `text-info` | details of a text file in amber's sidebar: lines, words, characters, encoding, line endings, the longest line (needs Jantar 0.14.1) | amber |
 | `updates` | how many package updates are waiting (apt, pacman with `checkupdates`, dnf, apk), security ones apart; a click opens the upgrade in a terminal | panel, desktop |
 | `video-info` | details of a film in amber's sidebar: resolution, length, picture codec and frame rate, sound tracks, subtitles, bitrate (MP4, MOV, MKV, WebM, AVI; needs Jantar 0.14.1) | amber |
-| `weather` | the weather now and tomorrow for a city, from [Open-Meteo](https://open-meteo.com) (no account; the city's name and its coordinates are sent there) | panel, desktop |
+| `weather` | the weather now and tomorrow for a city, from [Open-Meteo](https://open-meteo.com) (no account; the city's name and its coordinates are sent there); with the city `auto`, estimated from the internet address by [GeoJS](https://www.geojs.io) | panel, desktop |
 
 ## Writing a plugin
 

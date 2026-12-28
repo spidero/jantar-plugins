@@ -11,6 +11,11 @@
 --                   interval = 5  (seconds, 1-60)
 local p = {}
 local every, wanted, all, unit, warn = 5, "", false, "c", 85
+local none = {
+  en = "No sensors found", pl = "Nie znaleziono czujników", de = "Keine Sensoren gefunden",
+  es = "No se encontraron sensores", lt = "Jutiklių nerasta", lv = "Sensori nav atrasti",
+  et = "Andureid ei leitud", nb = "Fant ingen sensorer", fr = "Aucun capteur trouvé",
+}
 local sensors = nil -- { { name, kind = "temp"|"fan", value (°C or RPM), rank, main } }
 
 -- Where a chip's sensors go on the tile, by its driver: lower first.
@@ -139,7 +144,11 @@ function p.init(cfg)
 end
 
 function p.view(place)
-  if not sensors then return nil end
+  if not sensors then
+    -- A virtual machine, for example: the tile says so, the panel stays without it.
+    if place ~= "desktop" then return nil end
+    return { text = "–", icon = "temperature", dim = true, lines = { none[jantar.lang()] or none.en } }
+  end
   local top = headline()
   local any_hot = false
   for _, s in ipairs(sensors) do any_hot = any_hot or hot(s) end
