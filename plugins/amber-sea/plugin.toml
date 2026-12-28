@@ -1,0 +1,8 @@
+version = "1.0.0"
+title = { en = "Amber in the sea", pl = "Bursztyn w morzu", de = "Bernstein im Meer", es = "Ámbar en el mar", lt = "Gintaras jūroje", lv = "Dzintars jūrā", et = "Merevaik meres", nb = "Rav i havet", fr = "L'ambre et la mer" }
+description = { en = "Waves of the Baltic run up a beach and leave lumps of amber on the sand.", pl = "Bałtyckie fale wbiegają na plażę i zostawiają na piasku bryłki bursztynu.", de = "Ostseewellen laufen den Strand hinauf und lassen Bernstein im Sand zurück.", es = "Las olas del Báltico suben por la playa y dejan trozos de ámbar en la arena.", lt = "Baltijos bangos užlieja paplūdimį ir palieka smėlyje gintaro gabalėlių.", lv = "Baltijas viļņi uzskrien pludmalē un atstāj smiltīs dzintara gabaliņus.", et = "Läänemere lained jooksevad randa ja jätavad liivale merevaigutükke.", nb = "Østersjøens bølger skyller opp på stranden og etterlater rav i sanden.", fr = "Les vagues de la Baltique montent sur la plage et laissent des morceaux d'ambre sur le sable." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "applications-games"
+places = ["screensaver", "desktop"]
+category = "fun"

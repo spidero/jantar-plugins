@@ -1,0 +1,16 @@
+version = "1.0.0"
+title = { en = "Ant colony", pl = "Kolonia mrówek", de = "Ameisenkolonie", es = "Colonia de hormigas", lt = "Skruzdžių kolonija", lv = "Skudru kolonija", et = "Sipelgakoloonia", nb = "Maurkoloni", fr = "Colonie de fourmis" }
+description = { en = "Ants look for food and carry it home; the scent they leave grows into paths and fades.", pl = "Mrówki szukają jedzenia i niosą je do gniazda; zapach, który zostawiają, zmienia się w ścieżki i zanika.", de = "Ameisen suchen Futter und tragen es heim; ihr Duft wird zu Pfaden und verfliegt.", es = "Las hormigas buscan comida y la llevan a casa; su rastro forma caminos y se desvanece.", lt = "Skruzdės ieško maisto ir neša jį namo; jų paliktas kvapas virsta takais ir išnyksta.", lv = "Skudras meklē barību un nes to mājās; to atstātā smarža kļūst par takām un izgaist.", et = "Sipelgad otsivad toitu ja viivad selle koju; nende jäetud lõhnast saavad rajad, mis hajuvad.", nb = "Maur leter etter mat og bærer den hjem; duften de etterlater, blir til stier og forsvinner.", fr = "Des fourmis cherchent à manger et rapportent la nourriture au nid ; leur odeur trace des chemins qui s'effacent." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "applications-games"
+places = ["screensaver", "desktop"]
+category = "fun"
+
+[[settings]]
+key = "ants"
+type = "int"
+default = 150
+min = 20
+max = 400
+label = { en = "Ants", pl = "Mrówki", de = "Ameisen", es = "Hormigas", lt = "Skruzdės", lv = "Skudras", et = "Sipelgad", nb = "Maur", fr = "Fourmis" }

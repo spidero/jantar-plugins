@@ -1,0 +1,8 @@
+version = "1.0.0"
+title = { en = "Hourglass", pl = "Klepsydra", de = "Sanduhr", es = "Reloj de arena", lt = "Smėlio laikrodis", lv = "Smilšu pulkstenis", et = "Liivakell", nb = "Timeglass", fr = "Sablier" }
+description = { en = "An hourglass that runs for exactly an hour and turns over at every full hour.", pl = "Klepsydra, która odmierza dokładnie godzinę i odwraca się o każdej pełnej.", de = "Eine Sanduhr, die genau eine Stunde läuft und zu jeder vollen Stunde umgedreht wird.", es = "Un reloj de arena que dura exactamente una hora y se da la vuelta a cada hora en punto.", lt = "Smėlio laikrodis, kuris bėga lygiai valandą ir apsiverčia kas valandą.", lv = "Smilšu pulkstenis, kas tek tieši stundu un apgriežas katrā pilnā stundā.", et = "Liivakell, mis jookseb täpselt tunni ja pöördub iga täistunni ajal ümber.", nb = "Et timeglass som renner i nøyaktig en time og snus hver hele time.", fr = "Un sablier qui dure exactement une heure et se retourne à chaque heure pile." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "applications-games"
+places = ["screensaver", "desktop"]
+category = "fun"

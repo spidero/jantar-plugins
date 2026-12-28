@@ -1,0 +1,16 @@
+version = "1.0.0"
+title = { en = "Aquarium", pl = "Akwarium", de = "Aquarium", es = "Acuario", lt = "Akvariumas", lv = "Akvārijs", et = "Akvaarium", nb = "Akvarium", fr = "Aquarium" }
+description = { en = "A shoal of small fish, a few larger ones, bubbles and swaying weeds.", pl = "Ławica małych ryb, kilka większych, bąbelki i falujące wodorosty.", de = "Ein Schwarm kleiner Fische, einige größere, Blasen und wiegende Pflanzen.", es = "Un banco de peces pequeños, algunos más grandes, burbujas y algas que se mecen.", lt = "Mažų žuvų būrys, kelios didesnės, burbuliukai ir siūbuojantys dumbliai.", lv = "Mazu zivju bars, dažas lielākas, burbuļi un šūpojošās ūdenszāles.", et = "Parv väikesi kalu, mõned suuremad, mullid ja õõtsuvad vetikad.", nb = "En stim av små fisk, noen større, bobler og vaiende planter.", fr = "Un banc de petits poissons, quelques plus grands, des bulles et des algues qui ondulent." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "applications-games"
+places = ["screensaver", "desktop"]
+category = "fun"
+
+[[settings]]
+key = "fish"
+type = "int"
+default = 14
+min = 1
+max = 40
+label = { en = "Fish in the shoal", pl = "Ryby w ławicy", de = "Fische im Schwarm", es = "Peces en el banco", lt = "Žuvys būryje", lv = "Zivis barā", et = "Kalu parves", nb = "Fisk i stimen", fr = "Poissons dans le banc" }

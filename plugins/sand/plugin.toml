@@ -1,0 +1,8 @@
+version = "1.0.0"
+title = { en = "Falling sand", pl = "Sypiący się piasek", de = "Rieselnder Sand", es = "Arena que cae", lt = "Byrantis smėlis", lv = "Birstošas smiltis", et = "Langev liiv", nb = "Fallende sand", fr = "Sable qui tombe" }
+description = { en = "Amber sand pours into dunes, also on the clock, then runs out and starts again.", pl = "Bursztynowy piasek usypuje wydmy, także na zegarze, potem się wysypuje i zaczyna od nowa.", de = "Bernsteinfarbener Sand rieselt zu Dünen, auch auf die Uhr, rinnt dann ab und beginnt von vorn.", es = "Arena color ámbar forma dunas, también sobre el reloj; luego se vacía y vuelve a empezar.", lt = "Gintarinis smėlis supila kopas, net ant laikrodžio, paskui išbyra ir prasideda iš naujo.", lv = "Dzintara smiltis veido kāpas, arī uz pulksteņa, tad izbirst un sākas no jauna.", et = "Merevaigukarva liiv kuhjub luideteks, ka kellale, voolab siis välja ja algab uuesti.", nb = "Ravgul sand hoper seg opp i dyner, også på klokken, renner så ut og begynner på nytt.", fr = "Du sable ambré forme des dunes, même sur l'horloge, puis s'écoule et tout recommence." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "applications-games"
+places = ["screensaver", "desktop"]
+category = "fun"

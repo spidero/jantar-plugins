@@ -1,0 +1,8 @@
+version = "1.0.0"
+title = { en = "Game of Life", pl = "Gra w życie", de = "Spiel des Lebens", es = "Juego de la vida", lt = "Gyvybės žaidimas", lv = "Dzīvības spēle", et = "Elumäng", nb = "Livets spill", fr = "Jeu de la vie" }
+description = { en = "Conway's Game of Life: cells light up when born, settle in amber and fade away.", pl = "Gra w życie Conwaya: komórki rozbłyskują, gdy się rodzą, bursztynowieją i gasną.", de = "Conways Spiel des Lebens: Zellen leuchten bei der Geburt auf, werden bernsteinfarben und verblassen.", es = "El juego de la vida de Conway: las células se iluminan al nacer, se vuelven ámbar y se apagan.", lt = "Conway gyvybės žaidimas: ląstelės gimdamos nušvinta, tampa gintarinės ir užgęsta.", lv = "Konveja dzīvības spēle: šūnas piedzimstot iemirdzas, kļūst dzintarainas un izdziest.", et = "Conway elumäng: rakud süttivad sündides, muutuvad merevaigukarva ja kustuvad.", nb = "Conways livets spill: celler lyser opp når de fødes, blir ravgule og blekner.", fr = "Le jeu de la vie de Conway : les cellules s'illuminent à la naissance, prennent la couleur de l'ambre et s'éteignent." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "applications-games"
+places = ["screensaver", "desktop"]
+category = "fun"
