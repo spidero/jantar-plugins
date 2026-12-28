@@ -97,3 +97,9 @@ h.eq(p.view("panel").text, "43°C", "unwired: cannot be chosen either")
 h.dirs["/sys/class/hwmon"] = {}
 p = h.load()
 h.eq(p.view("panel"), nil, "no sensors: hidden")
+
+-- No sensors (a virtual machine): the tile says so, nothing on the panel.
+h.dirs["/sys/class/hwmon"] = {}
+p = h.load()
+h.eq(p.view("panel"), nil, "no sensors: not on the panel")
+h.eq(p.view("desktop").lines, { "No sensors found" }, "no sensors: a note on the tile")

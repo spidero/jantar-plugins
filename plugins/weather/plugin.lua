@@ -1,12 +1,18 @@
 -- The weather now and tomorrow, from Open-Meteo (https://open-meteo.com, no key needed):
 -- the city's name is looked up once, then the forecast every `interval` minutes.
 -- A left click refreshes it.
+-- With city = "auto" the city is estimated from this computer's internet address, by GeoJS
+-- (https://www.geojs.io, no key needed); Warsaw when that fails. Only "auto" asks GeoJS.
 -- [plugins.weather] city = "Kraków"
+--                   city = "auto"    (from the internet address)
 --                   unit = "c"       ("c": °C and km/h, "f": °F and mph)
 --                   interval = 30    (minutes, 15-180)
 local p = {}
 local city, unit, every = "", "c", 30 * 60
 local place = nil  -- { lat, lon, name }
+local auto = false -- city = "auto"
+local misses = 0   -- times GeoJS did not say where we are
+local WARSAW = { city = "Warsaw", latitude = 52.2298, longitude = 21.0118 }
 local now = nil    -- { temp, code, wind, day, tomorrow = { code, high, low } }
 local problem = nil -- "nocity", "notfound" or "offline"
 local generation = 0 -- answers to an older request are dropped
@@ -93,7 +99,46 @@ local function schedule(seconds)
   end)
 end
 
+-- The estimated place's name in the user's language: the city of that name near it, else
+-- the name as it came.
+local function name_place(at, mine)
+  local lat, lon = tonumber(at.latitude), tonumber(at.longitude)
+  local url = "https://geocoding-api.open-meteo.com/v1/search?name=" .. encode(at.city)
+    .. "&count=10&language=" .. jantar.lang() .. "&format=json"
+  jantar.fetch(url, function(body)
+    if mine ~= generation then return end
+    local data = body and jantar.json(body)
+    place = { lat = lat, lon = lon, name = at.city }
+    for _, r in ipairs(data and data.results or {}) do
+      local y, x = tonumber(r.latitude), tonumber(r.longitude)
+      if y and x and math.abs(y - lat) < 0.5 and math.abs(x - lon) < 0.5 then
+        place.name = r.name or at.city
+        break
+      end
+    end
+    forecast()
+  end)
+end
+
+local function locate()
+  generation = generation + 1
+  local mine = generation
+  jantar.fetch("https://get.geojs.io/v1/ip/geo.json", function(body)
+    if mine ~= generation then return end
+    local at = body and jantar.json(body)
+    if type(at) == "table" and type(at.city) == "string" and at.city ~= ""
+      and tonumber(at.latitude) and tonumber(at.longitude) then
+      misses = 0
+    else
+      at = WARSAW
+      misses = misses + 1
+    end
+    name_place(at, mine)
+  end)
+end
+
 local function geocode()
+  if auto then return locate() end
   generation = generation + 1
   local mine = generation
   local url = "https://geocoding-api.open-meteo.com/v1/search?name=" .. encode(city)
@@ -135,6 +180,7 @@ function forecast()
       local d = data.daily or {}
       local function day(list) return list and tonumber(list[2]) end
       now = {
+        name = place.name,
         temp = c.temperature_2m,
         code = tonumber(c.weather_code) or 3,
         wind = tonumber(c.wind_speed_10m),
@@ -146,11 +192,24 @@ function forecast()
         },
       }
       problem = nil
-      schedule(every)
+      if misses > 0 and misses < 5 then
+        -- Warsaw for now: the network may have just come up, so ask again soon.
+        place = nil
+        schedule(60)
+      else
+        schedule(every)
+      end
     else
       -- Keep the last forecast, try again sooner.
       problem = "offline"
-      schedule(math.min(every, 600))
+      if auto and not now then
+        -- Not online yet (a live system before its Wi-Fi is chosen): where we are is
+        -- asked again too.
+        place, misses = nil, 0
+        schedule(60)
+      else
+        schedule(math.min(every, 600))
+      end
     end
   end)
 end
@@ -160,6 +219,7 @@ function p.init(cfg)
   unit = cfg.unit == "f" and "f" or "c"
   every = math.min(math.max(tonumber(cfg.interval) or 30, 15), 180) * 60
   w = words[jantar.lang()] or words.en
+  auto = city:lower() == "auto"
   if city == "" then
     problem = "nocity"
   else
@@ -195,7 +255,7 @@ function p.view(where)
   end
   if problem then lines[#lines + 1] = w[problem] end
   return {
-    title = place.name,
+    title = now.name,
     text = degrees(now.temp) .. (unit == "f" and "F" or "C"),
     icon = icon,
     dim = problem ~= nil,
