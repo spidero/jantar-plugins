@@ -26,7 +26,7 @@ chip(3, "coretemp", {
   temp5_input = 38000, temp5_label = "Core 3",
 })
 local p = h.load()
-h.eq(p.view("panel"), { text = "40°C", icon = "temperature", dim = false }, "panel: the processor")
+h.eq(p.view("panel"), { text = "40°C", icon = "temperature-normal", dim = false }, "panel: the processor")
 h.eq(p.view("desktop").lines, { "coretemp Package id 0  40°C", "pch_skylake temp1  38°C" },
   "tile: the hottest of each chip, the processor first")
 p = h.load({ all = true })
@@ -51,7 +51,7 @@ h.eq(p.view("panel").text, "62°C", "panel: the processor")
 p = h.load({ sensor = "COMPOSITE 2", unit = "f" })
 h.eq(p.view("panel").text, "97°F", "panel: a chosen sensor, Fahrenheit")
 p = h.load({ sensor = "fan2" })
-h.eq(p.view("panel"), { text = "1180 RPM", icon = "fan", dim = false }, "panel: a fan")
+h.eq(p.view("panel"), { text = "1180 RPM", icon = "speedometer", dim = false }, "panel: a fan")
 
 -- Too hot: faded, with "!".
 h.files["/sys/class/hwmon/hwmon4/temp1_input"] = "91000\n"
@@ -81,7 +81,7 @@ chip(1, "nct6795", {
 })
 chip(2, "k10temp", { temp1_input = 36250, temp1_label = "Tctl", temp3_input = 43000, temp3_label = "Tccd1" })
 p = h.load()
-h.eq(p.view("panel"), { text = "43°C", icon = "temperature", dim = false }, "unwired: the processor, no warning")
+h.eq(p.view("panel"), { text = "43°C", icon = "temperature-normal", dim = false }, "unwired: the processor, no warning")
 h.eq(p.view("desktop").lines, {
   "k10temp Tccd1  43°C",
   "amdgpu edge  56°C",
