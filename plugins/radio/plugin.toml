@@ -1,0 +1,46 @@
+version = "1.0.0"
+title = { en = "Internet radio", pl = "Radio internetowe", de = "Internetradio", es = "Radio por internet", lt = "Interneto radijas", lv = "Interneta radio", et = "Internetiraadio", nb = "Nettradio", fr = "Radio Internet" }
+description = { en = "Radio stations from around the world with the song's title. A click plays and stops, a middle click goes to the next station, the tile's menu lists them (through mpv).", pl = "Stacje radiowe z całego świata, z tytułem utworu. Kliknięcie włącza i wyłącza, środkowy przycisk przechodzi do następnej stacji, menu kafelka pokazuje listę (przez mpv).", de = "Radiosender aus aller Welt mit dem Titel des Liedes. Ein Klick startet und stoppt, ein Mittelklick wechselt zum nächsten Sender, das Menü der Kachel zeigt die Liste (über mpv).", es = "Emisoras de radio de todo el mundo con el título de la canción. Un clic reproduce y detiene, el botón central pasa a la siguiente emisora y el menú del mosaico muestra la lista (mediante mpv).", lt = "Viso pasaulio radijo stotys su dainos pavadinimu. Spustelėjimas paleidžia ir sustabdo, vidurinis mygtukas perjungia kitą stotį, plytelės meniu rodo sąrašą (per mpv).", lv = "Radiostacijas no visas pasaules ar dziesmas nosaukumu. Klikšķis atskaņo un aptur, vidējā poga pāriet uz nākamo staciju, flīzes izvēlne rāda sarakstu (caur mpv).", et = "Raadiojaamad üle maailma koos loo pealkirjaga. Klõps käivitab ja peatab, keskmine nupp valib järgmise jaama, paani menüü näitab loendit (mpv kaudu).", nb = "Radiostasjoner fra hele verden med sangens tittel. Et klikk spiller og stopper, midtknappen går til neste stasjon, og flisens meny viser listen (via mpv).", fr = "Des stations de radio du monde entier avec le titre du morceau. Un clic lance et arrête, le bouton du milieu passe à la station suivante, le menu de la tuile les liste (via mpv)." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "audio-x-generic"
+places = ["panel", "desktop"]
+category = "media"
+requires = ["mpv"]
+
+[[settings]]
+key = "country"
+type = "string"
+default = ""
+label = { en = "Country", pl = "Kraj", de = "Land", es = "País", lt = "Šalis", lv = "Valsts", et = "Riik", nb = "Land", fr = "Pays" }
+help = { en = "A code of two letters, for example PL, DE or US: its most popular stations, from radio-browser.info. Country and genre empty: a list chosen by Jantar.", pl = "Kod z dwóch liter, na przykład PL, DE albo US: najpopularniejsze stacje z tego kraju, z radio-browser.info. Kraj i gatunek puste: lista wybrana przez Jantara.", de = "Ein Code aus zwei Buchstaben, zum Beispiel PL, DE oder US: die beliebtesten Sender des Landes, von radio-browser.info. Land und Genre leer: eine von Jantar gewählte Liste.", es = "Un código de dos letras, por ejemplo PL, DE o US: sus emisoras más populares, de radio-browser.info. País y género vacíos: una lista elegida por Jantar.", lt = "Dviejų raidžių kodas, pavyzdžiui, PL, DE arba US: populiariausios šalies stotys iš radio-browser.info. Šalis ir žanras tušti: Jantar parinktas sąrašas.", lv = "Divu burtu kods, piemēram, PL, DE vai US: valsts populārākās stacijas no radio-browser.info. Valsts un žanrs tukši: Jantar izvēlēts saraksts.", et = "Kahetäheline kood, näiteks PL, DE või US: riigi populaarseimad jaamad saidilt radio-browser.info. Riik ja žanr tühjad: Jantari valitud loend.", nb = "En kode på to bokstaver, for eksempel PL, DE eller US: landets mest populære stasjoner, fra radio-browser.info. Land og sjanger tomme: en liste valgt av Jantar.", fr = "Un code de deux lettres, par exemple PL, DE ou US : ses stations les plus écoutées, d'après radio-browser.info. Pays et genre vides : une liste choisie par Jantar." }
+
+[[settings]]
+key = "genre"
+type = "string"
+default = ""
+label = { en = "Genre", pl = "Gatunek", de = "Genre", es = "Género", lt = "Žanras", lv = "Žanrs", et = "Žanr", nb = "Sjanger", fr = "Genre" }
+help = { en = "In English, for example jazz, rock, classical or news. Works with a country or alone.", pl = "Po angielsku, na przykład jazz, rock, classical albo news. Działa z krajem albo sam.", de = "Auf Englisch, zum Beispiel jazz, rock, classical oder news. Mit einem Land oder allein.", es = "En inglés, por ejemplo jazz, rock, classical o news. Con un país o solo.", lt = "Angliškai, pavyzdžiui, jazz, rock, classical arba news. Kartu su šalimi arba atskirai.", lv = "Angliski, piemēram, jazz, rock, classical vai news. Kopā ar valsti vai atsevišķi.", et = "Inglise keeles, näiteks jazz, rock, classical või news. Koos riigiga või üksi.", nb = "På engelsk, for eksempel jazz, rock, classical eller news. Sammen med et land eller alene.", fr = "En anglais, par exemple jazz, rock, classical ou news. Avec un pays ou seul." }
+
+[[settings]]
+key = "stations"
+type = "string"
+default = ""
+label = { en = "Your own stations", pl = "Własne stacje", de = "Eigene Sender", es = "Emisoras propias", lt = "Savos stotys", lv = "Savas stacijas", et = "Oma jaamad", nb = "Egne stasjoner", fr = "Vos stations" }
+help = { en = "Name = address of the stream, with | between stations. They come first; the list holds 12.", pl = "Nazwa = adres strumienia, stacje oddzielone znakiem |. Są na początku listy, która mieści 12.", de = "Name = Adresse des Streams, mit | zwischen den Sendern. Sie stehen vorn; die Liste fasst 12.", es = "Nombre = dirección del flujo, con | entre emisoras. Van primero; en la lista caben 12.", lt = "Pavadinimas = srauto adresas, tarp stočių |. Jos rodomos pirmos; sąraše telpa 12.", lv = "Nosaukums = straumes adrese, starp stacijām |. Tās ir pirmās; sarakstā ietilpst 12.", et = "Nimi = voo aadress, jaamade vahel |. Need on loendi alguses; loendisse mahub 12.", nb = "Navn = strømmens adresse, med | mellom stasjonene. De kommer først; listen har plass til 12.", fr = "Nom = adresse du flux, avec | entre les stations. Elles viennent en premier ; la liste en contient 12." }
+
+[[settings]]
+key = "volume"
+type = "int"
+default = 70
+min = 0
+max = 100
+label = { en = "Volume at the start (%)", pl = "Głośność na początku (%)", de = "Lautstärke beim Start (%)", es = "Volumen al empezar (%)", lt = "Pradinis garsumas (%)", lv = "Sākuma skaļums (%)", et = "Helitugevus alguses (%)", nb = "Volum ved start (%)", fr = "Volume au départ (%)" }
+
+[[settings]]
+key = "length"
+type = "int"
+default = 40
+min = 10
+max = 120
+label = { en = "Longest text on the panel (characters)", pl = "Najdłuższy tekst na pasku (znaki)", de = "Längster Text in der Leiste (Zeichen)", es = "Texto más largo en el panel (caracteres)", lt = "Ilgiausias tekstas skydelyje (simboliai)", lv = "Garākais teksts panelī (rakstzīmes)", et = "Pikim tekst paneelil (märki)", nb = "Lengste tekst i panelet (tegn)", fr = "Texte le plus long sur le panneau (caractères)" }

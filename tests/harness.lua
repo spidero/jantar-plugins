@@ -10,6 +10,8 @@
 --   h.dirs[dir] = {names}         for jantar.list
 --   h.data[name] = text           the plugin's data files (jantar.save, load, delete)
 --   h.spawned                     the commands given to jantar.spawn, in order
+--   h.service                     the command jantar.service runs now, or nil
+--   h.service_ends(code)          it ends by itself
 --   h.unpack_from(format, packed, plain)   jantar.unpack(<packed's bytes>, format) gives
 --                                 plain's bytes (files in tests/NAME/, made with xz, zstd,
 --                                 brotli); other data is "not recorded"
@@ -28,6 +30,7 @@ local root = arg[0]:match("^(.*)/tests/harness%.lua$") or "."
 local h = { files = {}, commands = {}, urls = {}, dirs = {}, data = {}, lang = "en", logs = {}, spawned = {} }
 local unpacked = {}
 local timers = {}
+local service_ended
 local failures = 0
 
 local function read_file(path)
@@ -213,6 +216,17 @@ local jantar = {
     h.spawned[#h.spawned + 1] = command
     return true
   end,
+  service = function(command, fn)
+    assert(type(command) == "string" and type(fn) == "function", "jantar.service(command, fn)")
+    if h.service then return false end
+    h.service, service_ended = command, fn
+    return true
+  end,
+  service_stop = function()
+    local was = h.service ~= nil
+    h.service, service_ended = nil, nil
+    return was
+  end,
   list = function(dir)
     local names = h.dirs[dir]
     if not names then return nil, dir .. ": No such file or directory" end
@@ -278,11 +292,18 @@ function h.load(settings)
   local path = root .. "/plugins/" .. name .. "/plugin.lua"
   local chunk = assert(load(read_file(path), "@" .. path, "t", env))
   timers = {}
+  h.service, service_ended = nil, nil
   plugin = chunk()
   local cfg = defaults()
   for k, v in pairs(settings or {}) do cfg[k] = v end
   if plugin.init then plugin.init(cfg) end
   return plugin
+end
+
+function h.service_ends(code)
+  local fn = assert(service_ended, "no service runs")
+  h.service, service_ended = nil, nil
+  fn(code)
 end
 
 function h.tick(n)
