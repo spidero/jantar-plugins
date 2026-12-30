@@ -1,9 +1,9 @@
-version = "1.0.0"
+version = "1.0.1"
 title = { en = "CPU temperature", pl = "Temperatura procesora", de = "CPU-Temperatur", es = "Temperatura de la CPU", lt = "Procesoriaus temperatūra", lv = "Procesora temperatūra", et = "Protsessori temperatuur", nb = "CPU-temperatur", fr = "Température du processeur" }
 description = { en = "The processor's temperature from its own sensor, with a warning when it runs hot and a chart of the last minutes.", pl = "Temperatura procesora z jego czujnika, z ostrzeżeniem, gdy jest za gorąco, i wykresem z ostatnich minut.", de = "Die Temperatur des Prozessors von seinem eigenen Sensor, mit einer Warnung bei Hitze und einem Diagramm der letzten Minuten.", es = "La temperatura del procesador según su propio sensor, con un aviso cuando se calienta y un gráfico de los últimos minutos.", lt = "Procesoriaus temperatūra iš jo jutiklio, su įspėjimu, kai per karšta, ir paskutinių minučių grafiku.", lv = "Procesora temperatūra no tā sensora, ar brīdinājumu, kad tas pārkarst, un pēdējo minūšu grafiku.", et = "Protsessori temperatuur tema enda andurilt, hoiatusega, kui see läheb liiga kuumaks, ja viimaste minutite graafikuga.", nb = "Prosessorens temperatur fra dens egen sensor, med en advarsel når den blir varm og et diagram over de siste minuttene.", fr = "La température du processeur selon son propre capteur, avec un avertissement quand il chauffe et un graphique des dernières minutes." }
 author = "Jantar"
 license = "GPL-3.0-or-later"
-icon = "temperature"
+icon = "temperature-normal"
 places = ["panel", "desktop"]
 category = "system"
 
