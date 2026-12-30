@@ -1,8 +1,8 @@
 -- Internet radio, played by mpv.
 -- A left click plays and stops, a middle click goes to the next station; the tile's menu
 -- lists the stations. Nothing plays until a click.
--- [plugins.radio] stations = ""   (your own: "Name = https://… | Other = https://…")
---                 country = ""    (such as PL; with a country or a genre the most popular
+-- [plugins.radio] stations = ""   (your own: a link, or "Name = https://… | https://…")
+--                 language = ""   (such as polish; with a language or a genre the most popular
 --                 genre = ""       stations come from radio-browser.info; such as jazz)
 --                 volume = 70     (percent, when it starts)
 --                 length = 40     (the longest text on the panel, in characters)
@@ -11,7 +11,9 @@
 -- with the shell. It writes to a small file in XDG_RUNTIME_DIR, where the song's title is read.
 local p = {}
 
-local MAX = 12 -- as many as a tile's menu holds
+local MAX = 100
+local MENU = 12 -- as many entries as a tile's menu holds
+local PAGE = MENU - 1 -- stations at a time when there are more: the last entry shows the next ones
 local EVERY = 3 -- seconds between looks at the title
 local WAITS = { 2, 5, 10, 30, 60 } -- seconds before each next try
 local GIVE_UP = 3 -- tries of a station that has not played yet
@@ -49,6 +51,13 @@ local texts = {
              et = "see jaam ei vasta", nb = "denne stasjonen svarer ikke", fr = "cette station ne répond pas" },
   missing = { pl = "brak programu mpv", en = "mpv is not installed", de = "mpv ist nicht installiert", es = "falta mpv",
               lt = "nėra mpv", lv = "nav mpv", et = "mpv puudub", nb = "mpv mangler", fr = "mpv n’est pas installé" },
+  more = { pl = "Kolejne stacje", en = "More stations", de = "Weitere Sender", es = "Más emisoras", lt = "Daugiau stočių",
+           lv = "Vēl stacijas", et = "Veel jaamu", nb = "Flere stasjoner", fr = "Autres stations" },
+  bad = { pl = "wklejony link nie jest adresem http(s)://", en = "the pasted link is not an http(s):// address",
+          de = "der eingefügte Link ist keine http(s)://-Adresse", es = "el enlace pegado no es una dirección http(s)://",
+          lt = "įklijuota nuoroda nėra http(s):// adresas", lv = "ielīmētā saite nav http(s):// adrese",
+          et = "kleebitud link pole http(s):// aadress", nb = "den limte lenken er ikke en http(s)://-adresse",
+          fr = "le lien collé n’est pas une adresse http(s)://" },
   none = { pl = "nie znaleziono stacji, zostaje stała lista", en = "no such stations, the usual list stays",
            de = "keine solchen Sender, es bleibt die feste Liste", es = "sin emisoras así, queda la lista fija",
            lt = "tokių stočių nėra, lieka įprastas sąrašas", lv = "tādu staciju nav, paliek parastais saraksts",
@@ -57,11 +66,13 @@ local texts = {
 }
 
 local stations, current = {}, 1
+local page = 1
 local own = {}
 local volume, length = 70, 40
 -- "off", "connecting", "playing", "waiting" (it ended, tried again) or "failed" (with `reason`).
 local state, reason = "off", nil
 local note = nil
+local bad = false -- something in the own stations is not a link
 local song = ""
 -- One turn of mpv: what an earlier one still had under way is ignored.
 local life = 0
@@ -96,15 +107,23 @@ local function is_stream(url)
   return url:match("^https?://[^%s%c]+$") ~= nil
 end
 
--- Your own stations first, then the others, each name once.
+local function pages()
+  return #stations <= MENU and 1 or math.ceil(#stations / PAGE)
+end
+
+local function show_current()
+  page = pages() == 1 and 1 or math.ceil(current / PAGE)
+end
+
+-- Your own stations first, then the others, each name and address once.
 local function set_stations(others)
   local playing = stations[current]
   local list, seen = {}, {}
   for _, from in ipairs({ own, others }) do
     for _, s in ipairs(from) do
       local key = s[1]:lower()
-      if #list < MAX and not seen[key] then
-        seen[key] = true
+      if #list < MAX and not seen[key] and not seen[s[2]] then
+        seen[key], seen[s[2]] = true, true
         list[#list + 1] = s
       end
     end
@@ -115,18 +134,25 @@ local function set_stations(others)
   for i, s in ipairs(list) do
     if s[1] == name then current = i end
   end
+  show_current()
 end
 
--- "Name = address | Name = address"; an address alone is named after its host.
+-- "https://…", "Name = https://…", more of them with | between. A link without a name is
+-- called after its address.
 local function parse(text)
   local list = {}
+  bad = false
   for part in text:gmatch("[^|\n]+") do
     local entry = clean(part)
     local name, url = entry:match("^([^=]-)%s*=%s*(https?://.*)$")
-    if not name or name:match("^https?://") then name, url = entry:match("^https?://([^/:]+)"), entry end
+    if not name or name:match("^https?://") then
+      name, url = entry:match("^https?://([^?#]+)"), entry
+      name = name and name:gsub("^[^/]*@", ""):gsub("/+$", "")
+    end
     if name and name ~= "" and is_stream(url) then
       list[#list + 1] = { cut(name, 40), url }
     elseif entry ~= "" then
+      bad = true
       jantar.log("not a station: " .. entry)
     end
   end
@@ -137,17 +163,17 @@ local function encode(s)
   return (s:gsub("[^%w%-_.~]", function(c) return ("%%%02X"):format(c:byte()) end))
 end
 
--- The stations of a country and a genre listened to most, from radio-browser.info.
-local function search(country, genre, try)
-  local url = "https://all.api.radio-browser.info/json/stations/search?limit=40&order=clickcount&reverse=true&hidebroken=true"
-  if country ~= "" then url = url .. "&countrycode=" .. encode(country) end
+-- The stations of a language and a genre listened to most, from radio-browser.info.
+local function search(language, genre, try)
+  local url = "https://all.api.radio-browser.info/json/stations/search?limit=60&order=clickcount&reverse=true&hidebroken=true"
+  if language ~= "" then url = url .. "&language=" .. encode(language) end
   if genre ~= "" then url = url .. "&tag=" .. encode(genre) end
   jantar.fetch(url, function(body, err)
     local found = body and jantar.json(body)
     if type(found) ~= "table" then
       jantar.log("radio-browser.info: " .. tostring(err or "not JSON"))
       -- At the start of a session the network may come later.
-      if try < 10 then jantar.timer(60, function() search(country, genre, try + 1) end) end
+      if try < 10 then jantar.timer(60, function() search(language, genre, try + 1) end) end
       return
     end
     local list = {}
@@ -250,6 +276,7 @@ local function choose(index, start)
   local on = start or (state ~= "off" and state ~= "failed")
   stop()
   current = index
+  show_current()
   jantar.save("station", stations[current][1])
   tries, played = 0, false
   if on then play() end
@@ -258,16 +285,17 @@ end
 function p.init(cfg)
   volume = math.floor(math.min(math.max(tonumber(cfg.volume) or 70, 0), 100))
   length = math.floor(math.min(math.max(tonumber(cfg.length) or 40, 10), 120))
-  own = parse(tostring(cfg.stations or ""))
-  set_stations(BUILT_IN)
-  local country = clean(tostring(cfg.country or "")):upper()
-  local genre = clean(tostring(cfg.genre or "")):lower()
-  if country == "UK" then country = "GB" end
-  if country ~= "" and not country:match("^%u%u$") then
-    jantar.log("country is a code of two letters, such as PL: " .. country)
-    country, note = "", "none"
+  local mine = tostring(cfg.stations or "")
+  own = parse(mine)
+  -- A link just pasted is the station chosen, not only one more on the list.
+  if (jantar.load("own") or "") ~= mine then
+    jantar.save("own", mine)
+    if own[1] then jantar.save("station", own[1][1]) end
   end
-  if country ~= "" or genre ~= "" then search(country, genre, 1) end
+  set_stations(BUILT_IN)
+  local language = clean(tostring(cfg.language or "")):lower()
+  local genre = clean(tostring(cfg.genre or "")):lower()
+  if language ~= "" or genre ~= "" then search(language, genre, 1) end
 end
 
 function p.click(button)
@@ -281,6 +309,10 @@ function p.click(button)
 end
 
 function p.menu(key)
+  if key == "more" then
+    page = page % pages() + 1
+    return
+  end
   local index = math.tointeger(tonumber(key))
   if index and stations[index] then choose(index, true) end
 end
@@ -299,11 +331,15 @@ function p.view(place)
     return { text = cut(text, length), icon = icon, dim = not on }
   end
   local menu = {}
-  for i, s in ipairs(stations) do
-    menu[i] = { tostring(i), (i == current and "● " or "") .. s[1] }
+  local first, last = 1, #stations
+  if pages() > 1 then first, last = (page - 1) * PAGE + 1, math.min(page * PAGE, #stations) end
+  for i = first, last do
+    menu[#menu + 1] = { tostring(i), (i == current and "● " or "") .. stations[i][1] }
   end
+  if pages() > 1 then menu[#menu + 1] = { "more", ("%s (%d/%d) →"):format(tr("more"), page, pages()) } end
   local lines = { on and song ~= "" and song or tr(reason or state) }
-  if note then lines[2] = tr(note) end
+  if note then lines[#lines + 1] = tr(note) end
+  if bad then lines[#lines + 1] = tr("bad") end
   return { text = cut(name, 30), icon = icon, dim = not on, lines = lines, menu = menu }
 end
 

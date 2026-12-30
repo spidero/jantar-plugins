@@ -102,25 +102,27 @@ h.data = {}
 p = h.load({ stations = "Dom = https://a.example/x?b=1&c='d' | https://b.example:8000/s | Zły = file:///etc/passwd | fip=http://c.example/" })
 v = p.view("desktop")
 h.eq({ v.menu[1][2], v.menu[2][2], v.menu[3][2], v.menu[4][2], #v.menu },
-  { "● Dom", "b.example", "fip", "Radio 357", 12 }, "own stations first, each name once")
+  { "● Dom", "b.example:8000/s", "fip", "Radio 357", 12 }, "own stations first, each name once")
+h.eq(v.menu[12], { "more", "More stations (1/2) →" }, "more than twelve: the last entry shows the next ones")
+h.eq(v.lines[2], "the pasted link is not an http(s):// address", "a wrong link is said on the tile")
 h.eq(#h.logs > 0 and h.logs[#h.logs], "not a station: Zły = file:///etc/passwd", "a file is not a station")
 p.click("left")
 h.tick()
 h.ok(h.service:find([[-- 'https://a.example/x?b=1&c='\''d'\''' >>]], 1, true), "the address is quoted for sh")
 
--- A country and a genre: radio-browser.info; what plays stays.
-local SEARCH = "https://all.api.radio-browser.info/json/stations/search?limit=40&order=clickcount&reverse=true&hidebroken=true"
+-- A language and a genre: radio-browser.info; what plays stays.
+local SEARCH = "https://all.api.radio-browser.info/json/stations/search?limit=60&order=clickcount&reverse=true&hidebroken=true"
 h.data = {}
-h.urls[SEARCH .. "&countrycode=GB&tag=drum%20and%20bass"] = [=[[
+h.urls[SEARCH .. "&language=english&tag=hip%20hop"] = [=[[
   {"name":" Bassdrive\t","url_resolved":"http://bass.example/1"},
   {"name":"BASSDRIVE","url_resolved":"http://bass.example/2"},
   {"name":"Bad","url_resolved":"javascript:1"},
   {"name":"Kool","url_resolved":"https://kool.example/"}]]=]
-p = h.load({ country = "uk", genre = "Drum and Bass" })
+p = h.load({ language = "english", genre = "hip hop" })
 h.tick()
 v = p.view("desktop")
 h.eq(v.menu, { { "1", "● Bassdrive" }, { "2", "Kool" } }, "found stations, each name once")
-p = h.load({ country = "uk", genre = "Drum and Bass" })
+p = h.load({ language = "english", genre = "hip hop" })
 p.click("left")
 h.tick()
 h.eq({ p.view("desktop").text, #p.view("desktop").menu }, { "Radio 357", 3 }, "the one already playing stays")
@@ -129,10 +131,53 @@ h.urls[SEARCH .. "&tag=xyzzy"] = "[]"
 p = h.load({ genre = "xyzzy" })
 h.tick()
 h.eq({ p.view("desktop").text, p.view("desktop").lines[2] }, { "Radio 357", "no such stations, the usual list stays" }, "nothing found")
-p = h.load({ country = "PL" })
+p = h.load({ language = "polish" })
 h.tick()
 h.eq(#p.view("desktop").menu, 12, "offline: the usual list")
-h.urls[SEARCH .. "&countrycode=PL"] = [=[[{"name":"RMF FM","url_resolved":"http://rmf.example/"}]]=]
+h.urls[SEARCH .. "&language=polish"] = [=[[{"name":"RMF FM","url_resolved":"http://rmf.example/"}]]=]
 h.tick()
 h.tick()
 h.eq(p.view("desktop").text, "RMF FM", "asked again later")
+
+-- A long list: eleven at a time, the last entry shows the next ones, round and round.
+local many = {}
+for i = 1, 25 do many[i] = ('{"name":"S%d","url_resolved":"https://s.example/%d"}'):format(i, i) end
+many[26] = '{"name":"S1 again","url_resolved":"https://s.example/1"}'
+h.data = {}
+h.urls[SEARCH .. "&language=german"] = "[" .. table.concat(many, ",") .. "]"
+p = h.load({ language = "german" })
+h.tick()
+local function keys()
+  local m = p.view("desktop").menu
+  return { #m, m[1][1], m[#m][2] }
+end
+h.eq(keys(), { 12, "1", "More stations (1/3) →" }, "the first page")
+p.menu("more")
+h.eq({ keys(), h.service }, { { 12, "12", "More stations (2/3) →" }, nil }, "the second page, nothing plays")
+p.menu("more")
+h.eq(keys(), { 4, "23", "More stations (3/3) →" }, "the last page: each address once")
+p.menu("more")
+h.eq(keys()[2], "1", "and the first again")
+p.menu("more")
+p.menu("14")
+h.eq({ p.view("desktop").text, keys()[2] }, { "S14", "12" }, "a station of the second page, which stays open")
+h.tick()
+h.eq(url(), "https://s.example/14", "it plays")
+p = h.load({ language = "german" })
+h.tick()
+h.eq({ p.view("desktop").text, keys()[2] }, { "S14", "12" }, "the next time: the same station and its page")
+
+-- A link pasted alone is chosen at once, also with a found list; later choices stay.
+local LINK = { language = "german", stations = " https://user:pw@radio.example/live/jazz.mp3?token=abc " }
+p = h.load(LINK)
+h.tick()
+h.eq(p.view("desktop").text, "radio.example/live/jazz.mp3", "a pasted link: chosen, its name without password and token")
+p.click("left")
+h.tick()
+h.eq(url(), "https://user:pw@radio.example/live/jazz.mp3?token=abc", "the whole link plays")
+p.menu("3")
+p = h.load(LINK)
+h.tick()
+h.eq(p.view("desktop").text, "S2", "the same link again does not take over")
+p = h.load({ stations = "www.example.com" })
+h.eq({ p.view("desktop").text, p.view("desktop").lines[2] }, { "Radio 357", "the pasted link is not an http(s):// address" }, "not a link")
