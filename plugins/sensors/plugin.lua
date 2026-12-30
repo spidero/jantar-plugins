@@ -147,12 +147,13 @@ function p.view(place)
   if not sensors then
     -- A virtual machine, for example: the tile says so, the panel stays without it.
     if place ~= "desktop" then return nil end
-    return { text = "–", icon = "temperature", dim = true, lines = { none[jantar.lang()] or none.en } }
+    return { text = "–", icon = "temperature-normal", dim = true, lines = { none[jantar.lang()] or none.en } }
   end
   local top = headline()
   local any_hot = false
   for _, s in ipairs(sensors) do any_hot = any_hot or hot(s) end
-  local icon = top.kind == "fan" and "fan" or "temperature"
+  -- Names icon themes have (Breeze): none has "temperature" or "fan".
+  local icon = top.kind == "fan" and "speedometer" or "temperature-normal"
   if place == "desktop" then
     local lines = {}
     for _, s in ipairs(sensors) do
