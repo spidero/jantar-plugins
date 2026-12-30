@@ -54,7 +54,7 @@ the catalog's index, which is signed with the same key as Jantar's packages.
 | `pdf-info` | details of a PDF in amber's sidebar: title, author, subject, pages, page size, when and with what it was made, version, encryption (needs Jantar 0.14.1) | amber |
 | `pomodoro` | a focus timer: work, short breaks, a long one every fourth round, a notification at the end of each part; a click starts and pauses it | panel, desktop |
 | `sand` | falling amber sand that piles up into dunes, also on the clock, then runs out (needs Jantar 0.16) | screensaver, desktop |
-| `radio` | internet radio through `mpv`, with the song's title: 12 stations from several countries, the most popular ones in a language or of a genre from [radio-browser.info](https://www.radio-browser.info), or a link you paste; a click plays and stops, the tile's menu lists the stations (needs Jantar 0.15) | panel, desktop |
+| `radio` | internet radio through `mpv`, with the song's title: about 100 known stations to choose from, the most popular ones in a language or of a genre from [radio-browser.info](https://www.radio-browser.info), or a link you paste; a click plays and stops, the tile's menu lists the stations (needs Jantar 0.15) | panel, desktop |
 | `sensors` | temperatures and fan speeds of every hwmon sensor (processor, chipset, disks, graphics card, motherboard), a warning when hot | panel, desktop |
 | `snow` | snow that settles on the ground, the clock and the other panels (needs Jantar 0.16) | screensaver, desktop |
 | `text-info` | details of a text file in amber's sidebar: lines, words, characters, encoding, line endings, the longest line (needs Jantar 0.14.1) | amber |

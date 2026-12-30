@@ -19,6 +19,7 @@
 --   local p = h.load(settings)    the plugin, after p.init(settings with plugin.toml's defaults)
 --   h.tick(n)                     fires the timers due (n rounds, default 1)
 --   h.eq(a, b, what), h.ok(v, what)
+--   h.manifest()                  the text of its plugin.toml
 --   h.board(p, place, width, height [, mask])   the cells of p.view for such a board, checked
 --   h.count(cells, set)           how many of them are one of the bytes in `set`
 --
@@ -253,6 +254,11 @@ local jantar = {
   lang = function() return h.lang end,
   log = function(...) h.logs[#h.logs + 1] = table.concat({ ... }, " ") end,
 }
+
+-- The text of the plugin's plugin.toml.
+function h.manifest()
+  return read_file(root .. "/plugins/" .. name .. "/plugin.toml")
+end
 
 -- The settings' defaults from plugin.toml (only the simple `default = ...` lines).
 local function defaults()

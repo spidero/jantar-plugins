@@ -1,7 +1,8 @@
 -- Internet radio, played by mpv.
 -- A left click plays and stops, a middle click goes to the next station; the tile's menu
 -- lists the stations. Nothing plays until a click.
--- [plugins.radio] stations = ""   (your own: a link, or "Name = https://… | https://…")
+-- [plugins.radio] station = ""    (one of the KNOWN below)
+--                 stations = ""   (your own: a link, or "Name = https://… | https://…")
 --                 language = ""   (such as polish; with a language or a genre the most popular
 --                 genre = ""       stations come from radio-browser.info; such as jazz)
 --                 volume = 70     (percent, when it starts)
@@ -19,20 +20,122 @@ local WAITS = { 2, 5, 10, 30, 60 } -- seconds before each next try
 local GIVE_UP = 3 -- tries of a station that has not played yet
 local STEADY = 30 -- seconds of playing after which the tries count anew
 
-local BUILT_IN = {
-  { "Radio 357", "https://stream.radio357.pl/" },
-  { "Radio Nowy Świat", "https://stream.nowyswiat.online/mp3" },
-  { "Radio Paradise", "https://stream.radioparadise.com/aac-128" },
-  { "KEXP Seattle", "https://kexp.streamguys1.com/kexp160.aac" },
-  { "FIP", "https://icecast.radiofrance.fr/fip-hifi.aac" },
-  { "BBC World Service", "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service" },
-  { "Radio Swiss Jazz", "https://stream.srg-ssr.ch/srgssr/rsj/aac/192" },
-  { "Radio Swiss Classic", "https://stream.srg-ssr.ch/srgssr/rsc_de/aac/192" },
-  { "SomaFM Groove Salad", "https://ice6.somafm.com/groovesalad-128-mp3" },
-  { "Nightride FM", "https://stream.nightride.fm/nightride.mp3" },
-  { "Dance Wave!", "https://dancewave.online/dance.mp3" },
-  { "Flamenco Radio", "https://rtva-live-radio.flumotion.com/rtva/flamenco.mp3" },
+-- The stations of the setting "station" (its choices in plugin.toml are these names).
+local KNOWN = {
+  ["Radio 357"] = "https://stream.radio357.pl/",
+  ["Radio Nowy Świat"] = "https://stream.nowyswiat.online/mp3",
+  ["RMF FM"] = "https://rs101-krk.rmfstream.pl/rmf_fm",
+  ["RMF MAXX"] = "https://rs101-krk.rmfstream.pl/rmf_maxxx",
+  ["RMF Classic"] = "https://rs101-krk.rmfstream.pl/rmf_classic",
+  ["RMF24"] = "https://rs101-krk.rmfstream.pl/rmf_24",
+  ["Radio ZET"] = "http://zet.cdn.eurozet.pl/zet-net.mp3",
+  ["Antyradio"] = "https://an.cdn.eurozet.pl/ant-waw.mp3",
+  ["Meloradio"] = "https://r.dcs.redcdn.pl/sc/o2/Eurozet/live/meloradio.livx?audio=5",
+  ["Radio Plus"] = "https://pl.cdn.eurozet.pl/plu-waw.mp3",
+  ["ESKA Warszawa"] = "https://waw.ic.smcdn.pl/2380-1.mp3",
+  ["ESKA Gorąca 20"] = "https://waw.ic.smcdn.pl/6130-1.mp3",
+  ["ESKA Rock"] = "https://ic2.smcdn.pl/5380-1.mp3",
+  ["VOX FM"] = "https://ic2.smcdn.pl/3990-1.mp3",
+  ["Złote Przeboje"] = "https://radiostream.pl/tuba9-1.mp3",
+  ["TOK FM"] = "https://radiostream.pl/tuba10-1.mp3",
+  ["Polskie Radio Jedynka"] = "https://stream11.polskieradio.pl/pr1/pr1.sdp/playlist.m3u8",
+  ["Polskie Radio Dwójka"] = "https://stream12.polskieradio.pl/pr2/pr2.sdp/playlist.m3u8",
+  ["Polskie Radio Trójka"] = "https://stream13.polskieradio.pl/pr3/pr3.sdp/playlist.m3u8",
+  ["Polskie Radio 24"] = "https://stream15.polskieradio.pl/pr24/pr24.sdp/playlist.m3u8",
+  ["Radio Republika"] = "https://ssl-1.radiotvrepublika.pl:12698/stream",
+  ["Radio Wnet"] = "http://audio.radiownet.pl:8000/stream",
+  ["Radio Maryja"] = "http://198.50.238.178:5946/stream",
+  ["Radio Party"] = "https://s2.radioparty.pl:8015/stream",
+  ["BBC World Service"] = "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+  ["Capital UK"] = "https://media-ssl.musicradio.com/CapitalUK",
+  ["Heart 80s"] = "https://media-ssl.musicradio.com/Heart80sMP3",
+  ["Radio Paradise"] = "https://stream.radioparadise.com/aac-128",
+  ["KEXP Seattle"] = "https://kexp.streamguys1.com/kexp160.aac",
+  ["SomaFM Groove Salad"] = "https://ice6.somafm.com/groovesalad-128-mp3",
+  ["NPR"] = "https://npr-ice.streamguys1.com/live.mp3",
+  ["Classic Vinyl HD"] = "https://icecast.walmradio.com:8443/classic",
+  ["WWOZ New Orleans"] = "https://www.wwoz.org/listen/hi",
+  ["YourClassical Relax"] = "https://relax.stream.publicradio.org/relax.mp3",
+  ["SWR3"] = "https://liveradio.swr.de/sw282p3/swr3/play.mp3",
+  ["1LIVE"] = "https://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3",
+  ["Bayern 3"] = "https://dispatcher.rndfnk.com/br/br3/live/mp3/mid",
+  ["Deutschlandfunk"] = "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
+  ["radioeins"] = "https://radioeins.de/stream",
+  ["RADIO BOB! Classic Rock"] = "https://streams.radiobob.de/bob-classicrock/mp3-192/streams.radiobob.de/",
+  ["90s90s"] = "https://streams.90s90s.de/pop/mp3-192/streams.90s90s.de/",
+  ["Nightride FM"] = "https://stream.nightride.fm/nightride.mp3",
+  ["Hitradio Ö3"] = "https://orf-live.ors-shoutcast.at/oe3-q2a",
+  ["FM4"] = "https://orf-live.ors-shoutcast.at/fm4-q2a",
+  ["Radio Swiss Jazz"] = "https://stream.srg-ssr.ch/srgssr/rsj/aac/192",
+  ["Radio Swiss Classic"] = "https://stream.srg-ssr.ch/srgssr/rsc_de/aac/192",
+  ["FIP"] = "https://icecast.radiofrance.fr/fip-hifi.aac",
+  ["France Info"] = "https://icecast.radiofrance.fr/franceinfo-hifi.aac",
+  ["France Inter"] = "https://icecast.radiofrance.fr/franceinter-hifi.aac",
+  ["France Culture"] = "https://icecast.radiofrance.fr/franceculture-hifi.aac",
+  ["Europe 1"] = "https://europe1.lmn.fm/europe1.mp3",
+  ["Skyrock"] = "https://icecast.skyrock.net/s/natio_mp3_128k",
+  ["Cadena 100"] = "https://cadena100-streamers-mp3.flumotion.com/cope/cadena100.mp3",
+  ["LOS40 Classic"] = "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSIC.mp3",
+  ["Cadena Dial"] = "https://playerservices.streamtheworld.com/api/livestream-redirect/CADENADIAL.mp3",
+  ["Flamenco Radio"] = "https://rtva-live-radio.flumotion.com/rtva/flamenco.mp3",
+  ["Rai Radio 1"] = "https://icestreaming.rai.it/1.mp3",
+  ["Rai Radio 3"] = "https://icestreaming.rai.it/3.mp3",
+  ["Radio 105"] = "https://icecast.unitedradio.it/Radio105.mp3",
+  ["Virgin Radio Italy"] = "https://icy.unitedradio.it/Virgin.mp3",
+  ["Rádio Comercial"] = "https://stream-hls.bauermedia.pt/comercial.aac/playlist.m3u8",
+  ["Antena 1 Fado"] = "https://radiocast.rtp.pt/antena1fado80a.mp3",
+  ["Antena 1 São Paulo"] = "http://antena1.newradio.it/stream",
+  ["NPO Radio 1"] = "https://icecast.omroep.nl/radio1-bb-mp3",
+  ["NPO Radio 2"] = "https://icecast.omroep.nl/radio2-bb-mp3",
+  ["Qmusic"] = "https://icecast-qmusicnl-cdp.triple-it.nl/Qmusic_nl_live.mp3",
+  ["Studio Brussel"] = "https://icecast.vrtcdn.be/stubru-high.mp3",
+  ["ČRo Radiožurnál"] = "https://icecast8.play.cz/cro1-128.mp3",
+  ["Evropa 2"] = "https://playerservices.streamtheworld.com/api/livestream-redirect/EVROPA2AAC.aac",
+  ["Rádio Beat"] = "https://icecast2.play.cz/beat128aac",
+  ["Rádio Expres"] = "https://stream.bauermedia.sk/128.mp3",
+  ["Fun rádio"] = "https://stream.funradio.sk:8000/fun128.mp3",
+  ["Хіт FM"] = "https://online.hitfm.ua/HitFM_HD",
+  ["Kiss FM Ukraine"] = "https://online.kissfm.ua/KissFM_HD",
+  ["Люкс FM"] = "https://icecastdc.luxnet.ua/lux_mp3_128",
+  ["M-1 Plius"] = "https://radio.m-1.fm/m1plius/mp3",
+  ["Relax FM"] = "https://stream1.relaxfm.lt/relaxfm128.mp3",
+  ["Žinių radijas"] = "https://netradio.ziniur.lt/ziniur.mp3",
+  ["Latvijas Radio 1"] = "http://lr1mp1.latvijasradio.lv:8012/;",
+  ["Latvijas Radio 2"] = "https://muste.latvijasradio.lv/shoutcast/mp4:lr2a.stream/playlist.m3u8",
+  ["Radio SWH"] = "http://80.232.162.149:8000/swh96mp3",
+  ["Vikerraadio"] = "https://icecast.err.ee/vikerraadio.mp3",
+  ["Star FM Eesti"] = "https://ice.leviracloud.eu/star320-mp3",
+  ["Retro FM Eesti"] = "https://stream.skymedia.ee/live/RETRO",
+  ["NRK P3"] = "https://cdn0-47115-liveicecast0.dna.contentdelivery.net/p3_mp3_h",
+  ["NRK Jazz"] = "https://cdn0-47115-liveicecast0.dna.contentdelivery.net/jazz_mp3_h",
+  ["P4 Norge"] = "https://p4.p4groupaudio.com/P04_AH",
+  ["Sveriges Radio P1"] = "https://live1.sr.se/p1-aac-320",
+  ["Sveriges Radio P3"] = "https://edge1.sr.se/p3-aac-320",
+  ["RIX FM"] = "https://fm01-ice.stream.khz.se/fm01_mp3",
+  ["DR P3"] = "https://live-icy.dr.dk/A/A05H.mp3",
+  ["DR P8 Jazz"] = "https://live-icy.dr.dk/A/A22H.mp3",
+  ["YleX"] = "https://icecast.live.yle.fi/radio/YleX/icecast.audio",
+  ["Yle Radio Suomi"] = "https://icecast.live.yle.fi/radio/YleRS/icecast.audio",
+  ["Retro Rádió"] = "https://icast.connectmedia.hu/5001/live.mp3",
+  ["Kossuth Rádió"] = "https://mr-stream.connectmedia.hu/4736/mr1.mp3",
+  ["Dance Wave!"] = "https://dancewave.online/dance.mp3",
+  ["Kiss FM România"] = "https://live.kissfm.ro/kissfm.aacp",
+  ["Magic FM România"] = "https://live.magicfm.ro/magicfm.aacp",
+  ["Pepper 96.6"] = "https://stream.radiojar.com/pepper",
+  ["Sfera 102.2"] = "https://sfera.live24.gr/sfera4132",
+  ["Power FM"] = "https://live.powerapp.com.tr/powerfmadver/mpeg/icecast.audio",
+  ["Best FM"] = "https://ssldyg.radyotvonline.com/best/bestfm.stream/playlist.m3u8",
+  ["NHK World Radio"] = "https://nhkworld-radio.nhkworld.jp/hls/live/nhkworld-radio-media2/index.m3u8",
+  ["Japan City Pop"] = "https://play.streamafrica.net/japancitypop",
 }
+
+-- Without a language and a genre: a few of them from several countries.
+local BUILT_IN = {}
+for i, name in ipairs({
+  "Radio 357", "Radio Nowy Świat", "Radio Paradise", "KEXP Seattle", "FIP", "BBC World Service",
+  "Radio Swiss Jazz", "Radio Swiss Classic", "SomaFM Groove Salad", "Nightride FM", "Dance Wave!",
+  "Flamenco Radio",
+}) do BUILT_IN[i] = { name, KNOWN[name] } end
 
 local texts = {
   off = { pl = "wyłączone", en = "off", de = "aus", es = "apagada", lt = "išjungta", lv = "izslēgts",
@@ -68,6 +171,8 @@ local texts = {
 local stations, current = {}, 1
 local page = 1
 local own = {}
+local chosen = {} -- the setting "station"
+local last = {} -- what was on last time, when it is on again after a changed setting
 local volume, length = 70, 40
 -- "off", "connecting", "playing", "waiting" (it ended, tried again) or "failed" (with `reason`).
 local state, reason = "off", nil
@@ -119,7 +224,7 @@ end
 local function set_stations(others)
   local playing = stations[current]
   local list, seen = {}, {}
-  for _, from in ipairs({ own, others }) do
+  for _, from in ipairs({ chosen, own, last, others }) do
     for _, s in ipairs(from) do
       local key = s[1]:lower()
       if #list < MAX and not seen[key] and not seen[s[2]] then
@@ -130,7 +235,7 @@ local function set_stations(others)
   end
   stations, current = list, 1
   -- The one that plays, or the one of the last time.
-  local name = state ~= "off" and playing and playing[1] or jantar.load("station")
+  local name = state ~= "off" and playing and playing[1] or (jantar.load("station") or ""):match("^[^\n]*")
   for i, s in ipairs(list) do
     if s[1] == name then current = i end
   end
@@ -190,7 +295,12 @@ local function search(language, genre, try)
   end)
 end
 
+local function remember(s)
+  jantar.save("station", s[1] .. "\n" .. s[2])
+end
+
 local function stop()
+  jantar.delete("on")
   jantar.service_stop()
   life = life + 1
   state, reason, song = "off", nil, ""
@@ -277,25 +387,46 @@ local function choose(index, start)
   stop()
   current = index
   show_current()
-  jantar.save("station", stations[current][1])
+  remember(stations[current])
   tries, played = 0, false
-  if on then play() end
+  if on then
+    jantar.save("on", "1")
+    play()
+  end
 end
 
 function p.init(cfg)
   volume = math.floor(math.min(math.max(tonumber(cfg.volume) or 70, 0), 100))
   length = math.floor(math.min(math.max(tonumber(cfg.length) or 40, 10), 120))
-  local mine = tostring(cfg.stations or "")
-  own = parse(mine)
-  -- A link just pasted is the station chosen, not only one more on the list.
-  if (jantar.load("own") or "") ~= mine then
-    jantar.save("own", mine)
-    if own[1] then jantar.save("station", own[1][1]) end
+  own = parse(tostring(cfg.stations or ""))
+  local name = tostring(cfg.station or "")
+  if KNOWN[name] then chosen = { { name, KNOWN[name] } } end
+  -- A station just chosen in the settings, or a link just pasted, is the one that plays.
+  local function changed(key, value)
+    if (jantar.load(key) or "") == value then return false end
+    jantar.save(key, value)
+    return true
+  end
+  local pasted, picked = changed("own", tostring(cfg.stations or "")), changed("chosen", name)
+  if pasted and own[1] then remember(own[1]) end
+  if picked and chosen[1] then remember(chosen[1]) end
+  -- A changed setting loads the plugin again and so ends mpv: it goes on if it was on. The
+  -- settings are the same when a session starts, and then nothing plays.
+  local all = {}
+  for _, key in ipairs({ "station", "language", "genre", "stations", "volume", "length" }) do
+    all[#all + 1] = tostring(cfg[key])
+  end
+  local on = jantar.load("on") ~= nil
+  local resume = changed("settings", table.concat(all, "\n")) and on
+  if resume then
+    local n, url = (jantar.load("station") or ""):match("^([^\n]+)\n(.+)$")
+    if n then last = { { n, url } } end
   end
   set_stations(BUILT_IN)
   local language = clean(tostring(cfg.language or "")):lower()
   local genre = clean(tostring(cfg.genre or "")):lower()
   if language ~= "" or genre ~= "" then search(language, genre, 1) end
+  if resume then choose(current, true) elseif on then jantar.delete("on") end
 end
 
 function p.click(button)

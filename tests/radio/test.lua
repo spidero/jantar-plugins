@@ -52,7 +52,7 @@ p.click("middle")
 h.eq(url(), "https://stream.nowyswiat.online/mp3", "middle click: the next one plays")
 p.menu("7")
 h.eq(url(), "https://stream.srg-ssr.ch/srgssr/rsj/aac/192", "menu: the chosen one plays")
-h.eq(h.data.station, "Radio Swiss Jazz", "remembered")
+h.eq(h.data.station:match("^[^\n]*"), "Radio Swiss Jazz", "remembered")
 p.click("left")
 h.eq({ h.service, p.view("desktop").lines }, { nil, { "off" } }, "left click: off")
 h.tick(3)
@@ -181,3 +181,43 @@ h.tick()
 h.eq(p.view("desktop").text, "S2", "the same link again does not take over")
 p = h.load({ stations = "www.example.com" })
 h.eq({ p.view("desktop").text, p.view("desktop").lines[2] }, { "Radio 357", "the pasted link is not an http(s):// address" }, "not a link")
+
+-- A station chosen in the settings; each choice of plugin.toml is a station with an address.
+h.data = {}
+h.files[LOG] = nil
+p = h.load({ station = "TOK FM" })
+h.eq({ p.view("desktop").text, h.service }, { "TOK FM", nil }, "chosen in the settings: silent until a click")
+p.click("left")
+h.tick()
+h.eq(url(), "https://radiostream.pl/tuba10-1.mp3", "it plays")
+p = h.load({ station = "RMF FM" })
+h.tick()
+h.eq(url(), "https://rs101-krk.rmfstream.pl/rmf_fm", "another one chosen while it plays: goes on with that")
+p = h.load({ station = "RMF FM", volume = 30 })
+h.tick()
+h.ok(url() and h.service:find("--volume=30", 1, true), "another volume while it plays: goes on")
+p = h.load({ station = "RMF FM", volume = 30 })
+h.tick()
+h.eq(h.service, nil, "a new session with the same settings: silent, although it was on")
+p = h.load({ station = "RMF FM", volume = 40 })
+h.tick()
+h.eq(h.service, nil, "and a later change starts nothing")
+p.menu("2")
+h.eq(h.load({ station = "RMF FM", volume = 40 }).view("desktop").text, "Radio 357", "a later pick from the menu stays")
+-- One found by a search stays on too, before the search has answered.
+h.data = {}
+p = h.load({ language = "german" })
+h.tick()
+p.menu("5")
+p = h.load({ language = "german", volume = 10 })
+h.eq(p.view("desktop").text, "S5", "a found station goes on after a change")
+h.tick()
+h.eq({ url(), #p.view("desktop").menu }, { "https://s.example/5", 12 }, "with its address")
+local toml, count = h.manifest(), 0
+for name in toml:match('key = "station"\n.-\n%]'):gmatch('value = "([^"]+)"') do
+  h.data = {}
+  p = h.load({ station = name })
+  if p.view("desktop").menu[1][2] ~= "● " .. name then h.eq(name, nil, "a choice without an address") end
+  count = count + 1
+end
+h.ok(count > 90, "every choice has an address")
