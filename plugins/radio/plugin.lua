@@ -10,6 +10,7 @@
 --
 -- mpv is this plugin's service (jantar.service, Jantar 0.15): it ends with the widget and
 -- with the shell. It writes to a small file in XDG_RUNTIME_DIR, where the song's title is read.
+-- Stations that send no titles are asked on their own sites (ABOUT), only while they play.
 local p = {}
 
 local MAX = 100
@@ -17,6 +18,7 @@ local MENU = 12 -- as many entries as a tile's menu holds
 local PAGE = MENU - 1 -- stations at a time when there are more: the last entry shows the next ones
 local EVERY = 3 -- seconds between looks at the title
 local WAITS = { 2, 5, 10, 30, 60 } -- seconds before each next try
+local ASK = 30 -- seconds between questions to a station's site
 local GIVE_UP = 3 -- tries of a station that has not played yet
 local STEADY = 30 -- seconds of playing after which the tries count anew
 
@@ -129,6 +131,23 @@ local KNOWN = {
   ["Japan City Pop"] = "https://play.streamafrica.net/japancitypop",
 }
 
+-- Stations whose stream carries no texts, but whose site says what is on: how to ask, and which.
+local ABOUT = {
+  ["Radio ZET"] = { "eurozet", "radiozet" },
+  ["Antyradio"] = { "eurozet", "antyradio" },
+  ["Meloradio"] = { "eurozet", "zetgold" },
+  ["Radio Plus"] = { "zpr", "4990", "sc-aCKr-evLx-Muad" },
+  ["TOK FM"] = { "tok" },
+  ["Polskie Radio Jedynka"] = { "pr", 1 },
+  ["Polskie Radio Dwójka"] = { "pr", 2 },
+  ["Polskie Radio Trójka"] = { "pr", 3 },
+  ["Polskie Radio 24"] = { "pr", 6 },
+  ["France Inter"] = { "france", 1 },
+  ["France Info"] = { "france", 2 },
+  ["France Culture"] = { "france", 5 },
+  ["FIP"] = { "france", 7 },
+}
+
 -- Without a language and a genre: a few of them from several countries.
 local BUILT_IN = {}
 for i, name in ipairs({
@@ -179,6 +198,8 @@ local state, reason = "off", nil
 local note = nil
 local bad = false -- something in the own stations is not a link
 local song = ""
+-- What the station's site says: { text, from, to } in seconds since 1970, of songs and programmes.
+local songs, shows = {}, {}
 -- One turn of mpv: what an earlier one still had under way is ignored.
 local life = 0
 local tries, played = 0, false
@@ -206,6 +227,45 @@ end
 local function cut(s, n)
   if utf8.len(s) <= n then return s end
   return (s:sub(1, utf8.offset(s, n) - 1):gsub("%s+$", "")) .. "…"
+end
+
+-- A title as a radio's display would show it: some stations send codes, the time and length
+-- between ~, or their own name, alone or before the title.
+local function tidy(title, name)
+  local s = title:gsub("\\u(%x%x%x%x)", function(x)
+    local c = tonumber(x, 16)
+    return (c < 0xD800 or c > 0xDFFF) and utf8.char(c) or ""
+  end):gsub("&amp;", "&")
+  s = clean(s)
+  local artist, what = s:match("^([^~]+)~([^~]+)~")
+  if artist then s = artist .. " - " .. what end
+  s = s:gsub("^[%s*/]+", "")
+  if s:match("^[%u%d]+_[%u%d_]+$") then return "" end
+  for _, n in ipairs({ name:lower(), "radio " .. name:lower() }) do
+    if s:lower():sub(1, #n) == n then
+      local after = s:sub(#n + 1)
+      after = after == "" and "" or after:match("^%s*:%s+(.*)$") or after:match("^%s+%-%s*(.*)$")
+      if after then return after end
+    end
+  end
+  return s
+end
+
+-- Seconds since 1970 of a time in Poland, which need not be this computer's time zone.
+local function warsaw(y, m, d, hour, min, sec)
+  y, m, d = tonumber(y), tonumber(m), tonumber(d)
+  hour, min, sec = tonumber(hour), tonumber(min), tonumber(sec) or 0
+  if not (y and m and d and hour and min) then return nil end
+  local a = m <= 2 and y - 1 or y
+  local days = 365 * a + a // 4 - a // 100 + a // 400 + (153 * ((m + 9) % 12) + 2) // 5 + d - 719469
+  -- Summer time: from the last Sunday of March to the last one of October (both have 31 days).
+  local summer = m > 3 and m < 10
+  if m == 3 or m == 10 then
+    local sunday = 31 - (days + 31 - d + 4) % 7
+    local past = d > sunday or d == sunday and hour >= (m == 3 and 2 or 3)
+    summer = past == (m == 3)
+  end
+  return days * 86400 + hour * 3600 + min * 60 + sec - (summer and 7200 or 3600)
 end
 
 local function is_stream(url)
@@ -304,6 +364,7 @@ local function stop()
   jantar.service_stop()
   life = life + 1
   state, reason, song = "off", nil, ""
+  songs, shows = {}, {}
 end
 
 -- mpv's new lines: it plays once it has opened the sound, and names each song.
@@ -323,10 +384,112 @@ local function look(mine)
         end)
       end
       local title = line:match("^%s*icy%-title:(.*)$")
-      if title then song = clean(title) end
+      if title then song = tidy(title, stations[current][1]) end
     end
   end
   jantar.timer(state == "playing" and EVERY or 0.5, function() look(mine) end)
+end
+
+local MONTHS = { Jan = 1, Feb = 2, Mar = 3, Apr = 4, May = 5, Jun = 6, Jul = 7, Aug = 8, Sep = 9, Oct = 10, Nov = 11, Dec = 12 }
+
+local function text(...)
+  local parts = {}
+  for _, s in ipairs({ ... }) do
+    s = type(s) == "string" and clean(s) or ""
+    if s ~= "" then parts[#parts + 1] = s end
+  end
+  return table.concat(parts, " - ")
+end
+
+-- How each site is asked: { address, function(answer) } with the answer as Lua tables.
+local SITES = {
+  eurozet = function(id)
+    return { { "https://rds.eurozet.pl/reader/var/" .. id .. ".json", function(d)
+      local now = d.now
+      local from = warsaw(tostring(now.startDate):match("^(%d+)-(%d+)-(%d+) (%d+):(%d+):(%d+)"))
+      if not from then return end
+      -- The last song stays there after its end; some stations give no length.
+      songs = { { text(now.artist, now.title), from - 60, from + (tonumber(now.duration) or 300) + 15 } }
+    end } }
+  end,
+  zpr = function(id, site)
+    local now = os.time()
+    return { { "https://front-api.grupazprmedia.pl/music/v2/now_playing/" .. id .. "/", function(d)
+      local s = d.current
+      songs = s and { { text(table.concat(s.artists or {}, ", "), s.name), now, now + 3 * ASK } } or {}
+    end }, { "https://front-api.grupazprmedia.pl/radios/v1/current_program/" .. site .. "/", function(d)
+      shows = { { text(d.name, d.host), now, now + 3 * ASK } }
+    end } }
+  end,
+  tok = function()
+    return { { "https://api.podcast.radioagora.pl/api/nowPlayingForMobile", function(d)
+      local list = {}
+      for _, from in ipairs({ d.current or {}, d.next or {} }) do
+        for _, s in ipairs(from) do
+          local function at(key) return warsaw(tostring(s[key]):match("^(%d+)-(%d+)-(%d+) (%d+):(%d+)")) end
+          list[#list + 1] = { text(s.name, s.title), at("start_datetime"), at("end_datetime") }
+        end
+      end
+      shows = list
+    end, 600 } }
+  end,
+  pr = function(id)
+    return { { "https://apipr.polskieradio.pl/api/mainschedule/?Program=" .. id, function(d)
+      local list = {}
+      for _, s in ipairs(d.Schedule or {}) do
+        local function at(key)
+          local day, month, year, h, m, sec = tostring(s[key]):match("(%d+) (%a+) (%d+) (%d+):(%d+):(%d+)")
+          return warsaw(year, MONTHS[month], day, h, m, sec)
+        end
+        list[#list + 1] = { text(s.Title), at("StartHour"), at("StopHour") }
+      end
+      shows = list
+    end, 1800 } }
+  end,
+  france = function(id)
+    return { { "https://api.radiofrance.fr/livemeta/live/" .. id .. "/webrf_webradio_player", function(d)
+      local now = d.now
+      local from, to = tonumber(now.startTime), tonumber(now.endTime)
+      if now.songUuid then
+        songs = { { text(now.secondLine, now.firstLine), from, to } }
+      else
+        songs, shows = {}, { { text(now.firstLine), from, to } }
+      end
+    end } }
+  end,
+}
+
+-- What is on now, of a list from the station's site.
+local function current_of(list)
+  local now = os.time()
+  for _, s in ipairs(list) do
+    if s[1] ~= "" and s[2] and s[3] and s[2] <= now and now < s[3] then return s[1] end
+  end
+  return ""
+end
+
+-- Asks the site of the station that plays; a whole day's list is asked for less often.
+local function ask(mine, asked)
+  if life ~= mine then return end
+  local s = stations[current]
+  local about = KNOWN[s[1]] == s[2] and ABOUT[s[1]]
+  if not about then return end
+  for i, q in ipairs(state == "playing" and SITES[about[1]](about[2], about[3]) or {}) do
+    if os.time() - (asked[i] or 0) >= (q[3] or 0) then
+      asked[i] = os.time()
+      jantar.fetch(q[1], function(body, err)
+        if life ~= mine then return end
+        -- (Eurozet wraps it in a function call, others may start with a byte order mark.)
+        local d = body and jantar.json(body:match("^[^{]*({.*})[^}]*$") or "")
+        local ok = type(d) == "table" and pcall(q[2], d)
+        if not ok then
+          if q[3] then asked[i] = os.time() - q[3] + 60 end
+          jantar.log("what is on: " .. tostring(err or "an unknown answer"))
+        end
+      end)
+    end
+  end
+  jantar.timer(state == "playing" and ASK or 1, function() ask(mine, asked) end)
 end
 
 local play
@@ -380,6 +543,7 @@ function play()
     return
   end
   jantar.timer(0.5, function() look(mine) end)
+  ask(mine, {})
 end
 
 local function choose(index, start)
@@ -451,11 +615,17 @@ end
 function p.view(place)
   local name = stations[current][1]
   local on = state == "playing"
+  local title, show = "", ""
+  if on then
+    title = song ~= "" and song or current_of(songs)
+    show = current_of(shows)
+    if title == "" then title, show = show, "" end
+  end
   local icon = on and "media-playback-start" or "media-playback-stop"
   if place ~= "desktop" then
     local text = "Radio"
     if on then
-      text = song ~= "" and song or name
+      text = title ~= "" and title or name
     elseif state ~= "off" then
       text = name .. (state == "failed" and " !" or " …")
     end
@@ -468,10 +638,13 @@ function p.view(place)
     menu[#menu + 1] = { tostring(i), (i == current and "● " or "") .. stations[i][1] }
   end
   if pages() > 1 then menu[#menu + 1] = { "more", ("%s (%d/%d) →"):format(tr("more"), page, pages()) } end
-  local lines = { on and song ~= "" and song or tr(reason or state) }
+  -- What is on is the tile's `body`, wrapped to its width; the rest are lines.
+  local body = title ~= "" and cut(title, 200) .. (show ~= "" and "\n" .. cut(show, 200) or "") or nil
+  local lines = {}
+  if not body then lines[1] = tr(reason or state) end
   if note then lines[#lines + 1] = tr(note) end
   if bad then lines[#lines + 1] = tr("bad") end
-  return { text = cut(name, 30), icon = icon, dim = not on, lines = lines, menu = menu }
+  return { text = cut(name, 30), icon = icon, dim = not on, body = body, lines = lines, menu = menu }
 end
 
 return p

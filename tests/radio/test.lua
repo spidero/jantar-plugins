@@ -32,7 +32,7 @@ h.eq(p.view("desktop").lines, { "connecting…" }, "an earlier turn's output is 
 log("● Audio  --aid=1  (mp3)\nFile tags:\n icy-title: Kult - Baranek\nAO: [pipewire] 44100Hz stereo\n")
 h.tick()
 h.eq(p.view("panel"), { text = "Kult - Baranek", icon = "media-playback-start", dim = false }, "panel: the song")
-h.eq(p.view("desktop").lines, { "Kult - Baranek" }, "tile: the song")
+h.eq({ p.view("desktop").body, p.view("desktop").lines }, { "Kult - Baranek", {} }, "tile: the song")
 h.files[LOG] = h.files[LOG] .. " icy-title: Maanam - Kra"
 h.tick()
 h.eq(p.view("panel").text, "Kult - Baranek", "half a line waits")
@@ -213,6 +213,93 @@ p = h.load({ language = "german", volume = 10 })
 h.eq(p.view("desktop").text, "S5", "a found station goes on after a change")
 h.tick()
 h.eq({ url(), #p.view("desktop").menu }, { "https://s.example/5", 12 }, "with its address")
+-- Titles as a display would show them.
+local real_time, now = os.time, 0
+local function on_air(name, title)
+  h.data = {}
+  h.files[LOG] = nil
+  p = h.load({ station = name })
+  p.click("left")
+  h.tick()
+  log("AO: [pipewire]\n icy-title: " .. title .. "\n")
+  h.tick(3)
+  return p.view("desktop").body
+end
+for _, c in ipairs({
+  { "RMF Classic", "STOP_AD_BREAK", nil },
+  { "RMF MAXX", "RMF MAXX", nil },
+  { "Radio Wnet", "Radio Wnet -  ", nil },
+  { "RMF24", "Radio RMF24 - Fakty", "Fakty" },
+  { "VOX FM", "VOX FM: Magic System \\u0026 Ahmed \\ud83d- Air", "Magic System & Ahmed - Air" },
+  { "Radio 105", "SAYF~BOMBE~~2026~~151~2026-12-30T14:21:54~Radio 105", "SAYF - BOMBE" },
+  { "DR P3", "/ Friða - Min", "Friða - Min" },
+  { "SWR3", "*** Einfach SWR3", "Einfach SWR3" },
+  { "FM4", "FM4ever - Song", "FM4ever - Song" },
+}) do h.eq(on_air(c[1], c[2]), c[3], "title: " .. c[2]) end
+
+-- Stations without titles in the stream: their sites, by the time in Poland.
+os.time = function(t) return t and real_time(t) or now end
+local ZET = "https://rds.eurozet.pl/reader/var/antyradio.json"
+local function eurozet(start, duration)
+  h.urls[ZET] = ('rdsData({"now":{"title":"Utopia {live}","artist":"Within","startDate":"%s","duration":"%s"}})'):format(start, duration)
+end
+eurozet("2026-12-30 14:20:22", "2026-12-30 14:20:22")
+now = 1798636900 -- 14:21:40 in Poland
+h.eq(on_air("Antyradio", ""), "Within - Utopia {live}", "the song from the station's site")
+h.eq(p.view("panel").text, "Within - Utopia {live}", "on the panel too")
+now = now + 600
+h.eq(p.view("desktop").body, nil, "a song long over is not shown")
+h.eq(on_air("Antyradio", "Stream - Title"), "Stream - Title", "the stream's own title comes first")
+for _, c in ipairs({ -- the last minute before each change of the clock and the first after it
+  { "2026-03-29 01:59:00", 1774745940 }, { "2026-03-29 03:00:00", 1774746000 },
+  { "2026-10-25 01:59:00", 1792886340 }, { "2026-10-25 03:00:00", 1792893600 },
+  { "2028-02-29 12:00:00", 1835434800 }, { "2026-07-01 12:00:00", 1782900000 },
+}) do
+  eurozet(c[1], "100")
+  now = c[2] + 100
+  h.eq(on_air("Antyradio", ""), "Within - Utopia {live}", "Polish time " .. c[1])
+  now = c[2] + 120
+  h.eq(p.view("desktop").body, nil, "and its end " .. c[1])
+end
+h.urls[ZET] = "<html>"
+h.eq(on_air("Antyradio", ""), nil, "an unknown answer changes nothing")
+h.urls[ZET] = '{"now":null}'
+h.eq(on_air("Antyradio", ""), nil, "nor does an empty one")
+
+now = 1798636900
+h.urls["https://front-api.grupazprmedia.pl/music/v2/now_playing/4990/"] = '{"current":{"artists":["Chris Rea"],"name":"On the Beach"}}'
+h.urls["https://front-api.grupazprmedia.pl/radios/v1/current_program/sc-aCKr-evLx-Muad/"] = '{"host":"Jan P","name":"Przeboje"}'
+h.eq(on_air("Radio Plus", ""), "Chris Rea - On the Beach\nPrzeboje - Jan P", "the song and the programme")
+h.urls["https://front-api.grupazprmedia.pl/music/v2/now_playing/4990/"] = '{"current":null}'
+h.tick(2)
+h.eq(p.view("desktop").body, "Przeboje - Jan P", "between songs: the programme")
+
+h.urls["https://api.podcast.radioagora.pl/api/nowPlayingForMobile"] = [[{"current":[{"start_datetime":"2026-12-30 14:00",
+  "end_datetime":"2026-12-30 14:40","name":"Popołudnie","title":"Plany"}],"next":[{"start_datetime":"2026-12-30 14:40",
+  "end_datetime":"2026-12-30 15:00","name":"EKG","title":null}]}]]
+h.eq(on_air("TOK FM", ""), "Popołudnie - Plany", "TOK FM: the programme")
+now = now + 1200
+h.eq(p.view("desktop").body, "EKG", "and the next one in time")
+
+now = 1798636900
+h.urls["https://apipr.polskieradio.pl/api/mainschedule/?Program=3"] = [[{"Schedule":[
+  {"StartHour":"Wed, 30 Dec 2026 14:00:00","StopHour":"Wed, 30 Dec 2026 14:05:00","Title":"Serwis Trójki"},
+  {"StartHour":"Wed, 30 Dec 2026 14:05:00","StopHour":"Wed, 30 Dec 2026 15:00:00","Title":"W tonacji Trójki "}]}]]
+h.eq(on_air("Polskie Radio Trójka", ""), "W tonacji Trójki", "Polskie Radio: the programme")
+
+local FIP = "https://api.radiofrance.fr/livemeta/live/7/webrf_webradio_player"
+h.urls[FIP] = '{"now":{"firstLine":"Rondeaux","secondLine":"Quartetto","songUuid":"x","startTime":1798636800,"endTime":1798637000}}'
+h.eq(on_air("FIP", ""), "Quartetto - Rondeaux", "Radio France: the song")
+h.urls[FIP] = '{"now":{"firstLine":"Le direct","secondLine":"La radio","songUuid":null,"startTime":null,"endTime":null}}'
+now = 1798637100
+h.tick(2)
+h.eq(p.view("desktop").body, nil, "and nothing between songs")
+p.click("left")
+h.urls = setmetatable({}, { __index = function(_, u) error("asked while off: " .. u) end })
+h.tick(5)
+h.urls = {}
+os.time = real_time
+
 local toml, count = h.manifest(), 0
 for name in toml:match('key = "station"\n.-\n%]'):gmatch('value = "([^"]+)"') do
   h.data = {}
