@@ -1,0 +1,208 @@
+version = "1.0.0"
+title = { en = "Internet radio", pl = "Radio internetowe", de = "Internetradio", es = "Radio por internet", lt = "Interneto radijas", lv = "Interneta radio", et = "Internetiraadio", nb = "Nettradio", fr = "Radio Internet" }
+description = { en = "Radio stations from around the world with the song or programme that is on. A click plays and stops, a middle click goes to the next station, the tile's menu lists them (through mpv).", pl = "Stacje radiowe z całego świata, z tytułem utworu albo audycji. Kliknięcie włącza i wyłącza, środkowy przycisk przechodzi do następnej stacji, menu kafelka pokazuje listę (przez mpv).", de = "Radiosender aus aller Welt mit dem laufenden Lied oder der Sendung. Ein Klick startet und stoppt, ein Mittelklick wechselt zum nächsten Sender, das Menü der Kachel zeigt die Liste (über mpv).", es = "Emisoras de radio de todo el mundo con la canción o el programa en antena. Un clic reproduce y detiene, el botón central pasa a la siguiente emisora y el menú del mosaico muestra la lista (mediante mpv).", lt = "Viso pasaulio radijo stotys su dainos arba laidos pavadinimu. Spustelėjimas paleidžia ir sustabdo, vidurinis mygtukas perjungia kitą stotį, plytelės meniu rodo sąrašą (per mpv).", lv = "Radiostacijas no visas pasaules ar dziesmas vai raidījuma nosaukumu. Klikšķis atskaņo un aptur, vidējā poga pāriet uz nākamo staciju, flīzes izvēlne rāda sarakstu (caur mpv).", et = "Raadiojaamad üle maailma koos loo või saate pealkirjaga. Klõps käivitab ja peatab, keskmine nupp valib järgmise jaama, paani menüü näitab loendit (mpv kaudu).", nb = "Radiostasjoner fra hele verden med sangens eller programmets tittel. Et klikk spiller og stopper, midtknappen går til neste stasjon, og flisens meny viser listen (via mpv).", fr = "Des stations de radio du monde entier avec le titre du morceau ou de l'émission. Un clic lance et arrête, le bouton du milieu passe à la station suivante, le menu de la tuile les liste (via mpv)." }
+author = "Jantar"
+license = "GPL-3.0-or-later"
+icon = "audio-x-generic"
+places = ["panel", "desktop"]
+category = "media"
+requires = ["mpv"]
+
+[[settings]]
+key = "station"
+type = "choice"
+default = ""
+label = { en = "Station", pl = "Stacja", de = "Sender", es = "Emisora", lt = "Stotis", lv = "Stacija", et = "Jaam", nb = "Stasjon", fr = "Station" }
+help = { en = "A click on the tile or the panel plays it. More stations: a language or a genre below, then the tile's menu (the right button).", pl = "Włącza ją kliknięcie kafelka albo paska. Więcej stacji: język albo gatunek poniżej, a potem menu kafelka (prawy przycisk).", de = "Ein Klick auf die Kachel oder die Leiste spielt ihn. Mehr Sender: unten eine Sprache oder ein Genre, dann das Menü der Kachel (rechte Taste).", es = "Un clic en el mosaico o en el panel la reproduce. Más emisoras: un idioma o un género abajo y luego el menú del mosaico (botón derecho).", lt = "Ją paleidžia plytelės arba skydelio spustelėjimas. Daugiau stočių: žemiau kalba arba žanras, tada plytelės meniu (dešinysis mygtukas).", lv = "To atskaņo klikšķis uz flīzes vai paneļa. Vairāk staciju: zemāk valoda vai žanrs, tad flīzes izvēlne (labā poga).", et = "Klõps paanil või paneelil käivitab selle. Rohkem jaamu: all keel või žanr, siis paani menüü (parem nupp).", nb = "Et klikk på flisen eller panelet spiller den. Flere stasjoner: et språk eller en sjanger nedenfor, så flisens meny (høyre knapp).", fr = "Un clic sur la tuile ou le panneau la lance. Plus de stations : une langue ou un genre ci-dessous, puis le menu de la tuile (bouton droit)." }
+choices = [
+  { value = "", label = { en = "From the tile's menu", pl = "Z menu kafelka", de = "Aus dem Kachelmenü", es = "Del menú del mosaico", lt = "Iš plytelės meniu", lv = "No flīzes izvēlnes", et = "Paani menüüst", nb = "Fra flisens meny", fr = "Du menu de la tuile" } },
+  { value = "Radio 357", label = { en = "PL · Radio 357" } },
+  { value = "Radio Nowy Świat", label = { en = "PL · Radio Nowy Świat" } },
+  { value = "RMF FM", label = { en = "PL · RMF FM" } },
+  { value = "RMF MAXX", label = { en = "PL · RMF MAXX" } },
+  { value = "RMF Classic", label = { en = "PL · RMF Classic" } },
+  { value = "RMF24", label = { en = "PL · RMF24" } },
+  { value = "Radio ZET", label = { en = "PL · Radio ZET" } },
+  { value = "Antyradio", label = { en = "PL · Antyradio" } },
+  { value = "Meloradio", label = { en = "PL · Meloradio" } },
+  { value = "Radio Plus", label = { en = "PL · Radio Plus" } },
+  { value = "ESKA Warszawa", label = { en = "PL · ESKA Warszawa" } },
+  { value = "ESKA Gorąca 20", label = { en = "PL · ESKA Gorąca 20" } },
+  { value = "ESKA Rock", label = { en = "PL · ESKA Rock" } },
+  { value = "VOX FM", label = { en = "PL · VOX FM" } },
+  { value = "Złote Przeboje", label = { en = "PL · Złote Przeboje" } },
+  { value = "TOK FM", label = { en = "PL · TOK FM" } },
+  { value = "Polskie Radio Jedynka", label = { en = "PL · Polskie Radio Jedynka" } },
+  { value = "Polskie Radio Dwójka", label = { en = "PL · Polskie Radio Dwójka" } },
+  { value = "Polskie Radio Trójka", label = { en = "PL · Polskie Radio Trójka" } },
+  { value = "Polskie Radio 24", label = { en = "PL · Polskie Radio 24" } },
+  { value = "Radio Republika", label = { en = "PL · Radio Republika" } },
+  { value = "Radio Wnet", label = { en = "PL · Radio Wnet" } },
+  { value = "Radio Maryja", label = { en = "PL · Radio Maryja" } },
+  { value = "Radio Party", label = { en = "PL · Radio Party" } },
+  { value = "BBC World Service", label = { en = "GB · BBC World Service" } },
+  { value = "Capital UK", label = { en = "GB · Capital UK" } },
+  { value = "Heart 80s", label = { en = "GB · Heart 80s" } },
+  { value = "Radio Paradise", label = { en = "US · Radio Paradise" } },
+  { value = "KEXP Seattle", label = { en = "US · KEXP Seattle" } },
+  { value = "SomaFM Groove Salad", label = { en = "US · SomaFM Groove Salad" } },
+  { value = "NPR", label = { en = "US · NPR" } },
+  { value = "Classic Vinyl HD", label = { en = "US · Classic Vinyl HD" } },
+  { value = "WWOZ New Orleans", label = { en = "US · WWOZ New Orleans" } },
+  { value = "YourClassical Relax", label = { en = "US · YourClassical Relax" } },
+  { value = "SWR3", label = { en = "DE · SWR3" } },
+  { value = "1LIVE", label = { en = "DE · 1LIVE" } },
+  { value = "Bayern 3", label = { en = "DE · Bayern 3" } },
+  { value = "Deutschlandfunk", label = { en = "DE · Deutschlandfunk" } },
+  { value = "radioeins", label = { en = "DE · radioeins" } },
+  { value = "RADIO BOB! Classic Rock", label = { en = "DE · RADIO BOB! Classic Rock" } },
+  { value = "90s90s", label = { en = "DE · 90s90s" } },
+  { value = "Nightride FM", label = { en = "DE · Nightride FM" } },
+  { value = "Hitradio Ö3", label = { en = "AT · Hitradio Ö3" } },
+  { value = "FM4", label = { en = "AT · FM4" } },
+  { value = "Radio Swiss Jazz", label = { en = "CH · Radio Swiss Jazz" } },
+  { value = "Radio Swiss Classic", label = { en = "CH · Radio Swiss Classic" } },
+  { value = "FIP", label = { en = "FR · FIP" } },
+  { value = "France Info", label = { en = "FR · France Info" } },
+  { value = "France Inter", label = { en = "FR · France Inter" } },
+  { value = "France Culture", label = { en = "FR · France Culture" } },
+  { value = "Europe 1", label = { en = "FR · Europe 1" } },
+  { value = "Skyrock", label = { en = "FR · Skyrock" } },
+  { value = "Cadena 100", label = { en = "ES · Cadena 100" } },
+  { value = "LOS40 Classic", label = { en = "ES · LOS40 Classic" } },
+  { value = "Cadena Dial", label = { en = "ES · Cadena Dial" } },
+  { value = "Flamenco Radio", label = { en = "ES · Flamenco Radio" } },
+  { value = "Rai Radio 1", label = { en = "IT · Rai Radio 1" } },
+  { value = "Rai Radio 3", label = { en = "IT · Rai Radio 3" } },
+  { value = "Radio 105", label = { en = "IT · Radio 105" } },
+  { value = "Virgin Radio Italy", label = { en = "IT · Virgin Radio Italy" } },
+  { value = "Rádio Comercial", label = { en = "PT · Rádio Comercial" } },
+  { value = "Antena 1 Fado", label = { en = "PT · Antena 1 Fado" } },
+  { value = "Antena 1 São Paulo", label = { en = "BR · Antena 1 São Paulo" } },
+  { value = "NPO Radio 1", label = { en = "NL · NPO Radio 1" } },
+  { value = "NPO Radio 2", label = { en = "NL · NPO Radio 2" } },
+  { value = "Qmusic", label = { en = "NL · Qmusic" } },
+  { value = "Studio Brussel", label = { en = "BE · Studio Brussel" } },
+  { value = "ČRo Radiožurnál", label = { en = "CZ · ČRo Radiožurnál" } },
+  { value = "Evropa 2", label = { en = "CZ · Evropa 2" } },
+  { value = "Rádio Beat", label = { en = "CZ · Rádio Beat" } },
+  { value = "Rádio Expres", label = { en = "SK · Rádio Expres" } },
+  { value = "Fun rádio", label = { en = "SK · Fun rádio" } },
+  { value = "Хіт FM", label = { en = "UA · Хіт FM" } },
+  { value = "Kiss FM Ukraine", label = { en = "UA · Kiss FM Ukraine" } },
+  { value = "Люкс FM", label = { en = "UA · Люкс FM" } },
+  { value = "M-1 Plius", label = { en = "LT · M-1 Plius" } },
+  { value = "Relax FM", label = { en = "LT · Relax FM" } },
+  { value = "Žinių radijas", label = { en = "LT · Žinių radijas" } },
+  { value = "Latvijas Radio 1", label = { en = "LV · Latvijas Radio 1" } },
+  { value = "Latvijas Radio 2", label = { en = "LV · Latvijas Radio 2" } },
+  { value = "Radio SWH", label = { en = "LV · Radio SWH" } },
+  { value = "Vikerraadio", label = { en = "EE · Vikerraadio" } },
+  { value = "Star FM Eesti", label = { en = "EE · Star FM Eesti" } },
+  { value = "Retro FM Eesti", label = { en = "EE · Retro FM Eesti" } },
+  { value = "NRK P3", label = { en = "NO · NRK P3" } },
+  { value = "NRK Jazz", label = { en = "NO · NRK Jazz" } },
+  { value = "P4 Norge", label = { en = "NO · P4 Norge" } },
+  { value = "Sveriges Radio P1", label = { en = "SE · Sveriges Radio P1" } },
+  { value = "Sveriges Radio P3", label = { en = "SE · Sveriges Radio P3" } },
+  { value = "RIX FM", label = { en = "SE · RIX FM" } },
+  { value = "DR P3", label = { en = "DK · DR P3" } },
+  { value = "DR P8 Jazz", label = { en = "DK · DR P8 Jazz" } },
+  { value = "YleX", label = { en = "FI · YleX" } },
+  { value = "Yle Radio Suomi", label = { en = "FI · Yle Radio Suomi" } },
+  { value = "Retro Rádió", label = { en = "HU · Retro Rádió" } },
+  { value = "Kossuth Rádió", label = { en = "HU · Kossuth Rádió" } },
+  { value = "Dance Wave!", label = { en = "HU · Dance Wave!" } },
+  { value = "Kiss FM România", label = { en = "RO · Kiss FM România" } },
+  { value = "Magic FM România", label = { en = "RO · Magic FM România" } },
+  { value = "Pepper 96.6", label = { en = "GR · Pepper 96.6" } },
+  { value = "Sfera 102.2", label = { en = "GR · Sfera 102.2" } },
+  { value = "Power FM", label = { en = "TR · Power FM" } },
+  { value = "Best FM", label = { en = "TR · Best FM" } },
+  { value = "NHK World Radio", label = { en = "JP · NHK World Radio" } },
+  { value = "Japan City Pop", label = { en = "JP · Japan City Pop" } },
+]
+
+[[settings]]
+key = "language"
+type = "choice"
+default = ""
+label = { en = "Language of the stations", pl = "Język stacji", de = "Sprache der Sender", es = "Idioma de las emisoras", lt = "Stočių kalba", lv = "Staciju valoda", et = "Jaamade keel", nb = "Stasjonenes språk", fr = "Langue des stations" }
+help = { en = "The stations listened to most, from radio-browser.info. Pick one in the tile's menu (the right button).", pl = "Najczęściej słuchane stacje z radio-browser.info. Stację wybiera się w menu kafelka (prawy przycisk).", de = "Die meistgehörten Sender, von radio-browser.info. Den Sender wählt man im Menü der Kachel (rechte Taste).", es = "Las emisoras más escuchadas, de radio-browser.info. Se elige en el menú del mosaico (botón derecho).", lt = "Klausomiausios stotys iš radio-browser.info. Stotis pasirenkama plytelės meniu (dešinysis mygtukas).", lv = "Visvairāk klausītās stacijas no radio-browser.info. Staciju izvēlas flīzes izvēlnē (labā poga).", et = "Enim kuulatud jaamad saidilt radio-browser.info. Jaam valitakse paani menüüst (parem nupp).", nb = "De mest lyttede stasjonene, fra radio-browser.info. Velg stasjon i flisens meny (høyre knapp).", fr = "Les stations les plus écoutées, d'après radio-browser.info. On la choisit dans le menu de la tuile (bouton droit)." }
+choices = [
+  { value = "", label = { en = "Jantar's selection", pl = "Wybór Jantara", de = "Auswahl von Jantar", es = "Selección de Jantar", lt = "Jantar rinkinys", lv = "Jantar izlase", et = "Jantari valik", nb = "Jantars utvalg", fr = "Sélection de Jantar" } },
+  { value = "polish", label = { en = "Polski" } },
+  { value = "english", label = { en = "English" } },
+  { value = "german", label = { en = "Deutsch" } },
+  { value = "french", label = { en = "Français" } },
+  { value = "spanish", label = { en = "Español" } },
+  { value = "italian", label = { en = "Italiano" } },
+  { value = "portuguese", label = { en = "Português" } },
+  { value = "dutch", label = { en = "Nederlands" } },
+  { value = "czech", label = { en = "Čeština" } },
+  { value = "slovak", label = { en = "Slovenčina" } },
+  { value = "ukrainian", label = { en = "Українська" } },
+  { value = "lithuanian", label = { en = "Lietuvių" } },
+  { value = "latvian", label = { en = "Latviešu" } },
+  { value = "estonian", label = { en = "Eesti" } },
+  { value = "norwegian", label = { en = "Norsk" } },
+  { value = "swedish", label = { en = "Svenska" } },
+  { value = "danish", label = { en = "Dansk" } },
+  { value = "finnish", label = { en = "Suomi" } },
+  { value = "hungarian", label = { en = "Magyar" } },
+  { value = "romanian", label = { en = "Română" } },
+  { value = "greek", label = { en = "Ελληνικά" } },
+  { value = "turkish", label = { en = "Türkçe" } },
+  { value = "japanese", label = { en = "日本語" } },
+  { value = "russian", label = { en = "Русский" } },
+]
+
+[[settings]]
+key = "genre"
+type = "choice"
+default = ""
+label = { en = "Genre", pl = "Gatunek", de = "Genre", es = "Género", lt = "Žanras", lv = "Žanrs", et = "Žanr", nb = "Sjanger", fr = "Genre" }
+choices = [
+  { value = "", label = { en = "Any", pl = "Dowolny", de = "Alle", es = "Cualquiera", lt = "Bet koks", lv = "Jebkurš", et = "Kõik", nb = "Alle", fr = "Tous" } },
+  { value = "pop", label = { en = "Pop", pl = "Pop", de = "Pop", es = "Pop", lt = "Pop", lv = "Pop", et = "Pop", nb = "Pop", fr = "Pop" } },
+  { value = "rock", label = { en = "Rock", pl = "Rock", de = "Rock", es = "Rock", lt = "Rock", lv = "Rock", et = "Rock", nb = "Rock", fr = "Rock" } },
+  { value = "metal", label = { en = "Metal", pl = "Metal", de = "Metal", es = "Metal", lt = "Metal", lv = "Metal", et = "Metal", nb = "Metal", fr = "Metal" } },
+  { value = "jazz", label = { en = "Jazz", pl = "Jazz", de = "Jazz", es = "Jazz", lt = "Jazz", lv = "Jazz", et = "Jazz", nb = "Jazz", fr = "Jazz" } },
+  { value = "blues", label = { en = "Blues", pl = "Blues", de = "Blues", es = "Blues", lt = "Blues", lv = "Blues", et = "Blues", nb = "Blues", fr = "Blues" } },
+  { value = "classical", label = { en = "Classical", pl = "Klasyczna", de = "Klassik", es = "Clásica", lt = "Klasikinė", lv = "Klasiskā", et = "Klassikaline", nb = "Klassisk", fr = "Classique" } },
+  { value = "electronic", label = { en = "Electronic", pl = "Elektroniczna", de = "Elektronisch", es = "Electrónica", lt = "Elektroninė", lv = "Elektroniskā", et = "Elektrooniline", nb = "Elektronisk", fr = "Électronique" } },
+  { value = "dance", label = { en = "Dance", pl = "Dance", de = "Dance", es = "Dance", lt = "Dance", lv = "Dance", et = "Dance", nb = "Dance", fr = "Dance" } },
+  { value = "chillout", label = { en = "Chillout", pl = "Chillout", de = "Chillout", es = "Chillout", lt = "Chillout", lv = "Chillout", et = "Chillout", nb = "Chillout", fr = "Chillout" } },
+  { value = "ambient", label = { en = "Ambient", pl = "Ambient", de = "Ambient", es = "Ambient", lt = "Ambient", lv = "Ambient", et = "Ambient", nb = "Ambient", fr = "Ambient" } },
+  { value = "hip hop", label = { en = "Hip hop", pl = "Hip hop", de = "Hip hop", es = "Hip hop", lt = "Hip hop", lv = "Hip hop", et = "Hip hop", nb = "Hip hop", fr = "Hip hop" } },
+  { value = "reggae", label = { en = "Reggae", pl = "Reggae", de = "Reggae", es = "Reggae", lt = "Reggae", lv = "Reggae", et = "Reggae", nb = "Reggae", fr = "Reggae" } },
+  { value = "country", label = { en = "Country", pl = "Country", de = "Country", es = "Country", lt = "Country", lv = "Country", et = "Country", nb = "Country", fr = "Country" } },
+  { value = "folk", label = { en = "Folk", pl = "Folk", de = "Folk", es = "Folk", lt = "Folk", lv = "Folk", et = "Folk", nb = "Folk", fr = "Folk" } },
+  { value = "oldies", label = { en = "Oldies", pl = "Stare przeboje", de = "Oldies", es = "Clásicos de siempre", lt = "Seni hitai", lv = "Vecie hiti", et = "Vanad hitid", nb = "Gamle slagere", fr = "Anciens tubes" } },
+  { value = "80s", label = { en = "The 80s", pl = "Lata 80.", de = "80er", es = "Años 80", lt = "9-asis dešimtmetis", lv = "80. gadi", et = "80ndad", nb = "80-tallet", fr = "Années 80" } },
+  { value = "90s", label = { en = "The 90s", pl = "Lata 90.", de = "90er", es = "Años 90", lt = "10-asis dešimtmetis", lv = "90. gadi", et = "90ndad", nb = "90-tallet", fr = "Années 90" } },
+  { value = "news", label = { en = "News", pl = "Wiadomości", de = "Nachrichten", es = "Noticias", lt = "Naujienos", lv = "Ziņas", et = "Uudised", nb = "Nyheter", fr = "Actualités" } },
+]
+
+[[settings]]
+key = "stations"
+type = "string"
+default = ""
+label = { en = "Your own stream (link)", pl = "Własny strumień (link)", de = "Eigener Stream (Link)", es = "Su propio flujo (enlace)", lt = "Savas srautas (nuoroda)", lv = "Sava straume (saite)", et = "Oma voog (link)", nb = "Egen strøm (lenke)", fr = "Votre flux (lien)" }
+help = { en = "Paste a link to a stream, for example https://example.com/live.mp3. A name is optional: Name = link. More stations: put | between them.", pl = "Wklej link do strumienia, na przykład https://example.com/live.mp3. Nazwa jest opcjonalna: Nazwa = link. Więcej stacji: rozdziel je znakiem |.", de = "Einen Link zu einem Stream einfügen, zum Beispiel https://example.com/live.mp3. Der Name ist optional: Name = Link. Mehrere Sender mit | trennen.", es = "Pegue el enlace de un flujo, por ejemplo https://example.com/live.mp3. El nombre es opcional: Nombre = enlace. Varias emisoras: sepárelas con |.", lt = "Įklijuokite srauto nuorodą, pavyzdžiui, https://example.com/live.mp3. Pavadinimas nebūtinas: Pavadinimas = nuoroda. Kelias stotis atskirkite ženklu |.", lv = "Ielīmējiet straumes saiti, piemēram, https://example.com/live.mp3. Nosaukums nav obligāts: Nosaukums = saite. Vairākas stacijas atdaliet ar |.", et = "Kleebi voo link, näiteks https://example.com/live.mp3. Nimi pole kohustuslik: Nimi = link. Mitu jaama eralda märgiga |.", nb = "Lim inn en lenke til en strøm, for eksempel https://example.com/live.mp3. Navnet er valgfritt: Navn = lenke. Flere stasjoner skilles med |.", fr = "Collez le lien d'un flux, par exemple https://example.com/live.mp3. Le nom est facultatif : Nom = lien. Séparez plusieurs stations par |." }
+
+[[settings]]
+key = "volume"
+type = "int"
+default = 70
+min = 0
+max = 100
+label = { en = "Volume at the start (%)", pl = "Głośność na początku (%)", de = "Lautstärke beim Start (%)", es = "Volumen al empezar (%)", lt = "Pradinis garsumas (%)", lv = "Sākuma skaļums (%)", et = "Helitugevus alguses (%)", nb = "Volum ved start (%)", fr = "Volume au départ (%)" }
+
+[[settings]]
+key = "length"
+type = "int"
+default = 40
+min = 10
+max = 120
+label = { en = "Longest text on the panel (characters)", pl = "Najdłuższy tekst na pasku (znaki)", de = "Längster Text in der Leiste (Zeichen)", es = "Texto más largo en el panel (caracteres)", lt = "Ilgiausias tekstas skydelyje (simboliai)", lv = "Garākais teksts panelī (rakstzīmes)", et = "Pikim tekst paneelil (märki)", nb = "Lengste tekst i panelet (tegn)", fr = "Texte le plus long sur le panneau (caractères)" }
